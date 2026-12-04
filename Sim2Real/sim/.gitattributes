@@ -1,0 +1,24 @@
+# Use LF for cross-platform entrypoints; executable bits are recorded in Git's index.
+example/**/*.bash text eol=lf
+example/**/*.sh text eol=lf
+example/ros2_ws/**/*.py text eol=lf
+example/ros2_ws/src/eldercare_delivery/scripts/*.in text eol=lf
+example/ros2_ws/**/CMakeLists.txt text eol=lf
+example/ros2_ws/**/package.xml text eol=lf
+example/ros2_ws/**/*.toml text eol=lf
+example/ros2_ws/.editorconfig text eol=lf
+unity/Tools/**/*.sh text eol=lf
+unity/Tools/**/*.bash text eol=lf
+unity/Tools/**/*.py text eol=lf
+
+# The SDK and separately verified Unity geometry snapshots retain their exact bytes.
+example/ros2_ws/src/x2_grasp/** -text !eol
+
+# Preserve the exact SDK imports used by the standardization source record.
+example/ros2_ws/src/aimdk_msgs/msg/HandType.msg -text
+example/ros2_ws/src/aimdk_msgs/msg/FaceEmojiStatus.msg -text
+example/ros2_ws/src/aimdk_msgs/srv/PlayEmoji.srv -text
+example/ros2_ws/src/aimdk_msgs/srv/PlayEmojiGroup.srv -text
+
+# Captured upstream responses are verified by their original byte hashes.
+example/ros2_ws/src/aimdk_msgs/source/*.html -text

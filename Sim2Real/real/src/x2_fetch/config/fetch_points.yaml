@@ -1,0 +1,10 @@
+# Open this file with the existing agibot_tour waypoint_editor after mapping.
+# Do not invent a kitchen coordinate: add id=kitchen, name=厨房, x/y/yaw on your map.
+schema_version: 1
+name: 取水任务点位
+frame_id: map
+waypoints: []
+# The tour editor requires a nonempty route. Fetch reads only waypoints;
+# this zero-duration wait keeps an empty location list editable without fake poses.
+route:
+  - wait: 0

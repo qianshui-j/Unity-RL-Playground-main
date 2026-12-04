@@ -1,0 +1,10 @@
+cmake_minimum_required(VERSION 3.8)
+project(x2_fetch)
+find_package(ament_cmake REQUIRED)
+find_package(ament_cmake_python REQUIRED)
+ament_python_install_package(${PROJECT_NAME})
+install(PROGRAMS scripts/fetch_node scripts/audio_asr scripts/fetch_web scripts/robot_marker scripts/official_slam
+  DESTINATION lib/${PROJECT_NAME})
+install(DIRECTORY launch config DESTINATION share/${PROJECT_NAME})
+install(FILES README.md VERIFICATION.md OFFICIAL_NAVIGATION.md DESTINATION share/${PROJECT_NAME})
+ament_package()

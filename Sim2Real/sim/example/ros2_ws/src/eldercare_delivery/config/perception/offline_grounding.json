@@ -1,0 +1,20 @@
+{
+  "model": "IDEA-Research/grounding-dino-tiny",
+  "revision": "a2bb814dd30d776dcf7e30523b00659f4f141c71",
+  "model_card": "https://huggingface.co/IDEA-Research/grounding-dino-tiny",
+  "license": "Apache-2.0",
+  "precision": "float16",
+  "image_shortest_edge": 256,
+  "image_longest_edge": 455,
+  "cpu_threads": 12,
+  "threshold": 0.45,
+  "selection_overrides": {
+    "cup": {
+      "threshold": 0.4
+    },
+    "medicinebox": {
+      "max_image_width_fraction": 0.35,
+      "max_image_height_fraction": 0.30
+    }
+  }
+}

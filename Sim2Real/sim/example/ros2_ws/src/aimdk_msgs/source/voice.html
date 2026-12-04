@@ -1,0 +1,1469 @@
+
+
+<!DOCTYPE html>
+<html class="writer-html5" lang="zh-CN" data-content_root="../../">
+<head>
+  <meta charset="utf-8" /><script type="importmap">{"imports": {"js/": "../../_static/js/"}}</script>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>5.2.1 语音控制 &mdash; AimDK_X2 1.1.0 文档</title>
+      <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=b86133f3" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/theme.css?v=9edc463e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/tippy.css?v=c6278a58" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/custom.css?v=636b8ff5" />
+      <link rel="stylesheet" type="text/css" href="../../_static/css/all.min.css?v=4b521257" />
+
+  
+    <link rel="shortcut icon" href="../../_static/favicon.ico"/>
+      <script src="../../_static/jquery.js?v=5d32c60e"></script>
+      <script src="../../_static/_sphinx_javascript_frameworks_compat.js?v=2cd50e6c"></script>
+      <script src="../../_static/documentation_options.js?v=96d012e1"></script>
+      <script src="../../_static/doctools.js?v=9bcbadda"></script>
+      <script src="../../_static/sphinx_highlight.js?v=dc90522c"></script>
+      <script src="../../_static/js/zh_search_splitter.js?v=6ac4cd0d"></script>
+      <script src="../../_static/js/code_highlight.js?v=990330ad"></script>
+      <script src="../../_static/translations.js?v=beaddf03"></script>
+      <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+      <script defer="defer" src="../../_static/js/@popperjs/core@2?v=a8c9358f"></script>
+      <script defer="defer" src="../../_static/js/tippy.js@6?v=37ef8ba7"></script>
+      <script defer="defer" src="../../_static/tippy/Interface/interactor/voice.0cb720a3-8292-4d57-8ca8-0f987d3ce4f0.js"></script>
+      <script src="/lang-ver-nav.js"></script>
+    <script src="../../_static/js/theme.js"></script>
+    <link rel="index" title="索引" href="../../genindex.html" />
+    <link rel="search" title="搜索" href="../../search.html" />
+    <link rel="next" title="5.2.2 屏幕控制" href="screen.html" />
+    <link rel="prev" title="5.2 交互模块" href="index.html" /> 
+</head>
+
+<body class="wy-body-for-nav"> 
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side">
+      <div class="wy-side-scroll">
+        <div class="wy-side-nav-search" >
+
+          
+          
+          <a href="../../index.html" class="icon icon-home">
+            AimDK_X2
+          </a>
+<div role="search">
+  <form id="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+    <input type="text" name="q" placeholder="搜索文档" aria-label="搜索文档" />
+    <input type="hidden" name="check_keywords" value="yes" />
+    <input type="hidden" name="area" value="default" />
+  </form>
+</div>
+        </div><div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="导航菜单">
+              <ul class="current">
+<li class="toctree-l1"><a class="reference internal" href="../../about_agibot_X2/index.html">1 <i class='fa-brands fa-bilibili'></i> 关于 AgiBot X2</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/part_name.html">1.1 产品简介</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/part_name.html#x2-ultra">1.1.1 旗舰版（X2 Ultra）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/part_name.html#x2-edu">1.1.2 X2 EDU（人人造版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/part_name.html#x2-ultra-new-version">1.1.3 旗舰焕新版（X2 Ultra(new version)）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/robot_specifications.html">1.2 机器人具体参数</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/robot_specifications.html#x2">1.2.1 X2 系列参数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/onboard_computer.html">1.3 计算单元</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/onboard_computer.html#id2">1.3.1 标配计算单元</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/onboard_computer.html#id3">1.3.2 开发计算单元具体参数</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html">1.4 用户调试接口</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html#x2-ultra">1.4.1 X2 Ultra（旗舰版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html#x2-ultra-new-version">1.4.2 X2 Ultra(new version)（旗舰焕新版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/user_debug_interface.html#x2-edu">1.4.3 X2 EDU（人人造版）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/SDK_interface.html">1.5 二次开发接口</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html">1.6 灵犀X2 传感器说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id1">1.6.1 传感器能力及视场角示意图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id2">1.6.2 传感器具体参数</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id3">激光雷达</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#rgbd">RGBD摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#rgb">前视双目RGB摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id4">前视交互RGB摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id5">后视RGB摄像头</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#id6">触摸传感器</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#imu">独立惯性传感器（IMU）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../about_agibot_X2/sensor_fov.html#gnss">GNSS模块</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html">1.7 关节活动范围说明</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id2">1.7.1 手臂可保证活动空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id3">1.7.2 腿部可保证活动空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id4">1.7.3 头部可保证活动空间</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/joint_name_and_limit.html#id5">1.7.4 腰部活动空间</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../about_agibot_X2/coordinate_system.html">1.8 坐标系</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/coordinate_system.html#urdf">1.8.1 URDF 与出厂标定</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../about_agibot_X2/coordinate_system.html#factory-calibration">1.8.2 出厂标定参数</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../operation_guide/index.html">2 <i class='fa-regular fa-map'></i> 操作指南</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/start_up_guide.html">2.1 开机指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/start_up_guide.html#sdk">2.1.1 吊起开机（需移位机）(SDK推荐使用)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/start_up_guide.html#id2">2.1.2 平躺站起开机（无需移位机）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/start_up_guide.html#id3">2.1.3 坐下站起开机（无需移位机）</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/robot_connection.html">2.2 机器人手机APP连接（Agibot Go APP）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/robot_connection.html#id1">2.2.1 下载地址</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/robot_connection.html#ios">iOS</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/robot_connection.html#android">Android</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/robot_connection.html#id2">操作步骤</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/remote_controller.html">2.3 遥控手柄连接</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/remote_controller.html#id2">2.3.1 操作步骤</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../operation_guide/shutdown.html">2.4 关机指南</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/shutdown.html#id2">2.4.1 辅助躺下机器人（无需移位机）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-1">Step 1: 进入站姿预备模式（位控站立）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-2">Step 2: 平躺机器人</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-3">Step 3: 进入零力矩模式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#step-5">Step 5：将机器人按图示指引装箱</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../operation_guide/shutdown.html#id3">2.4.2 坐下关机（无需移位机）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id4">Step 1：遥控机器人坐下</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id5">Step 2：进入零力矩模式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id6">Step 3：关机</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../operation_guide/shutdown.html#id7">Step 4: 将机器人按图示指引装箱</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../get_sdk/index.html">3 <i class='fa fa-cloud-arrow-down'></i> 获取SDK</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../quick_start/index.html">4 <i class='fa fa-rocket'></i> 快速开始</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/prerequisites.html">4.1 阅读用户使用指南，熟悉相关术语及安全注意事项</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/prerequisites.html#id2">4.2 选择开发模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#sdk">4.2.1 开发计算单元直接使用 SDK（快速上手，仅旗舰版 / 旗舰焕新版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#id3">4.2.2 开发计算单元上使用容器开发（推荐，仅旗舰版 / 旗舰焕新版）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#id4">4.2.3 上位机/外接算力包 + 跨机组网</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/prerequisites.html#network-connection">4.3 网络连接</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#x2-ultra-x2-ultra-new-version">4.3.1 X2 Ultra 旗舰版 / X2 Ultra(new version) 旗舰焕新版</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/prerequisites.html#x2-edu">4.3.2 X2 EDU 人人造版</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/container_dev.html">4.4 在容器中开发</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id2">4.4.1 准备文件</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#id3">构建前必查：镜像源可达性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#etc-subgid">构建前必查：<code class="docutils literal notranslate"><span class="pre">/etc/subgid</span></code> 尾随空格</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#dockerfile">Dockerfile</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/container_dev.html#run-sh">run.sh</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id4">4.4.2 构建镜像</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id5">4.4.3 启动容器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id6">4.4.4 进入容器</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/container_dev.html#id7">4.4.5 构建并运行</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/run_example.html">4.5 首次运行前：构建 SDK</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/run_example.html#aimdk-run">4.6 运行一个代码示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/run_example.html#id1">4.6.1 获取机器人的当前状态</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/run_example.html#id2">4.6.2 控制机器人挥手</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../quick_start/code_sample.html">4.7 代码编写</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id2">4.7.1 项目概述</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#sdk">4.7.2 在现有SDK工作空间中添加示例</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id3">了解现有结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#python">添加新的Python示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id4">4.7.3 编写控制代码</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id5">创建机器人控制类</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id6">添加主程序入口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id7">注册到构建系统</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id8">4.7.4 构建与运行</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id9">构建项目</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id10">运行项目</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id11">4.7.5 代码解析</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id12">机器人控制类</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id13">4.7.6 扩展与优化</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id14">添加更多动作和交互</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id15">添加参数配置</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id16">添加错误处理</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../quick_start/code_sample.html#id17">添加更多交互功能</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id18">4.7.7 遇到问题时排查解决</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id19">4.7.8 下一步学习</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../quick_start/code_sample.html#id20">4.7.9 小结</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1 current"><a class="reference internal" href="../index.html">5 <i class='fa fa-plug'></i> 接口说明</a><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../control_mod/index.html">5.1 控制模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/modeswitch.html">5.1.1 运动模式切换</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id3">查询运动模式服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id4">设置运动模式服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id5">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/modeswitch.html#id6">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/locomotion.html">5.1.2 走跑控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id2">控制功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id3">走跑控制话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id5">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/locomotion.html#id6">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/MC_control.html">5.1.3 MC控制信号设置</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id1">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id2">系统预置的输入源</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id3">仲裁流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id4">输入源管理服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id5">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/MC_control.html#id6">注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/mc_status.html">5.1.4 运控状态查询</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/mc_status.html#id2">运控状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/mc_status.html#id3">状态字段说明</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/upper_body_control.html">5.1.5 上肢控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id2">话题接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id3">关节索引</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id4">使用流程</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/upper_body_control.html#id5">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/preset_motion.html">5.1.6 预设动作控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id2">预设动作控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id3">预设动作状态查询服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#priority-protection">预设动作的优先级与打断机制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id4">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/preset_motion.html#id5">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/linkcraft.html">5.1.7 灵创动作</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/linkcraft.html#linkcraft">关于 LinkCraft</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/linkcraft.html#id2">接口说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/linkcraft.html#id3">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/endeffector.html">5.1.8 末端执行器控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id2">控制方式</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id3">底层控制接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id6">手部状态信息话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id7">查询手部类型服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id8">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/endeffector.html#id9">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../control_mod/joint_control.html">5.1.9 关节控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id2">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id5">关节控制话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id6">关节状态查询服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id7">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../control_mod/joint_control.html#id8">安全注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2 current"><a class="reference internal" href="index.html">5.2 交互模块</a><ul class="current">
+<li class="toctree-l3 current"><a class="current reference internal" href="#">5.2.1 语音控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="#id2">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id6">音量控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id7">语音合成服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id8">音频文件播放服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#audio-playback-raw">音频流播放功能集</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#mic-receiver-vad">MIC音频流采集话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id9">麦克风控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id10">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="#id11">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="screen.html">5.2.2 屏幕控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="screen.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="screen.html#id3">表情播放状态查询话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="screen.html#id4">表情播放服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="screen.html#id5">视频播放服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="screen.html#id6">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="screen.html#id7">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="lights.html">5.2.3 灯带控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="lights.html#id2">核心特性</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lights.html#id3">灯带控制服务</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lights.html#led-state-topic">灯带状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="lights.html#id5">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="linksoul.html">5.2.4 灵心云交互</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="linksoul.html#linksoul">关于 LinkSoul</a></li>
+<li class="toctree-l4"><a class="reference internal" href="linksoul.html#id2">技术架构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="linksoul.html#id3">使用步骤</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../FASM/index.html">5.3 故障与系统管理模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../FASM/fault.html">5.3.1 故障处理</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id3">话题接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id6">服务接口</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/fault.html#id8">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../FASM/sudo.html">5.3.2 权限管理 （待上线）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../FASM/diag_codes.html">5.3.3 诊断码参考表</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id2">如何使用本表</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id3">告警级别说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#robot-sig">后处理信号（robot_sig）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id4">高危故障速览</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id6">PDU（驱动控制单元）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id9">健康管理模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#ecat-ethercat">硬件抽象层（ECAT，EtherCAT 关节控制）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id10">感知模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id11">硬件抽象层（传感器）</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#slam">SLAM 模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id12">导航模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id13">运控模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id14">交互模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id15">状态管理模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id16">建图模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id17">定位模块</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../FASM/diag_codes.html#id18">硬件抽象层（电源）</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../hal/index.html">5.4 硬件抽象模块</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../hal/sensor.html">5.4.1 传感器接口</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id2">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id6">标准传感器消息</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#imu">IMU话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id7">头部触摸状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#rgb">后视RGB相机话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#stereo-camera-topics">双目相机话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#interface-rgbd-camera">深度相机话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#interface-lidar">Lidar话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#gnss">GNSS话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id8">编程示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/sensor.html#id9">安全注意事项</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../hal/pmu.html">5.4.2 电源管理单元 (PMU)</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../hal/pmu.html#id1">核心功能</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/pmu.html#id5">电源管理话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../hal/pmu.html#id6">安全注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../perception/index.html">5.5 感知模块（选装）</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../perception/vision.html">5.5.1 视觉(待开放)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../perception/SLAM.html">5.5.2 SLAM（选装）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../perception/SLAM.html#id1">地图构建</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../perception/SLAM.html#id2">地图获取</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../perception/SLAM.html#id3">重定位</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../perception/SLAM.html#map-params-lookup">地图标识与坐标的获取</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../perception/SLAM.html#id5">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../perception/navigation.html">5.5.3 导航（选装）</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../perception/navigation.html#id2">导航任务话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../perception/navigation.html#id4">接口说明</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../perception/navigation.html#nav-coordinate-conversion">坐标转换</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../perception/navigation.html#id11">编程示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../perception/visualization.html">5.5.4 数据可视化</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../perception/visualization.html#foxglove">Foxglove 可视化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../perception/visualization.html#rsview">RSView 可视化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../perception/visualization.html#rviz">RViz 可视化</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../perception/visualization.html#id17">系统状态、日志、通信可视化</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../system_state/index.html">5.6 系统模式与开发者模式</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id2">5.6.1 查询系统状态</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../system_state/index.html#id3">系统状态话题</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../system_state/index.html#id4">查询系统模式服务</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id5">5.6.2 进入开发者模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id6">5.6.3 编程示例</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id7">5.6.4 技术细节</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../system_state/index.html#id8">5.6.5 安全注意事项</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../example/index.html">6 <i class='fa fa-code'></i> 示例代码</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../example/Python.html">6.1 Python接口使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-migrate-system-state">6.1.1 进入开发者模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-mc-action">6.1.2 获取机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-set-mc-action">6.1.3 设置机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-preset-motion">6.1.4 设置机器人动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-hand-control">6.1.5 夹爪控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-omnihand-control">6.1.6 灵巧手控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-omnihand-touch">6.1.7 灵巧手触觉数据（T2.1支持）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-set-mc-input-source">6.1.8 注册二开输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-mc-input-source">6.1.9 获取当前输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-locomotion">6.1.10 机器人走跑控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-motocontrol">6.1.11 关节电机控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-joint-control">机器人关节控制示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-keyboard">6.1.12 键盘控制机器人</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-take-photo">6.1.13 拍照</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-cameras">6.1.14 相机推流示例集</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-echo-camera-rgbd">深度相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-echo-camera-stereo">双目相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Python.html#py-echo-camera-head-rear">头部后置单目相机数据订阅</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-head-touch-sensor">6.1.15 头部触摸传感器数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-lidar-data">6.1.16 激光雷达数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-imu-data">6.1.17 IMU数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-video">6.1.18 播放视频</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-audio">6.1.19 音频文件播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-tts">6.1.20 TTS (文字转语音)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-mic-receiver">6.1.21 麦克风数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-mic-raw-receiver">6.1.22 麦克风原始流式数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-mic-source">6.1.23 获取当前麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-set-mic-source">6.1.24 切换麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-audio-stream">6.1.25 原始流式音频播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-emoji">6.1.26 表情控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-slam">6.1.27 地图构建</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-relocate">6.1.28 使用地图进行重定位</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-get-map">6.1.29 获取已存储的地图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-navigation">6.1.30 导航</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-linkcraft-action">6.1.31 播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-linkcraft-action-multi">6.1.32 群控播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-play-lights">6.1.33 LED灯带控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-echo-gnss-data">6.1.34 GNSS定位数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-upper-body-control">6.1.35 上肢控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Python.html#py-hds-diagnostics">6.1.36 订阅 HDS 诊断信息 / 查询历史事件</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../example/Cpp.html">6.2 C++接口使用示例</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-migrate-system-state">6.2.1 进入开发者模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-mc-action">6.2.2 获取机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-set-mc-action">6.2.3 设置机器人模式</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-preset-motion">6.2.4 设置机器人动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-hand-control">6.2.5 夹爪控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-omnihand-control">6.2.6 灵巧手控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-omnihand-touch">6.2.7 灵巧手触觉数据（T2.1支持）</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-set-mc-input-source">6.2.8 注册二开输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-mc-input-source">6.2.9 获取当前输入源</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-locomotion">6.2.10 机器人走跑控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-motocontrol">6.2.11 关节电机控制</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-joint-control">机器人关节控制示例</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-keyboard">6.2.12 键盘控制机器人</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-take-photo">6.2.13 拍照</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-cameras">6.2.14 相机推流示例集</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-camera-rgbd">深度相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-camera-stereo">双目相机数据订阅</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-camera-head-rear">头部后置单目相机数据订阅</a></li>
+</ul>
+</li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-head-touch-sensor">6.2.15 头部触摸传感器数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-lidar-data">6.2.16 激光雷达数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-imu-data">6.2.17 IMU数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-video">6.2.18 播放视频</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-audio">6.2.19 音频文件播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-tts">6.2.20 TTS (文字转语音)</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-mic-receiver">6.2.21 麦克风数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-mic-raw-receiver">6.2.22 麦克风原始流式数据接收</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-mic-source">6.2.23 获取当前麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-set-mic-source">6.2.24 切换麦克风</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-audio-stream">6.2.25 原始流式音频播放</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-emoji">6.2.26 表情控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-slam">6.2.27 地图构建</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-relocate">6.2.28 使用地图进行重定位</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-get-map">6.2.29 获取已存储的地图</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-navigation">6.2.30 导航</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-linkcraft-action">6.2.31 播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-linkcraft-action-multi">6.2.32 群控播放灵创动作</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-play-lights">6.2.33 LED灯带控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-echo-gnss-data">6.2.34 GNSS定位数据订阅</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-upper-body-control">6.2.35 上肢控制</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../example/Cpp.html#cpp-hds-diagnostics">6.2.36 订阅 HDS 诊断信息 / 查询历史事件</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq/index.html">7 <i class='fa-regular fa-circle-question'></i> FAQ</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../faq/temp_works.html">8 <i class='fa fa-gears'></i> 特殊过渡方案声明</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../faq/temp_works.html#agent-only-voice">8.1 关闭 X2 自带的交互能力，开发您自己的语音系统</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../faq/temp_works.html#id2">8.1.1 临时关闭内置交互系统操作步骤</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../faq/temp_works.html#id3">8.1.2 恢复内置交互系统操作步骤</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../faq/temp_works.html#v0-7-xmcaction">8.2 机器人运动状态精简，v0.7.x及之前的部分McAction状态码不再支持</a></li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../end_notes.html">9 <i class='fa fa-triangle-exclamation'></i> 二次开发边界与声明</a></li>
+</ul>
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="../../sim_rl/index.html"><i class='fa fa-laptop-code'></i> 仿真与强化学习</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../rl_index.html">X2 RL Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../rl_contents.html">1 使用说明</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id2">1.1 环境依赖</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id3">1.2 快速使用</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#rl">1.3 运行 RL 模型示例</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id7">1.4 目录结构</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id8">1.5 模型部署</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../rl_contents.html#id9">1.6 通信协议</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../sim_index.html">X2 Sim + MC Deployment</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../sim_contents.html">1 X2 MuJoCo 运控仿真</a><ul>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#id1">1.1 目录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-components">1.2 软件组成</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-prerequisites">1.3 前置条件</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-prepare-files">1.4 准备软件目录</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-local-setup">1.5 方案一：本地部署</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#docker">1.6 方案二：Docker 部署</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-verify">1.7 验证运动控制</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-stop">1.8 停止环境</a></li>
+<li class="toctree-l4"><a class="reference internal" href="../../sim_contents.html#sim-faq">1.9 常见问题</a></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../changelog.html"><i class='fa fa-scroll'></i> 版本更新记录</a><ul>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v1-1-0">Changelog v1.1.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id2">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id3">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id4">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v1-0-0">Changelog v1.0.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id5">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id6">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id7">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-9-0">Changelog v0.9.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id8">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id9">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id10">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-8-2">Changelog v0.8.2</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id11">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id12">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id13">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-8-1">Changelog v0.8.1</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id14">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id15">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id16">迭代优化掉的功能</a></li>
+</ul>
+</li>
+<li class="toctree-l2"><a class="reference internal" href="../../changelog.html#changelog-v0-8-0">Changelog v0.8.0</a><ul>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id17">新开放功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id18">现有功能调整</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id19">迭代优化掉的功能</a></li>
+<li class="toctree-l3"><a class="reference internal" href="../../changelog.html#id20">其他更新</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toctree-l1"><a class="reference internal" href="../../feedback.html"><i class='fa-regular fa-envelope'></i> AimDK使用问题反馈</a></li>
+</ul>
+
+        </div>
+      </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap"><nav class="wy-nav-top" aria-label="移动版导航菜单" >
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../../index.html">AimDK_X2</a>
+      </nav>
+
+      <div class="wy-nav-content">
+        <div class="rst-content style-external-links">
+          <div role="navigation" aria-label="页面导航">
+  <ul class="wy-breadcrumbs">
+      <li><a href="../../index.html" class="icon icon-home" aria-label="Home"></a></li>
+          <li class="breadcrumb-item"><a href="../index.html"><span class="section-number">5 </span><i class='fa fa-plug'></i> 接口说明</a></li>
+          <li class="breadcrumb-item"><a href="index.html"><span class="section-number">5.2 </span>交互模块</a></li>
+      <li class="breadcrumb-item active"><span class="section-number">5.2.1 </span>语音控制</li>
+      <li class="wy-breadcrumbs-aside">
+      </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+           <div itemprop="articleBody">
+             
+  <section class="tex2jax_ignore mathjax_ignore" id="id1">
+<h1><span class="section-number">5.2.1 </span>语音控制<a class="headerlink" href="#id1" title="Link to this heading"></a></h1>
+<p><strong>语音控制接口提供了完整的语音交互能力，包括语音合成、语音识别、音频降噪、音频播放和音量控制等功能。</strong></p>
+<section id="id2">
+<h2>核心特性<a class="headerlink" href="#id2" title="Link to this heading"></a></h2>
+<section id="tts">
+<h3>语音合成 (TTS)<a class="headerlink" href="#tts" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>文本转语音</strong>：将文本转换为自然语音</p></li>
+<li><p><strong>多语言支持</strong>：支持中文、英文等多种语言</p></li>
+<li><p><strong>情感语音</strong>：支持不同情感风格的语音合成</p></li>
+<li><p><strong>优先级管理</strong>：支持多级优先级控制</p></li>
+</ul>
+</section>
+<section id="asr">
+<h3>语音识别 (ASR)<a class="headerlink" href="#asr" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>实时识别</strong>：支持实时语音识别</p></li>
+<li><p><strong>多语言识别</strong>：支持中文、英文等多种语言</p></li>
+<li><p><strong>音频流处理</strong>：支持音频流实时处理</p></li>
+</ul>
+</section>
+<section id="id3">
+<h3>音频处理<a class="headerlink" href="#id3" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>实时降噪</strong>：支持实时音频降噪处理</p></li>
+<li><p><strong>语音活动检测</strong>：支持VAD（Voice Activity Detection）</p></li>
+<li><p><strong>流式传输</strong>：支持降噪后音频流式传输</p></li>
+</ul>
+</section>
+<section id="id4">
+<h3>音频播放<a class="headerlink" href="#id4" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>音频流播放</strong>：支持音频数据流播放</p></li>
+<li><p><strong>优先级控制</strong>：支持播放优先级管理</p></li>
+<li><p><strong>格式支持</strong>：支持多种音频格式</p></li>
+</ul>
+</section>
+<section id="id5">
+<h3>音量控制<a class="headerlink" href="#id5" title="Link to this heading"></a></h3>
+<ul class="simple">
+<li><p><strong>音量调节</strong>：支持系统音量调节</p></li>
+<li><p><strong>静音控制</strong>：支持静音/取消静音</p></li>
+<li><p><strong>音量查询</strong>：支持当前音量查询</p></li>
+</ul>
+</section>
+</section>
+<section id="id6">
+<h2>音量控制服务<a class="headerlink" href="#id6" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>服务名称</p></th>
+<th class="head"><p>数据类型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/GetVolume</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rossrv-getvolume"><code class="docutils literal notranslate"><span class="pre">GetVolume</span></code></a></p></td>
+<td><p>查询音量</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/SetVolume</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rossrv-setvolume"><code class="docutils literal notranslate"><span class="pre">SetVolume</span></code></a></p></td>
+<td><p>设置音量</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/GetMute</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rossrv-getmute"><code class="docutils literal notranslate"><span class="pre">GetMute</span></code></a></p></td>
+<td><p>查询静音</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/SetMute</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rossrv-setmute"><code class="docutils literal notranslate"><span class="pre">SetMute</span></code></a></p></td>
+<td><p>设置静音</p></td>
+</tr>
+</tbody>
+</table>
+<ul id="def-rossrv-getvolume">
+<li><p><code class="docutils literal notranslate"><span class="pre">GetVolume</span></code> ros2-srv &#64; hal/audio/srv/GetVolume.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 获取音量</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/GetVolume</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">request</span><span class="w">            </span><span class="c1"># 请求头</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">reponse</span><span class="w">           </span><span class="c1"># 响应头</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">audio_volume</span><span class="w">              </span><span class="c1"># 当前音量（范围：0-100）</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<ul id="def-rossrv-setvolume">
+<li><p><code class="docutils literal notranslate"><span class="pre">SetVolume</span></code> ros2-srv &#64; hal/audio/srv/SetVolume.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 设置音量</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/SetVolume</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">request</span><span class="w">            </span><span class="c1"># 请求头</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">audio_volume</span><span class="w">              </span><span class="c1"># 音量值（范围：0-100）</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">reponse</span><span class="w">           </span><span class="c1"># 响应头</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">audio_volume</span><span class="w">              </span><span class="c1"># 当前音量（范围：0-100）</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<ul id="def-rossrv-getmute">
+<li><p><code class="docutils literal notranslate"><span class="pre">GetMute</span></code> ros2-srv &#64; hal/audio/srv/GetMute.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 获取静音状态</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/GetMute</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">request</span><span class="w">            </span><span class="c1"># 请求头</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">reponse</span><span class="w">           </span><span class="c1"># 响应头</span>
+<span class="n">bool</span><span class="w"> </span><span class="n">is_mute</span><span class="w">                     </span><span class="c1"># 当前静音状态</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<ul id="def-rossrv-setmute">
+<li><p><code class="docutils literal notranslate"><span class="pre">SetMute</span></code> ros2-srv &#64; hal/audio/srv/SetMute.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 设置静音</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/SetMute</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">request</span><span class="w">            </span><span class="c1"># 请求头</span>
+<span class="n">bool</span><span class="w"> </span><span class="n">is_mute</span><span class="w">                     </span><span class="c1"># 静音状态</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">reponse</span><span class="w">           </span><span class="c1"># 响应头</span>
+<span class="n">bool</span><span class="w"> </span><span class="n">is_mute</span><span class="w">                     </span><span class="c1"># 当前静音状态</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><strong>SetVolume 与 SetMute 联动</strong>：<code class="docutils literal notranslate"><span class="pre">SetVolume(0)</span></code> 自动静音，<code class="docutils literal notranslate"><span class="pre">SetVolume(&gt;0)</span></code> 自动取消静音。<code class="docutils literal notranslate"><span class="pre">SetMute</span></code> 不改变音量。</p>
+</div>
+</section>
+<section id="id7">
+<h2>语音合成服务<a class="headerlink" href="#id7" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>服务名称</p></th>
+<th class="head"><p>数据类型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/PlayTts</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PlayTts</span></code></p></td>
+<td><p>语音合成(文字转语音)播放</p></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">PlayTts</span></code> ros2-srv &#64; interaction/srv/PlayTts.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 语音合成播放</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/PlayTts</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">header</span>
+<span class="n">PlayTtsRequest</span><span class="w"> </span><span class="n">tts_req</span><span class="w"> </span><span class="c1">#内嵌Request msg</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">header</span>
+<span class="n">PlayTtsResponse</span><span class="w"> </span><span class="n">tts_resp</span><span class="w">  </span><span class="c1">#内嵌Response msg</span>
+</pre></div>
+</div>
+<p>其中</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">PlayTtsRequest</span></code> ros2-msg &#64; interaction/msg/PlayTtsRequest.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 内嵌Request msg</span>
+
+<span class="n">string</span><span class="w"> </span><span class="n">text</span><span class="w">                      </span><span class="c1"># 文本内容</span>
+<span class="n">TtsPriorityLevel</span><span class="w"> </span><span class="n">priority_level</span><span class="w">  </span><span class="c1"># 优先级级别 (见下方TtsPriorityLevel说明)</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">priority_weight</span><span class="w">           </span><span class="c1"># 优先级权重 (0-99)</span>
+<span class="n">string</span><span class="w"> </span><span class="n">domain</span><span class="w">                    </span><span class="c1"># 调用方来源</span>
+<span class="n">string</span><span class="w"> </span><span class="n">trace_id</span><span class="w">                  </span><span class="c1"># 请求追踪ID</span>
+<span class="n">bool</span><span class="w"> </span><span class="n">is_interrupted</span><span class="w">              </span><span class="c1"># 是否打断同等优先级播报(不打断时进播放队列)</span>
+</pre></div>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">TtsPriorityLevel</span></code> ros2-msg &#64; interaction/msg/TtsPriorityLevel.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># TTS优先级级别</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">value</span><span class="w">                      </span><span class="c1"># 优先级值</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">TtsPriorityLevel</span></code>可用级别:</p>
+<table class="docutils align-default" id="tbl-tts-prioritylevel">
+<thead>
+<tr class="row-odd"><th class="head"><p>级别</p></th>
+<th class="head"><p>数值</p></th>
+<th class="head"><p>说明</p></th>
+<th class="head"><p>使用场景</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>紧急安全层(SAFETY_L10)</p></td>
+<td><p>10</p></td>
+<td><p>最高优先级</p></td>
+<td><p>安全警告、紧急通知</p></td>
+</tr>
+<tr class="row-odd"><td><p>危险预警层(WARNING_L8)</p></td>
+<td><p>8</p></td>
+<td><p>高优先级</p></td>
+<td><p>危险提醒、警告信息</p></td>
+</tr>
+<tr class="row-even"><td><p>系统提示层(SYSTEM_L7)</p></td>
+<td><p>7</p></td>
+<td><p>中高优先级</p></td>
+<td><p>系统语音播报</p></td>
+</tr>
+<tr class="row-odd"><td><p>交互响应层(INTERACTION_L6)</p></td>
+<td><p>6</p></td>
+<td><p>中优先级</p></td>
+<td><p>用户交互、对话响应</p></td>
+</tr>
+<tr class="row-even"><td><p>任务执行层(MISSION_L4)</p></td>
+<td><p>4</p></td>
+<td><p>中低优先级</p></td>
+<td><p>任务执行、状态播报</p></td>
+</tr>
+<tr class="row-odd"><td><p>主动服务层(SERVICE_L2)</p></td>
+<td><p>2</p></td>
+<td><p>低优先级</p></td>
+<td><p>主动服务、提醒</p></td>
+</tr>
+<tr class="row-even"><td><p>后台服务层(BACKGROUND_L1)</p></td>
+<td><p>1</p></td>
+<td><p>最低优先级</p></td>
+<td><p>后台服务、日志</p></td>
+</tr>
+</tbody>
+</table>
+<p>声音播放优先级机制说明:</p>
+<ul class="simple">
+<li><p>本优先级体系适用于语音合成播放(PlayTts)</p></li>
+<li><p><strong>优先级比较</strong>：单纯的数字比大小，数值越高优先级越高</p></li>
+<li><p><strong>相等优先级行为</strong>：由 <code class="docutils literal notranslate"><span class="pre">is_interrupted</span></code> 参数控制</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_interrupted=true</span></code>：打断当前播报</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">is_interrupted=false</span></code>：进入队列排队播报</p></li>
+</ul>
+</li>
+<li><p>打断时当前播放队列将被清空</p></li>
+<li><p>紧急安全层优先级最高，不被任何其他优先级打断</p></li>
+</ul>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p><strong>避免语音播报冲突：</strong></p>
+<p>系统运行时，以下模块会自动调用 PlayTts，可能打断用户的语音播报：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">task_manager</span></code>（运控计算单元 PC1，10.0.1.40）：在故障诊断场景下以 <code class="docutils literal notranslate"><span class="pre">SAFETY_L10</span></code>（如摔倒/阻尼倒/过温）或 <code class="docutils literal notranslate"><span class="pre">WARNING_L8</span></code>（如导航中断/过温提示）自动播报。其中 <code class="docutils literal notranslate"><span class="pre">SAFETY_L10</span></code> 是最高优先级，无法被抢占；用户使用 <code class="docutils literal notranslate"><span class="pre">SYSTEM_L7</span></code> 可挡住 <code class="docutils literal notranslate"><span class="pre">WARNING_L8</span></code> 及以下，但会覆盖故障语音提示（如摔倒保护、过温告警等），导致用户无法通过语音感知这些故障。</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">interaction_slave</span></code>（交互计算单元 PC3，10.0.1.42）：在充电状态变化等场景下以 <code class="docutils literal notranslate"><span class="pre">INTERACTION_L6</span></code>（priority_level=6, is_interrupted=true）自动调用 PlayTts。使用高于 6 的 <code class="docutils literal notranslate"><span class="pre">priority_level</span></code>（如 <code class="docutils literal notranslate"><span class="pre">SYSTEM_L7</span></code> 及以上）可避免被打断。</p></li>
+</ul>
+<p>如需彻底停止 <code class="docutils literal notranslate"><span class="pre">task_manager</span></code> 的自动播报，可在运控计算单元（PC1，10.0.1.40）上执行：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>aima<span class="w"> </span>em<span class="w"> </span>stop-app<span class="w"> </span>task_manager
+</pre></div>
+</div>
+<p>如需彻底停止 <code class="docutils literal notranslate"><span class="pre">interaction_slave</span></code> 的自动播报，可在交互计算单元（PC3，10.0.1.42）上执行：</p>
+<div class="highlight-bash notranslate"><div class="highlight"><pre><span></span>aima<span class="w"> </span>em<span class="w"> </span>stop-app<span class="w"> </span>interaction_slave
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>使用高优先级或关闭系统模块后，故障语音提示（如摔倒保护、过温告警等）可能被覆盖或不再播报。建议同时订阅 HDS 诊断话题（<code class="docutils literal notranslate"><span class="pre">/aima/hds/diag_code_list</span></code>、<code class="docutils literal notranslate"><span class="pre">/aima/hds/post_proc/signal</span></code>）以程序化方式监测系统安全警报，确保不遗漏关键故障信息。详见 <a class="reference internal" href="../FASM/fault.html"><span class="std std-doc">故障处理</span></a>。</p>
+</div>
+</div>
+<div class="docutils">
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p>音频文件播放(PlayAudioFile)使用与 PlayTts <strong>不同的优先级体系</strong>，通过音频焦点机制管理，详见<a class="reference internal" href="#audio-playback-raw">音频流播放功能集</a>。</p>
+</div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul id="def-rosmsg-playttsresponse">
+<li><p><code class="docutils literal notranslate"><span class="pre">PlayTtsResponse</span></code> ros2-msg &#64; interaction/msg/PlayTtsResponse.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 内嵌Response msg</span>
+<span class="n">string</span><span class="w"> </span><span class="n">text</span><span class="w">                      </span><span class="c1"># 响应文本</span>
+<span class="n">TtsPriorityLevel</span><span class="w"> </span><span class="n">priority_level</span><span class="w">  </span><span class="c1"># 优先级级别</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">priority_weight</span><span class="w">           </span><span class="c1"># 优先级权重</span>
+<span class="n">string</span><span class="w"> </span><span class="n">domain</span><span class="w">                    </span><span class="c1"># 调用方来源</span>
+<span class="n">string</span><span class="w"> </span><span class="n">trace_id</span><span class="w">                  </span><span class="c1"># 请求追踪ID</span>
+<span class="n">bool</span><span class="w"> </span><span class="n">is_success</span><span class="w">                  </span><span class="c1"># 是否成功</span>
+<span class="n">string</span><span class="w"> </span><span class="n">error_message</span><span class="w">             </span><span class="c1"># 错误信息</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">estimated_duration</span><span class="w">        </span><span class="c1"># 预计耗时（单位：ms，当前固件版本始终返回 0；如需预估时长，请调用 GetTtsDuration 服务）</span>
+<span class="n">uint8</span><span class="w"> </span><span class="n">error_code</span><span class="w">                 </span><span class="c1"># 错误码（0 (ERROR_NONE 无错误), 1 (ERROR_HIGHER_PRIORITY_BUSY 更高优先级播报占用), 2 (ERROR_NETWORK_DISCONNECTED 预留), 3 (ERROR_UNKNOWN 未知错误)）</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id8">
+<h2>音频文件播放服务<a class="headerlink" href="#id8" title="Link to this heading"></a></h2>
+<p>调用 <code class="docutils literal notranslate"><span class="pre">PlayAudioFile</span></code> 服务，指定音频文件路径（<code class="docutils literal notranslate"><span class="pre">file_path</span></code> 填父目录绝对路径，<code class="docutils literal notranslate"><span class="pre">file_name</span></code> 填文件名）和优先级，即可触发播放。响应中 <code class="docutils literal notranslate"><span class="pre">reponse.status.value</span></code> 为状态码：<code class="docutils literal notranslate"><span class="pre">1</span></code>(SUCCESS)=成功，<code class="docutils literal notranslate"><span class="pre">2</span></code>(FAILURE)=焦点申请失败，<code class="docutils literal notranslate"><span class="pre">5</span></code>(INVALID)=参数无效（文件名/格式不支持/文件不可访问/数据长度为 0 等）。</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>服务名称</p></th>
+<th class="head"><p>数据类型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/PlayAudioFile</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">PlayAudioFile</span></code></p></td>
+<td><p>音频文件播放</p></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">PlayAudioFile</span></code> ros2-srv &#64; hal/audio/srv/PlayAudioFile.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 播放音频文件</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/PlayAudioFile</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">request</span><span class="w">            </span><span class="c1"># 请求头</span>
+<span class="n">AudioFile</span><span class="w"> </span><span class="n">file</span><span class="w">                   </span><span class="c1"># 音频文件信息（必要项）</span>
+<span class="n">builtin_interfaces</span><span class="o">/</span><span class="n">Time</span><span class="w"> </span><span class="n">play_stamps</span><span class="w">  </span><span class="c1"># 可选，指定播放时刻（UTC），默认立即播放</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">reponse</span><span class="w">           </span><span class="c1"># 响应头</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><code class="docutils literal notranslate"><span class="pre">reponse.status.value</span></code> 恒为 <code class="docutils literal notranslate"><span class="pre">SUCCESS(1)</span></code>，无论是否获得焦点。判断是否获得焦点须看 <code class="docutils literal notranslate"><span class="pre">focus_response.focus_gain</span></code>（<code class="docutils literal notranslate"><span class="pre">true</span></code> = 已获得，<code class="docutils literal notranslate"><span class="pre">false</span></code> = 未获得）。</p>
+</div>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">AudioFile</span></code> ros2-msg &#64; hal/audio/msg/AudioFile.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="n">string</span><span class="w"> </span><span class="n">pkg_name</span><span class="w">        </span><span class="c1"># 必要项，标识调用方来源</span>
+<span class="n">string</span><span class="w"> </span><span class="n">file_name</span><span class="w">       </span><span class="c1"># 必要项，文件名</span>
+<span class="n">string</span><span class="w"> </span><span class="n">file_path</span><span class="w">       </span><span class="c1"># 必要项，文件路径（不设置时使用系统默认路径，不以文件名结尾）</span>
+<span class="n">AudioInfo</span><span class="w"> </span><span class="n">info</span><span class="w">         </span><span class="c1"># PCM文件必填,WAV文件不使用（从文件头自动解析采样率和声道数）</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">priority</span><span class="w">        </span><span class="c1"># 必要项，优先级(1~10, 默认6)</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">priority_weight</span><span class="w"> </span><span class="c1"># 可选项，优先级权重（范围：0~99），priority + priority_weight% 为最终优先级</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p>注意事项：</p>
+<ul class="simple">
+<li><p>音频文件需要是PCM编码的原始文件（要求后缀.pcm）或WAV文件（要求后缀.wav，编码须为 PCM 或配套 PCM SubFormat 的 WAVE_FORMAT_EXTENSIBLE），不支持MP3等其他格式</p></li>
+<li><p>音频数据须为16bit有符号整型PCM（S16LE）格式，数据长度不得为0。采样率和声道数不限，系统会自动重采样至16kHz/单声道；建议使用16kHz/单声道以获得最佳效果</p></li>
+<li><p>PCM文件须通过<code class="docutils literal notranslate"><span class="pre">info</span></code>字段指定<code class="docutils literal notranslate"><span class="pre">sample_rate</span></code>和<code class="docutils literal notranslate"><span class="pre">channels</span></code>；WAV文件不使用<code class="docutils literal notranslate"><span class="pre">info</span></code>字段，从文件头自动解析采样率和声道数</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">file_path</span></code>填父目录绝对路径（如<code class="docutils literal notranslate"><span class="pre">/var/tmp/my_audio</span></code>），<code class="docutils literal notranslate"><span class="pre">file_name</span></code>填文件名（如<code class="docutils literal notranslate"><span class="pre">test.wav</span></code>）</p></li>
+<li><p>音频文件须放置于交互计算单元（PC3，10.0.1.42）上，不在开发计算单元（PC2）上</p></li>
+<li><p>音频文件夹及该文件夹所有父目录应当为所有用户可访问读取（建议在/var/tmp/下创建子目录存放）</p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="audio-playback-raw">
+<h2>音频流播放功能集<a class="headerlink" href="#audio-playback-raw" title="Link to this heading"></a></h2>
+<p>提供原始音频流播放支持</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p><strong>焦点管理说明</strong></p>
+<p>通过 <code class="docutils literal notranslate"><span class="pre">/aima/hal/audio/playback</span></code> 话题推送音频数据时，hal_audio 订阅端<strong>不会自动请求焦点</strong>。用户需在播放前自行调用 <code class="docutils literal notranslate"><span class="pre">RequestAudioFocus</span></code> 服务申请焦点，否则可能与其他播放源冲突。</p>
+<p>仅 <code class="docutils literal notranslate"><span class="pre">PlayAudioFile</span></code> 服务内部会自动管理焦点。</p>
+</div>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>服务名称</p></th>
+<th class="head"><p>数据类型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/RequestAudioFocus</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rossrv-requestaudiofocus"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">RequestAudioFocus</span></code></span></a></p></td>
+<td><p>音频播放焦点申请</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/AbandonAudioFocus</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rossrv-abandonaudiofocus"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">AbandonAudioFocus</span></code></span></a></p></td>
+<td><p>音频播放焦点释放</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/StopAudioPlay</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rossrv-stopaudioplay"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">StopAudioPlay</span></code></span></a></p></td>
+<td><p>停止音频播放</p></td>
+</tr>
+</tbody>
+</table>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>话题名称</p></th>
+<th class="head"><p>数据类型</p></th>
+<th class="head"><p>描述</p></th>
+<th class="head"><p>QoS</p></th>
+<th class="head"><p>频率</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/aima/hal/audio/playback</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rosmsg-audioplayback"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">AudioPlayback</span></code></span></a></p></td>
+<td><p>音频流播放</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RELIABLE</span></code>+<code class="docutils literal notranslate"><span class="pre">VOLATILE</span></code></p></td>
+<td><p>用户发送（按需）</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/aima/hal/audio/focus_response</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rosmsg-focusresponse"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">FocusResponse</span></code></span></a></p></td>
+<td><p>音频焦点切换监听</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RELIABLE</span></code>+<code class="docutils literal notranslate"><span class="pre">TRANSIENT_LOCAL</span></code></p></td>
+<td><p>触发式（事件驱动）</p></td>
+</tr>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/aima/hal/audio/play_state</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rosmsg-playstatechange"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">PlayStateChange</span></code></span></a></p></td>
+<td><p>音频播放状态监听</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEST_EFFORT</span></code>+<code class="docutils literal notranslate"><span class="pre">TRANSIENT_LOCAL</span></code></p></td>
+<td><p>触发式（事件驱动）</p></td>
+</tr>
+</tbody>
+</table>
+<ul id="def-rossrv-requestaudiofocus">
+<li><p>RequestAudioFocus ros2-srv &#64; hal/audio/srv/RequestAudioFocus.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 音频播放焦点申请</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/RequestAudioFocus</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="c1"># 请求头</span>
+
+<span class="n">FocusRequester</span><span class="w"> </span><span class="n">focus_requester</span><span class="w"> </span><span class="c1"># 请求焦点信息</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">reponse</span><span class="w"> </span><span class="c1"># 响应头</span>
+
+<span class="n">FocusResponse</span><span class="w"> </span><span class="n">focus_response</span><span class="w"> </span><span class="c1"># 请求结果</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><code class="docutils literal notranslate"><span class="pre">reponse.status.value</span></code> 恒为 <code class="docutils literal notranslate"><span class="pre">SUCCESS(1)</span></code>，仅表示请求已被处理。判断是否获得焦点须看 <code class="docutils literal notranslate"><span class="pre">focus_response.focus_gain</span></code>（<code class="docutils literal notranslate"><span class="pre">true</span></code> = 已获得，<code class="docutils literal notranslate"><span class="pre">false</span></code> = 未获得）。</p>
+</div>
+<ul id="def-rosmsg-focusrequester">
+<li><p>FocusRequester ros2-msg &#64; hal/audio/msg/FocusRequester.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="n">string</span><span class="w"> </span><span class="n">pkg_name</span><span class="w"> </span><span class="c1"># 播放源标识</span>
+
+<span class="n">uint32</span><span class="w"> </span><span class="n">priority</span><span class="w"> </span><span class="c1"># 优先级（范围：1~10，默认6）</span>
+
+<span class="n">uint32</span><span class="w"> </span><span class="n">priority_weight</span><span class="w"> </span><span class="c1"># 权重（可选，范围：0~99），细分同优先级时的优先性</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<ul id="def-rosmsg-focusresponse-common">
+<li><p>FocusResponse ros2-msg &#64; hal/audio/msg/FocusResponse.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="n">string</span><span class="w"> </span><span class="n">pkg_name</span><span class="w"> </span><span class="c1"># 播放源标识</span>
+
+<span class="n">bool</span><span class="w"> </span><span class="n">focus_gain</span><span class="w"> </span><span class="c1"># 焦点结果</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul id="def-rossrv-abandonaudiofocus">
+<li><p>AbandonAudioFocus ros2-srv &#64; hal/audio/srv/AbandonAudioFocus.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 音频播放焦点释放</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/AbandonAudioFocus</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="c1"># 请求头</span>
+
+<span class="n">FocusRequester</span><span class="w"> </span><span class="n">focus_requester</span><span class="w"> </span><span class="c1"># 请求焦点信息</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">reponse</span><span class="w"> </span><span class="c1"># 响应头</span>
+
+<span class="n">FocusResponse</span><span class="w"> </span><span class="n">focus_response</span><span class="w"> </span><span class="c1"># 请求结果</span>
+</pre></div>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><code class="docutils literal notranslate"><span class="pre">reponse.status.value</span></code> 恒为 <code class="docutils literal notranslate"><span class="pre">SUCCESS(1)</span></code>，仅表示请求已被处理。判断焦点是否释放须看 <code class="docutils literal notranslate"><span class="pre">focus_response.focus_gain</span></code>。</p>
+</div>
+<ul class="simple">
+<li><p>FocusRequester, FocusResponse 定义如前所示<a class="reference internal" href="#def-rosmsg-focusrequester"><span class="std std-ref">&gt;&gt;</span></a></p></li>
+</ul>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p><strong>AbandonAudioFocus 注意事项</strong></p>
+<p>调用 <code class="docutils literal notranslate"><span class="pre">AbandonAudioFocus</span></code> 时，<code class="docutils literal notranslate"><span class="pre">focus_requester</span></code> 中的 <code class="docutils literal notranslate"><span class="pre">pkg_name</span></code>、<code class="docutils literal notranslate"><span class="pre">priority</span></code>、<code class="docutils literal notranslate"><span class="pre">priority_weight</span></code> 三个字段必须与对应 <code class="docutils literal notranslate"><span class="pre">RequestAudioFocus</span></code> 调用时所传入的值完全一致，否则焦点无法匹配和释放。</p>
+<p><strong>焦点抢占规则</strong>：高优先级或同等优先级的挑战者会抢占当前焦点持有者，并通过 <code class="docutils literal notranslate"><span class="pre">/aima/hal/audio/focus_response</span></code> 话题发布焦点丢失通知。同一 <code class="docutils literal notranslate"><span class="pre">pkg_name</span></code> 重复请求焦点时静默更新，不发布焦点丢失通知。</p>
+</div>
+</li>
+</ul>
+<ul id="def-rossrv-stopaudioplay">
+<li><p>StopAudioPlay ros2-srv &#64; hal/audio/srv/StopAudioPlay.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 停止音频播放</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/StopAudioPlay</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">request</span><span class="w"> </span><span class="c1"># 请求头</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">reponse</span><span class="w"> </span><span class="c1"># 响应头</span>
+</pre></div>
+</div>
+<p>调用此服务会立即清空播放队列和音频缓冲区,停止当前正在播放的音频。</p>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p>此服务会停止<strong>所有</strong>正在播放的音频, 需考虑告警播报等安全提示被阻断的风险</p>
+</div>
+</li>
+</ul>
+<ul id="def-rosmsg-audioplayback">
+<li><p>AudioPlayback ros2-msg &#64; hal/audio/msg/AudioPlayback.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 音频流播放</span>
+<span class="c1"># 话题名称: /aima/hal/audio/playback</span>
+
+<span class="n">builtin_interfaces</span><span class="o">/</span><span class="n">Time</span><span class="w"> </span><span class="n">stamps</span><span class="w"> </span><span class="c1"># 时间戳</span>
+
+<span class="n">AudioInfo</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="c1"># 音频格式</span>
+
+<span class="n">AudioData</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="c1"># 音频数据</span>
+
+<span class="n">string</span><span class="w"> </span><span class="n">pkg_name</span><span class="w"> </span><span class="c1"># 播放源标识（变化时清空播放缓存，打断当前播放）</span>
+
+<span class="n">string</span><span class="w"> </span><span class="n">token_id</span><span class="w"> </span><span class="c1"># 预留</span>
+</pre></div>
+</div>
+<blockquote>
+<div><p><strong>说明</strong>：当不同 <code class="docutils literal notranslate"><span class="pre">pkg_name</span></code> 的消息到达时，hal_audio 会 flush 所有旧数据（清空队列和 ring buffer），发布 <code class="docutils literal notranslate"><span class="pre">PLAYER_STATE_STOPED</span></code>，然后开始播放新数据。不同 <code class="docutils literal notranslate"><span class="pre">pkg_name</span></code> 的消息不会共存。</p>
+</div></blockquote>
+<ul id="def-rosmsg-audioinfo">
+<li><p>AudioInfo ros2-msg &#64; hal/audio/msg/AudioInfo.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="w"> </span><span class="n">channels</span><span class="w"> </span><span class="c1"># 通道数（播放PCM文件和音频流时必填）</span>
+
+<span class="n">uint32</span><span class="w"> </span><span class="n">sample_rate</span><span class="w"> </span><span class="c1"># 采样率（单位：Hz，播放PCM文件和音频流时必填）</span>
+
+<span class="n">uint32</span><span class="w"> </span><span class="n">size</span><span class="w"> </span><span class="c1"># 预留</span>
+
+<span class="n">string</span><span class="w"> </span><span class="n">sample_format</span><span class="w"> </span><span class="c1"># 预留</span>
+
+<span class="n">string</span><span class="w"> </span><span class="n">coding_format</span><span class="w"> </span><span class="c1"># 预留</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<blockquote>
+<div><p><strong>说明</strong>：<code class="docutils literal notranslate"><span class="pre">size</span></code>、<code class="docutils literal notranslate"><span class="pre">sample_format</span></code> 和 <code class="docutils literal notranslate"><span class="pre">coding_format</span></code> 为预留字段，系统始终按 S16LE PCM 处理数据。WAV 文件播放时 <code class="docutils literal notranslate"><span class="pre">info</span></code> 字段整体不被读取（采样率和声道数从 WAV 文件头自动解析）。</p>
+</div></blockquote>
+<ul id="def-rosmsg-audiodata">
+<li><p>AudioData ros2-msg &#64; hal/audio/msg/AudioData.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="n">uint8</span><span class="o">[]</span><span class="w"> </span><span class="n">data</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</li>
+</ul>
+<ul id="def-rosmsg-focusresponse">
+<li><p>FocusResponse ros2-msg &#64; hal/audio/msg/FocusResponse.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 音频焦点切换监听</span>
+<span class="c1"># 话题名称: /aima/hal/audio/focus_response</span>
+
+<span class="n">string</span><span class="w"> </span><span class="n">pkg_name</span><span class="w"> </span><span class="c1"># 播放源标识</span>
+
+<span class="n">bool</span><span class="w"> </span><span class="n">focus_gain</span><span class="w"> </span><span class="c1"># 焦点结果（仅在焦点被抢占时发布，focus_gain 始终为 false；申请/释放动作本身不在此话题通知）</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<ul id="def-rosmsg-playstatechange">
+<li><p>PlayStateChange ros2-msg &#64; hal/audio/msg/PlayStateChange.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 音频播放状态监听</span>
+<span class="c1"># 话题名称: /aima/hal/audio/play_state</span>
+
+<span class="n">string</span><span class="w"> </span><span class="n">pkg_name</span><span class="w"> </span><span class="c1"># 播放源标识</span>
+
+<span class="n">PlayStateType</span><span class="w"> </span><span class="n">state</span><span class="w"> </span><span class="c1"># 播放状态（state.value：0 (PLAYER_STATE_CLOSED 关闭), 1 (PLAYER_STATE_PLAYING 播放中), 2 (PLAYER_STATE_STOPED 停止)）</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><strong>PlayStateType 状态转换</strong>：</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">CLOSED(0)</span></code>：仅在模块初始化时发布一次，之后不再出现</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">PLAYING(1)</span></code> ↔ <code class="docutils literal notranslate"><span class="pre">STOPPED(2)</span></code>：开始播放时推送 <code class="docutils literal notranslate"><span class="pre">PLAYING</span></code>，播放结束/中断/缓冲区耗尽时推送 <code class="docutils literal notranslate"><span class="pre">STOPPED</span></code>，两者交替出现</p></li>
+</ul>
+</div>
+</section>
+<section id="mic-receiver-vad">
+<h2>MIC音频流采集话题<a class="headerlink" href="#mic-receiver-vad" title="Link to this heading"></a></h2>
+<p>支持获取实时降噪后的语音活动检测(VAD, Voice Activity Detection)事件及相应音频流、也支持获取原始音频流</p>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>话题名称</p></th>
+<th class="head"><p>数据类型</p></th>
+<th class="head"><p>描述</p></th>
+<th class="head"><p>QoS</p></th>
+<th class="head"><p>频率</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/agent/process_audio_output</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rosmsg-vad"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">ProcessedAudioOutput</span></code></span></a></p></td>
+<td><p>VAD音频采集</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">BEST_EFFORT</span></code>+<code class="docutils literal notranslate"><span class="pre">TRANSIENT_LOCAL</span></code></p></td>
+<td><p>触发式, 识别到语言后先将识别阶段堆积的数据极速发出, 后续约25Hz</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/aima/hal/audio/capture</span></code></p></td>
+<td><p><a class="reference internal" href="#def-rosmsg-audiocapture"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">AudioCapture</span></code></span></a></p></td>
+<td><p>原始音频采集</p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">RELIABLE</span></code>+<code class="docutils literal notranslate"><span class="pre">VOLATILE</span></code></p></td>
+<td><p>33.3Hz</p></td>
+</tr>
+</tbody>
+</table>
+<ul id="def-rosmsg-vad">
+<li><p><code class="docutils literal notranslate"><span class="pre">ProcessedAudioOutput</span></code> ros2-msg &#64; interaction/msg/ProcessedAudioOutput.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="n">MessageHeader</span><span class="w"> </span><span class="n">header</span><span class="w">  </span><span class="c1"># 消息头（未启用）</span>
+
+<span class="n">uint32</span><span class="w"> </span><span class="n">stream_id</span><span class="w">  </span><span class="c1"># 音频流id（0:本体mic, 1:外置mic，与 SetMicSource 服务编号一致。当前切换为哪个麦克风，音频数据就通过对应的 stream_id 发布）</span>
+<span class="n">AudioVadStateType</span><span class="w"> </span><span class="n">audio_vad_state</span><span class="w">  </span><span class="c1"># VAD状态（audio_vad_state.value：1 (AUDIO_VAD_STATE_BEGIN 语言开始), 2 (AUDIO_VAD_STATE_PROCESSING 语言处理中), 3 (AUDIO_VAD_STATE_END 语言结束)）</span>
+<span class="n">uint8</span><span class="o">[]</span><span class="w"> </span><span class="n">audio_data</span><span class="w"> </span><span class="c1"># 语音数据（PCM编码，16kHz/16bit/1ch）</span>
+</pre></div>
+</div>
+</li>
+</ul>
+<p><strong>注意音频流格式</strong>:</p>
+<ul class="simple">
+<li><p>采样率: 16kHz</p></li>
+<li><p>位深: 16bit (S16LE)</p></li>
+<li><p>声道: 单声道</p></li>
+<li><p>编码: PCM</p></li>
+</ul>
+<blockquote>
+<div><p>上述格式为系统输出的固定格式。通过 <code class="docutils literal notranslate"><span class="pre">/aima/hal/audio/playback</span></code> 播放音频流时，系统会自动将输入数据重采样至上述格式，因此输入数据的采样率和声道数不限，但位深须为16bit。</p>
+</div></blockquote>
+<div class="admonition attention">
+<p class="admonition-title">注意</p>
+<p>VAD 需要配合唤醒词使用(v0.9+), 用法如下:</p>
+<ul class="simple">
+<li><p>原生的智元交互保持开启时, 唤醒词仅短时激活VAD检测, 该时段的语言触发VAD音频流</p></li>
+<li><p>智元交互切换到<a class="reference internal" href="../../faq/temp_works.html#agent-only-voice"><span class="std std-ref"><code class="docutils literal notranslate"><span class="pre">only_voice</span></code>模式</span></a>时, 首次唤醒词已长期激活VAD检测，后续只需有语言即可触发VAD音频流</p></li>
+</ul>
+</div>
+<ul id="def-rosmsg-audiocapture">
+<li><p><code class="docutils literal notranslate"><span class="pre">AudioCapture</span></code> ros2-msg &#64; hal/audio/msg/AudioCapture.msg</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 原始音频采集</span>
+<span class="c1"># 话题名称: /aima/hal/audio/capture</span>
+
+<span class="n">builtin_interfaces</span><span class="o">/</span><span class="n">Time</span><span class="w"> </span><span class="n">stamps</span>
+
+<span class="n">uint8</span><span class="w"> </span><span class="n">mic_channels</span><span class="w"> </span><span class="c1"># 麦克风通道数</span>
+
+<span class="n">uint8</span><span class="w"> </span><span class="n">ref_channels</span><span class="w"> </span><span class="c1"># 回采信号通道数</span>
+
+<span class="n">AudioInfo</span><span class="w"> </span><span class="n">info</span><span class="w"> </span><span class="c1"># 音频格式（info.channels = mic_channels + ref_channels，即总通道数）</span>
+
+<span class="n">AudioData</span><span class="w"> </span><span class="n">data</span><span class="w"> </span><span class="c1"># 音频数据</span>
+
+<span class="n">string</span><span class="w"> </span><span class="n">pkg_name</span><span class="w"> </span><span class="c1"># 音频源（当前固件中始终为空字符串）</span>
+</pre></div>
+</div>
+<p>AudioInfo 定义<a class="reference internal" href="#def-rosmsg-audioinfo"><span class="std std-ref">&gt;&gt;</span></a>
+AudioData 定义<a class="reference internal" href="#def-rosmsg-audiodata"><span class="std std-ref">&gt;&gt;</span></a></p>
+</li>
+</ul>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><strong>AudioCapture 数据布局</strong>：<code class="docutils literal notranslate"><span class="pre">data</span></code> 中多通道音频按采样点（<code class="docutils literal notranslate"><span class="pre">int16_t</span></code>）交错存储，同一时刻各通道采样依次排列。例如 2 通道序列：<code class="docutils literal notranslate"><span class="pre">(通道0采样,</span> <span class="pre">通道1采样),</span> <span class="pre">(通道0采样,</span> <span class="pre">通道1采样),</span> <span class="pre">...</span></code>（每对括号内为同一时刻的所有通道采样）。通道组成：</p>
+<ul class="simple">
+<li><p><strong>内置麦</strong>：6 通道（4 麦克风 + 2 回采）</p></li>
+<li><p><strong>外置麦</strong>：2 通道（1 麦克风 + 1 回采）</p></li>
+</ul>
+</div>
+</section>
+<section id="id9">
+<h2>麦克风控制服务<a class="headerlink" href="#id9" title="Link to this heading"></a></h2>
+<table class="docutils align-default">
+<thead>
+<tr class="row-odd"><th class="head"><p>服务名称</p></th>
+<th class="head"><p>数据类型</p></th>
+<th class="head"><p>描述</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/GetMicSourceRequest</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">GetMicSourceRequest</span></code></p></td>
+<td><p>查询当前MIC设备</p></td>
+</tr>
+<tr class="row-odd"><td><p><code class="docutils literal notranslate"><span class="pre">/aimdk_5Fmsgs/srv/SetMicSourceRequest</span></code></p></td>
+<td><p><code class="docutils literal notranslate"><span class="pre">SetMicSourceRequest</span></code></p></td>
+<td><p>切换MIC设备</p></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">GetMicSourceRequest</span></code> ros2-srv &#64; interaction/srv/GetMicSourceRequest.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 查询当前MIC设备</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/GetMicSourceRequest</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">header</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">header</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">mic_source</span><span class="w">  </span><span class="c1"># 麦克风源（0: 内置麦, 非零值: 外置麦）</span>
+</pre></div>
+</div>
+</li>
+<li><p><code class="docutils literal notranslate"><span class="pre">SetMicSourceRequest</span></code> ros2-srv &#64; interaction/srv/SetMicSourceRequest.srv</p>
+<div class="highlight-perl notranslate"><div class="highlight"><pre><span></span><span class="c1"># 切换MIC设备</span>
+<span class="c1"># 服务名称: /aimdk_5Fmsgs/srv/SetMicSourceRequest</span>
+
+<span class="c1"># 请求</span>
+<span class="n">CommonRequest</span><span class="w"> </span><span class="n">header</span>
+<span class="n">uint32</span><span class="w"> </span><span class="n">mic_source</span><span class="w">  </span><span class="c1"># 麦克风源（0: 内置麦, 非零值: 外置麦）</span>
+
+<span class="o">---</span>
+
+<span class="c1"># 响应</span>
+<span class="n">CommonResponse</span><span class="w"> </span><span class="n">header</span>
+</pre></div>
+</div>
+</li>
+</ul>
+</section>
+<section id="id10">
+<h2>编程示例<a class="headerlink" href="#id10" title="Link to this heading"></a></h2>
+<p>详细的编程示例和代码说明请参考：</p>
+<ul class="simple">
+<li><p><strong>C++ 示例</strong>：</p>
+<ul>
+<li><p><a class="reference internal" href="../../example/Cpp.html#cpp-play-tts"><span class="std std-ref">TTS (文字转语音)</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Cpp.html#cpp-play-audio"><span class="std std-ref">音频文件播放</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Cpp.html#cpp-mic-receiver"><span class="std std-ref">麦克风数据接收</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Cpp.html#cpp-mic-raw-receiver"><span class="std std-ref">麦克风原始流式数据接收</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Cpp.html#cpp-get-mic-source"><span class="std std-ref">获取当前麦克风</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Cpp.html#cpp-set-mic-source"><span class="std std-ref">切换麦克风</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Cpp.html#cpp-play-audio-stream"><span class="std std-ref">原始流式音频播放</span></a></p></li>
+</ul>
+</li>
+<li><p><strong>Python 示例</strong>：</p>
+<ul>
+<li><p><a class="reference internal" href="../../example/Python.html#py-play-tts"><span class="std std-ref">TTS (文字转语音)</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Python.html#py-play-audio"><span class="std std-ref">音频文件播放</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Python.html#py-mic-receiver"><span class="std std-ref">麦克风数据接收</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Python.html#py-mic-raw-receiver"><span class="std std-ref">麦克风原始流式数据接收</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Python.html#py-get-mic-source"><span class="std std-ref">获取当前麦克风</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Python.html#py-set-mic-source"><span class="std std-ref">切换麦克风</span></a></p></li>
+<li><p><a class="reference internal" href="../../example/Python.html#py-play-audio-stream"><span class="std std-ref">原始流式音频播放</span></a></p></li>
+</ul>
+</li>
+</ul>
+</section>
+<section id="id11">
+<h2>安全注意事项<a class="headerlink" href="#id11" title="Link to this heading"></a></h2>
+<div class="admonition warning">
+<p class="admonition-title">警告</p>
+<p><strong>语音播放限制</strong></p>
+<ul class="simple">
+<li><p>语音合成服务有优先级限制，避免同时播放多个语音</p></li>
+<li><p>高优先级语音会打断低优先级语音，请合理设置优先级</p></li>
+<li><p>建议在语音播放前检查当前播放状态</p></li>
+</ul>
+</div>
+<div class="admonition caution">
+<p class="admonition-title">小心</p>
+<p>ROS的服务(service)机制在跨板通信时存在一些待优化问题, <strong>二次开发时请参考例程添加异常处理、快速重试等保护机制</strong></p>
+<p>机器人处于<strong>稳定站立 / 走跑模式</strong>时, <strong>请勿批量快速启动 ROS 节点(建议不超过 2 个/秒)</strong>, 短时间内大量节点参与 DDS 发现会造成通信拥塞、影响运控实时性, 存在机器人失稳摔倒风险</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">备注</p>
+<p><strong>最佳实践</strong></p>
+<ul class="simple">
+<li><p>使用合适的优先级级别，避免影响重要信息播报</p></li>
+<li><p>实现语音播放状态监控和异常处理</p></li>
+<li><p>建议实现语音播放队列管理</p></li>
+<li><p>注意音频格式和采样率要求</p></li>
+<li><p>VAD 接收队列深度应充分预留</p></li>
+<li><p>VAD 不要忘记使用唤醒词</p></li>
+</ul>
+</div>
+</section>
+</section>
+
+
+           </div>
+          </div>
+          <footer><div class="rst-footer-buttons" role="navigation" aria-label="页脚">
+        <a href="index.html" class="btn btn-neutral float-left" title="5.2 交互模块" accesskey="p" rel="prev"><span class="fa fa-arrow-circle-left" aria-hidden="true"></span> 上一页</a>
+        <a href="screen.html" class="btn btn-neutral float-right" title="5.2.2 屏幕控制" accesskey="n" rel="next">下一页 <span class="fa fa-arrow-circle-right" aria-hidden="true"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <p>&#169; 版权所有 2025 智元创新（上海）科技股份有限公司。</p>
+  </div>
+
+  <div role="contentinfo" class="beian"><p>
+	<a href="https://beian.miit.gov.cn" target="_blank">沪ICP备2023019007号-2</a><a href="http://www.beian.gov.cn/portal/registerSystemInfo?recordcode=31011502401815" target="_blank"><img with="16" height="16" src=../../_static/beian-icon.png alt="beian"></img>沪公网安备31011502401815号</a></p></div>
+
+</footer>
+        </div>
+      </div>
+    </section>
+  </div>
+  <script>
+      jQuery(function () {
+          SphinxRtdTheme.Navigation.enable(true);
+      });
+  </script> 
+
+</body>
+</html>

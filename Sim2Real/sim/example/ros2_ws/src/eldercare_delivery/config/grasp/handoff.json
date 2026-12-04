@@ -1,0 +1,202 @@
+{
+  "final_adjust_max_attempts": 3,
+  "final_adjust_timeout_seconds": 30.0,
+  "final_adjust_min_progress_m": 0.01,
+  "grasp_reach_margin_m": 0.01,
+  "target_ik_offsets_m": {
+    "medicinebottle": {
+      "forward": 0.02,
+      "vertical": -0.01
+    }
+  },
+  "navigation_stop_envelope_m": 0.02,
+  "stop_models": {
+    "forward": {
+      "speed": 0.08,
+      "tail": [
+        0.06415345145080528,
+        -0.019550552223467733,
+        0.013122873035579019
+      ],
+      "validated_support_phases": [
+        0,
+        30
+      ],
+      "support_tail_models": {
+        "0": [
+          0.05788349847781613,
+          -0.018404804938008196,
+          -0.0032449205549249798
+        ],
+        "30": [
+          0.07042340442379443,
+          -0.02069629950892727,
+          0.029490666626083017
+        ]
+      },
+      "angular_bias": 0.04,
+      "yaw_gain": 1.2,
+      "calibration_source": "config/grasp/calibration/forward_heading_hold.json"
+    },
+    "left": {
+      "speed": 0.3,
+      "tail": [
+        0.074,
+        0.0012,
+        0.0026
+      ],
+      "validated_support_phases": [
+        0
+      ],
+      "drift_forward_per_lateral": 0.435
+    },
+    "right": {
+      "speed": 0.3,
+      "tail": [
+        0.0287,
+        -0.0468,
+        0.0042
+      ],
+      "validated_support_phases": [
+        30
+      ],
+      "drift_forward_per_lateral": 0.18
+    }
+  },
+  "handoff_total_timeout_seconds": 60.0,
+  "grip_candidates": {
+    "medicinebottle": [
+      0.265
+    ],
+    "medicinebox": [
+      0.3,
+      0.305,
+      0.31
+    ]
+  },
+  "region_forward_half_width_m": {
+    "medicinebottle": 0.016,
+    "medicinebox": 0.016
+  },
+  "region_yaw_half_width_rad": {
+    "medicinebottle": 0.03,
+    "medicinebox": 0.04
+  },
+  "region_lateral_half_width_m": {
+    "medicinebox": 0.015
+  },
+  "lateral_candidates_m": {
+    "medicinebox": [
+      0.0,
+      0.015,
+      -0.015,
+      0.03,
+      -0.03,
+      0.045,
+      -0.045,
+      0.06,
+      -0.06
+    ]
+  },
+  "max_planning_candidates": 6,
+  "left_motion_models": [
+    {
+      "speed": 0.3,
+      "forward_speed": -0.02,
+      "tail": [
+        0.06843185708431752,
+        0.00687317705134002,
+        -0.03719862809433638
+      ],
+      "validated_support_phases": [
+        0
+      ],
+      "support_tail_models": {
+        "0": [
+          0.06843185708431752,
+          0.00687317705134002,
+          -0.03719862809433638
+        ]
+      },
+      "drift_forward_per_lateral": 0.11633352475246814,
+      "angular_bias": 0.04,
+      "yaw_gain": 1.2,
+      "calibration_source": "config/grasp/calibration/lateral_heading_hold.json"
+    },
+    {
+      "speed": 0.3,
+      "forward_speed": -0.08,
+      "tail": [
+        0.06873156623320054,
+        0.007338185637110531,
+        -0.003342775166448233
+      ],
+      "validated_support_phases": [
+        0
+      ],
+      "drift_forward_per_lateral": -0.16584967900633693,
+      "calibration_source": "config/grasp/calibration/open12.json"
+    },
+    {
+      "speed": 0.3,
+      "forward_speed": -0.06,
+      "tail": [
+        0.06863755068327801,
+        0.010180354097279281,
+        0.0039216553350420215
+      ],
+      "validated_support_phases": [
+        0
+      ],
+      "drift_forward_per_lateral": -0.034350769959378864,
+      "calibration_source": "config/grasp/calibration/open13.json"
+    },
+    {
+      "speed": 0.3,
+      "forward_speed": -0.04,
+      "tail": [
+        0.06968738798334297,
+        0.009440605180088938,
+        -0.00012502617231900312
+      ],
+      "validated_support_phases": [
+        0
+      ],
+      "drift_forward_per_lateral": 0.13261404116203887,
+      "calibration_source": "config/grasp/calibration/open14.json"
+    },
+    {
+      "speed": 0.3,
+      "forward_speed": -0.05,
+      "tail": [
+        0.0682932491246265,
+        0.007074985239531135,
+        -0.0042540209153192066
+      ],
+      "validated_support_phases": [
+        0
+      ],
+      "drift_forward_per_lateral": 0.05606853937242538,
+      "calibration_source": "config/grasp/calibration/open15.json"
+    },
+    {
+      "speed": 0.3,
+      "forward_speed": -0.03,
+      "tail": [
+        0.07236023415289691,
+        0.00865975236236321,
+        -0.0003836031660928961
+      ],
+      "validated_support_phases": [
+        0
+      ],
+      "drift_forward_per_lateral": 0.20677535886863477,
+      "calibration_source": "config/grasp/calibration/open16.json"
+    }
+  ],
+  "heading_offsets_rad": {
+    "medicinebox": [
+      0.0
+    ]
+  }
+}

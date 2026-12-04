@@ -1,0 +1,28 @@
+# Host-network Humble container for Ubuntu 24.04 + native Player.
+# Mount the repository at a fixed ASCII path so CMake/rosidl survive non-ASCII host paths.
+services:
+  humble:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        BASE_IMAGE: ${X02_ROS_BASE_IMAGE:-ros:humble}
+    image: x02-eldercare-humble:latest
+    network_mode: host
+    ipc: host
+    working_dir: /workspace/x02-eldercare
+    volumes:
+      - ${X02_REPOSITORY_ROOT}:/workspace/x02-eldercare
+    environment:
+      X02_REPOSITORY_ROOT: /workspace/x02-eldercare
+      ROS_DOMAIN_ID: ${X02_SIM_DOMAIN_ID:-70}
+      X02_SIM_DOMAIN_ID: ${X02_SIM_DOMAIN_ID:-70}
+      RMW_IMPLEMENTATION: rmw_cyclonedds_cpp
+      CYCLONEDDS_URI: /workspace/x02-eldercare/example/dds/cyclonedds.xml
+      HF_HUB_CACHE: /workspace/x02-eldercare/example/dependencies/huggingface/hub
+      HF_HUB_OFFLINE: "1"
+      TRANSFORMERS_OFFLINE: "1"
+      HOME: /workspace/x02-eldercare/example/docker/.home
+    user: ${X02_DOCKER_UID:-0}:${X02_DOCKER_GID:-0}
+    stdin_open: true
+    tty: true

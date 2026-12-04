@@ -1,0 +1,88 @@
+<?xml version="1.0"?>
+<robot xmlns:xacro="http://www.ros.org/wiki/xacro" name="x02">
+  <!--
+    Arm origins, axes and limits come from AimDK X2_URDF-v1.3.0 and the
+    AimDK motocontrol example. Collision boxes bound the actual Unity mesh
+    colliders; export provenance is retained in unity_robot_geometry.json.
+    Visual cylinders are schematic and do not define collision geometry.
+  -->
+  <xacro:macro name="simple_link" params="name length:=0.07 radius:=0.04 color:='0.65 0.68 0.72 1'">
+    <link name="${name}">
+      <visual>
+        <origin xyz="0 0 ${-length / 2.0}"/>
+        <geometry><cylinder radius="${radius}" length="${length}"/></geometry>
+        <material name="${name}_material"><color rgba="${color}"/></material>
+      </visual>
+      <xacro:measured_body_collisions name="${name}"/>
+      <inertial>
+        <origin xyz="0 0 ${-length / 2.0}"/>
+        <mass value="0.25"/>
+        <inertia ixx="0.001" ixy="0" ixz="0" iyy="0.001" iyz="0" izz="0.0005"/>
+      </inertial>
+    </link>
+  </xacro:macro>
+
+  <xacro:macro name="revolute" params="name parent child xyz rpy axis lower upper effort velocity">
+    <joint name="${name}" type="revolute">
+      <origin xyz="${xyz}" rpy="${rpy}"/>
+      <parent link="${parent}"/><child link="${child}"/>
+      <axis xyz="${axis}"/>
+      <limit lower="${lower}" upper="${upper}" effort="${effort}" velocity="${velocity}"/>
+      <dynamics damping="0.1" friction="0.05"/>
+    </joint>
+  </xacro:macro>
+
+  <!-- Unity collider bounds: the palm extends along positive gripper Z.
+       The tool frame is calibrated separately; do not move it with geometry. -->
+  <xacro:include filename="measured_grippers.urdf.xacro"/>
+  <xacro:macro name="omnipicker" params="side parent mount_rpy">
+    <xacro:if value="${side == 'left'}"><xacro:measured_left_picker/></xacro:if>
+    <xacro:if value="${side == 'right'}"><xacro:measured_right_picker/></xacro:if>
+    <joint name="${side}_omnipicker_mount_joint" type="fixed">
+      <!-- Imported Unity mounts measured by image-time robot TF. -->
+      <origin xyz="0 0 -0.046" rpy="${mount_rpy}"/><parent link="${parent}"/><child link="${side}_omnipicker_base_link"/>
+    </joint>
+    <link name="${side}_tool0"/>
+    <joint name="${side}_tool0_joint" type="fixed">
+      <origin xyz="0 0 0.153" rpy="3.14159265 0 0"/><parent link="${side}_omnipicker_base_link"/><child link="${side}_tool0"/>
+    </joint>
+  </xacro:macro>
+
+  <link name="torso_link">
+    <visual><origin xyz="0 0 0.16"/><geometry><box size="0.25 0.32 0.36"/></geometry></visual>
+    <xacro:measured_body_collisions name="torso_link"/>
+    <inertial><origin xyz="0 0 0.16"/><mass value="10.144"/><inertia ixx="0.48" ixy="0" ixz="0" iyy="0.456" iyz="0" izz="0.067"/></inertial>
+  </link>
+
+  <xacro:simple_link name="left_shoulder_pitch_link" length="0.05"/>
+  <xacro:revolute name="left_shoulder_pitch_joint" parent="torso_link" child="left_shoulder_pitch_link" xyz="0.00329907 0.143032 0.241648" rpy="0.209439 0 0" axis="0 1 0" lower="-3.08" upper="2.04" effort="36" velocity="13.088"/>
+  <xacro:simple_link name="left_shoulder_roll_link" length="0.1212"/>
+  <xacro:revolute name="left_shoulder_roll_joint" parent="left_shoulder_pitch_link" child="left_shoulder_roll_link" xyz="-0.0005 0.0495 0" rpy="0 0 0" axis="1 0 0" lower="-0.061" upper="2.993" effort="36" velocity="13.088"/>
+  <xacro:simple_link name="left_shoulder_yaw_link" length="0.083"/>
+  <xacro:revolute name="left_shoulder_yaw_joint" parent="left_shoulder_roll_link" child="left_shoulder_yaw_link" xyz="0.00122424 0 -0.121195" rpy="0 -0.00597566 0" axis="0 0 1" lower="-2.556" upper="2.556" effort="24" velocity="15.077"/>
+  <xacro:simple_link name="left_elbow_link" length="0.1206"/>
+  <xacro:revolute name="left_elbow_joint" parent="left_shoulder_yaw_link" child="left_elbow_link" xyz="0.014 0.0002 -0.08295" rpy="0 0.00597566 0" axis="0 1 0" lower="-2.3556" upper="0" effort="24" velocity="15.077"/>
+  <xacro:simple_link name="left_wrist_yaw_link" length="0.082" radius="0.03"/>
+  <xacro:revolute name="left_wrist_yaw_joint" parent="left_elbow_link" child="left_wrist_yaw_link" xyz="-0.0132797 -0.00009755 -0.120576" rpy="0 0 0" axis="0 0 1" lower="-2.556" upper="2.556" effort="24" velocity="15.077"/>
+  <xacro:simple_link name="left_wrist_pitch_link" length="0.04" radius="0.03"/>
+  <xacro:revolute name="left_wrist_pitch_joint" parent="left_wrist_yaw_link" child="left_wrist_pitch_link" xyz="0.00049 0 -0.0819985" rpy="0 -0.00597566 0" axis="0 1 0" lower="-0.558" upper="0.558" effort="4.8" velocity="4.188"/>
+  <xacro:simple_link name="left_wrist_roll_link" length="0.12" radius="0.035"/>
+  <xacro:revolute name="left_wrist_roll_joint" parent="left_wrist_pitch_link" child="left_wrist_roll_link" xyz="0 0 0" rpy="0 0 0" axis="1 0 0" lower="-1.571" upper="0.724" effort="4.8" velocity="4.188"/>
+  <xacro:omnipicker side="left" parent="left_wrist_roll_link" mount_rpy="3.14 0 3.14"/>
+
+  <xacro:simple_link name="right_shoulder_pitch_link" length="0.05"/>
+  <xacro:revolute name="right_shoulder_pitch_joint" parent="torso_link" child="right_shoulder_pitch_link" xyz="0.00330094 -0.143031 0.241648" rpy="-0.209443 0 0" axis="0 1 0" lower="-3.08" upper="2.04" effort="36" velocity="13.088"/>
+  <xacro:simple_link name="right_shoulder_roll_link" length="0.1212"/>
+  <xacro:revolute name="right_shoulder_roll_joint" parent="right_shoulder_pitch_link" child="right_shoulder_roll_link" xyz="-0.0005 -0.0495 0" rpy="0 0.000154 0" axis="1 0 0" lower="-2.993" upper="0.061" effort="36" velocity="13.088"/>
+  <xacro:simple_link name="right_shoulder_yaw_link" length="0.083"/>
+  <xacro:revolute name="right_shoulder_yaw_joint" parent="right_shoulder_roll_link" child="right_shoulder_yaw_link" xyz="0.0005 0 -0.1212" rpy="0 0 0" axis="0 0 1" lower="-2.556" upper="2.556" effort="24" velocity="15.077"/>
+  <xacro:simple_link name="right_elbow_link" length="0.1207"/>
+  <xacro:revolute name="right_elbow_joint" parent="right_shoulder_yaw_link" child="right_elbow_link" xyz="0.014 -0.0002 -0.08295" rpy="0 0 0" axis="0 1 0" lower="-2.3556" upper="0" effort="24" velocity="15.077"/>
+  <xacro:simple_link name="right_wrist_yaw_link" length="0.0818" radius="0.03"/>
+  <xacro:revolute name="right_wrist_yaw_joint" parent="right_elbow_link" child="right_wrist_yaw_link" xyz="-0.014 0.000097526 -0.120694" rpy="0 0 0.000032734" axis="0 0 1" lower="-2.556" upper="2.556" effort="24" velocity="15.077"/>
+  <xacro:simple_link name="right_wrist_pitch_link" length="0.04" radius="0.03"/>
+  <xacro:revolute name="right_wrist_pitch_joint" parent="right_wrist_yaw_link" child="right_wrist_pitch_link" xyz="0 0 -0.0818" rpy="0 0 -0.000032734" axis="0 1 0" lower="-0.558" upper="0.558" effort="4.8" velocity="4.188"/>
+  <xacro:simple_link name="right_wrist_roll_link" length="0.12" radius="0.035"/>
+  <xacro:revolute name="right_wrist_roll_joint" parent="right_wrist_pitch_link" child="right_wrist_roll_link" xyz="0 0 0" rpy="0 0 0" axis="1 0 0" lower="-0.724" upper="1.571" effort="4.8" velocity="4.188"/>
+  <xacro:omnipicker side="right" parent="right_wrist_roll_link" mount_rpy="3.14 0 0"/>
+</robot>

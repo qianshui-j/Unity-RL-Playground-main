@@ -1,0 +1,339 @@
+diff --git a/zenoh-plugin-ros2dds/src/route_subscriber.rs b/zenoh-plugin-ros2dds/src/route_subscriber.rs
+--- a/zenoh-plugin-ros2dds/src/route_subscriber.rs
++++ b/zenoh-plugin-ros2dds/src/route_subscriber.rs
+@@ -12,7 +12,13 @@
+ //   ZettaScale Zenoh Team, <zenoh@zettascale.tech>
+ //
+ 
+-use std::{collections::HashSet, ffi::CStr, fmt, time::Duration};
++use std::{
++    collections::HashSet,
++    ffi::CStr,
++    fmt,
++    sync::{Arc, Mutex},
++    time::Duration,
++};
+ 
+ use cyclors::{
+     dds_entity_t, dds_get_entity_sertype, dds_strretcode, dds_writecdr, ddsi_serdata_from_ser_iov,
+@@ -31,7 +37,7 @@
+ use crate::{
+     dds_utils::{
+         create_dds_writer, ddsrt_iov_len_from_usize, delete_dds_entity, get_guid,
+-        serialize_entity_guid,
++        serialize_entity_guid, DDS_ENTITY_NULL,
+     },
+     liveliness_mgt::new_ke_liveliness_sub,
+     qos::{History, Qos},
+@@ -44,6 +50,12 @@
+ enum ZSubscriber {
+     Subscriber(Subscriber<()>),
+     AdvancedSubscriber(AdvancedSubscriber<()>),
++}
++
++#[derive(Default)]
++struct WriterTarget {
++    writer: dds_entity_t,
++    generation: u64,
+ }
+ 
+ // a route from Zenoh to DDS
+@@ -66,6 +78,10 @@
+     // the local DDS Writer created to serve the route (i.e. re-publish to DDS message coming from zenoh)
+     #[serde(serialize_with = "serialize_entity_guid")]
+     dds_writer: dds_entity_t,
++    #[serde(skip)]
++    writer_target: Arc<Mutex<WriterTarget>>,
++    #[serde(skip)]
++    reader_qos: Option<Qos>,
+     // if the Writer is TRANSIENT_LOCAL
+     transient_local: bool,
+     // queries timeout for historical publication (if TRANSIENT_LOCAL)
+@@ -84,16 +100,8 @@
+ 
+ impl Drop for RouteSubscriber {
+     fn drop(&mut self) {
+-        // remove writer's GID from ros_discovery_info message
+-        match get_guid(&self.dds_writer) {
+-            Ok(gid) => self.context.ros_discovery_mgr.remove_dds_writer(gid),
+-            Err(e) => tracing::warn!("{self}: {e}"),
+-        }
+-
+-        tracing::debug!("{self}: delete Writer");
+-        if let Err(e) = delete_dds_entity(self.dds_writer) {
+-            tracing::warn!("{}: error deleting DDS Reader:  {}", self, e);
+-        }
++        self.stop_subscriber();
++        self.clear_writer();
+     }
+ }
+ 
+@@ -108,47 +116,30 @@
+ }
+ 
+ impl RouteSubscriber {
++    // Action routes have a protocol-defined source QoS independent of ordinary MP announcements.
+     #[allow(clippy::too_many_arguments)]
+     pub async fn create(
+         ros2_name: String,
+         ros2_type: String,
+         zenoh_key_expr: OwnedKeyExpr,
+         keyless: bool,
+-        mut writer_qos: Qos,
++        writer_qos: Qos,
+         context: Context,
+     ) -> Result<RouteSubscriber, String> {
+-        let transient_local = is_transient_local(&writer_qos);
+-        tracing::debug!("Route Subscriber ({zenoh_key_expr} -> {ros2_name}): creation with type {ros2_type} (transient_local:{transient_local})");
+-
+-        let topic_name = format!("rt{ros2_name}");
+-        let type_name = ros2_message_type_to_dds_type(&ros2_type);
++        let mut route =
++            Self::create_dormant(ros2_name, ros2_type, zenoh_key_expr, keyless, context).await?;
++        route.ensure_remote_writer(writer_qos).await?;
++        Ok(route)
++    }
++
++    pub async fn create_dormant(
++        ros2_name: String,
++        ros2_type: String,
++        zenoh_key_expr: OwnedKeyExpr,
++        keyless: bool,
++        context: Context,
++    ) -> Result<RouteSubscriber, String> {
+         let queries_timeout = context.config.get_queries_timeout_tl_sub(&ros2_name);
+-
+-        // force RELIABLE QoS for Writers (#23)
+-        if let Some(cyclors::qos::Reliability {
+-            kind: cyclors::qos::ReliabilityKind::BEST_EFFORT,
+-            ..
+-        }) = &mut writer_qos.reliability
+-        {
+-            // Per DDS specification, the default Reliability value for DataWriters is RELIABLE with max_blocking_time=100ms
+-            // Thus just use default value.
+-            writer_qos.reliability = None;
+-        }
+-
+-        tracing::debug!(
+-            "Route Subscriber ({zenoh_key_expr} -> {ros2_name}): create Writer with {writer_qos:?}"
+-        );
+-        let dds_writer = create_dds_writer(
+-            context.participant,
+-            topic_name,
+-            type_name,
+-            keyless,
+-            writer_qos,
+-        )?;
+-        // add writer's GID in ros_discovery_info message
+-        context
+-            .ros_discovery_mgr
+-            .add_dds_writer(get_guid(&dds_writer)?);
+ 
+         Ok(RouteSubscriber {
+             ros2_name,
+@@ -156,8 +147,10 @@
+             zenoh_key_expr,
+             context,
+             zenoh_subscriber: None,
+-            dds_writer,
+-            transient_local,
++            dds_writer: DDS_ENTITY_NULL,
++            writer_target: Arc::new(Mutex::new(WriterTarget::default())),
++            reader_qos: None,
++            transient_local: false,
+             queries_timeout,
+             keyless,
+             liveliness_token: None,
+@@ -166,14 +159,21 @@
+         })
+     }
+ 
+-    // Announce the route over Zenoh via a LivelinessToken
+-    async fn announce_route(&mut self, discovered_reader_qos: &Qos) -> Result<(), String> {
++    async fn start_subscriber(&mut self, discovered_reader_qos: &Qos) -> Result<(), String> {
++        if self.dds_writer == DDS_ENTITY_NULL || self.zenoh_subscriber.is_some() {
++            return Ok(());
++        }
+         tracing::debug!("{self} activate");
+         // Callback routing message received by Zenoh subscriber to DDS Writer (if set)
+         let ros2_name = self.ros2_name.clone();
+-        let dds_writer = self.dds_writer;
+-        let subscriber_callback = move |s: Sample| {
+-            route_zenoh_message_to_dds(s, &ros2_name, dds_writer);
++        let target = self.writer_target.clone();
++        let generation = target.lock().map_err(|e| e.to_string())?.generation;
++        let subscriber_callback = move |s: Sample| match target.lock() {
++            Ok(writer) if writer.writer != DDS_ENTITY_NULL && writer.generation == generation => {
++                route_zenoh_message_to_dds(s, &ros2_name, writer.writer);
++            }
++            Ok(_) => {}
++            Err(error) => tracing::error!("Writer target lock failed: {error}"),
+         };
+ 
+         // create zenoh subscriber
+@@ -214,6 +214,11 @@
+             Some(ZSubscriber::Subscriber(sub))
+         };
+ 
++        Ok(())
++    }
++
++    // Demand announcements must survive a period with no remote publisher.
++    async fn announce_route(&mut self, discovered_reader_qos: &Qos) -> Result<(), String> {
+         // if not for an Action (since actions declare their own liveliness)
+         if !is_message_for_action(&self.ros2_name) {
+             // create associated LivelinessToken
+@@ -237,7 +242,7 @@
+                     })?,
+             );
+         }
+-        Ok(())
++        self.start_subscriber(discovered_reader_qos).await
+     }
+ 
+     // Retire the route over Zenoh removing the LivelinessToken
+@@ -245,6 +250,12 @@
+         tracing::debug!("{self} deactivate");
+         // Drop Zenoh Subscriber and Liveliness token
+         // The DDS Writer remains to be discovered by local ROS nodes
++        self.stop_subscriber();
++        self.liveliness_token = None;
++        self.reader_qos = None;
++    }
++
++    fn stop_subscriber(&mut self) {
+         match self.zenoh_subscriber.take() {
+             Some(ZSubscriber::Subscriber(s)) => {
+                 if let Err(e) = s.undeclare().wait() {
+@@ -258,7 +269,57 @@
+             }
+             None => {}
+         };
+-        self.liveliness_token = None;
++    }
++
++    fn clear_writer(&mut self) {
++        // Serialize deletion with in-flight writes and invalidate callbacks from the old subscriber.
++        let mut target = match self.writer_target.lock() {
++            Ok(target) => target,
++            Err(error) => {
++                tracing::error!("Writer target lock failed during retirement: {error}");
++                return;
++            }
++        };
++        target.generation += 1;
++        target.writer = DDS_ENTITY_NULL;
++        if self.dds_writer == DDS_ENTITY_NULL {
++            return;
++        }
++        let writer = std::mem::replace(&mut self.dds_writer, DDS_ENTITY_NULL);
++        match get_guid(&writer) {
++            Ok(gid) => self.context.ros_discovery_mgr.remove_dds_writer(gid),
++            Err(error) => tracing::warn!("{self}: {error}"),
++        }
++        if let Err(error) = delete_dds_entity(writer) {
++            tracing::warn!("{self}: error deleting DDS Writer: {error}");
++        }
++    }
++
++    pub async fn ensure_remote_writer(&mut self, writer_qos: Qos) -> Result<(), String> {
++        if self.dds_writer != DDS_ENTITY_NULL {
++            return Ok(());
++        }
++        self.transient_local = is_transient_local(&writer_qos);
++        let writer = create_dds_writer(
++            self.context.participant,
++            format!("rt{}", self.ros2_name),
++            ros2_message_type_to_dds_type(&self.ros2_type),
++            self.keyless,
++            writer_qos,
++        )?;
++        self.context
++            .ros_discovery_mgr
++            .add_dds_writer(get_guid(&writer)?);
++        self.dds_writer = writer;
++        {
++            let mut target = self.writer_target.lock().map_err(|e| e.to_string())?;
++            target.generation += 1;
++            target.writer = writer;
++        }
++        if let Some(qos) = self.reader_qos.clone() {
++            self.start_subscriber(&qos).await?;
++        }
++        Ok(())
+     }
+ 
+     #[inline]
+@@ -272,6 +333,10 @@
+     pub fn remove_remote_route(&mut self, zenoh_id: &str, zenoh_key_expr: &keyexpr) {
+         self.remote_routes
+             .remove(&format!("{zenoh_id}:{zenoh_key_expr}"));
++        if self.remote_routes.is_empty() {
++            self.stop_subscriber();
++            self.clear_writer();
++        }
+         tracing::debug!("{self} now serving remote routes {:?}", self.remote_routes);
+     }
+ 
+@@ -286,6 +351,7 @@
+         tracing::debug!("{self} now serving local nodes {:?}", self.local_nodes);
+         // if 1st local node added, activate the route
+         if self.local_nodes.len() == 1 {
++            self.reader_qos = Some(discovered_reader_qos.clone());
+             if let Err(e) = self.announce_route(discovered_reader_qos).await {
+                 tracing::error!("{self} activation failed: {e}");
+             }
+diff --git a/zenoh-plugin-ros2dds/src/routes_mgr.rs b/zenoh-plugin-ros2dds/src/routes_mgr.rs
+--- a/zenoh-plugin-ros2dds/src/routes_mgr.rs
++++ b/zenoh-plugin-ros2dds/src/routes_mgr.rs
+@@ -33,7 +33,7 @@
+     config::Config,
+     discovered_entities::DiscoveredEntities,
+     events::{ROS2AnnouncementEvent, ROS2DiscoveryEvent},
+-    qos_helpers::{adapt_reader_qos_for_writer, adapt_writer_qos_for_reader},
++    qos_helpers::adapt_writer_qos_for_reader,
+     ros2_utils::{key_expr_to_ros2_name, ros2_name_to_key_expr},
+     ros_discovery::RosDiscoveryInfoMgr,
+     route_action_cli::RouteActionCli,
+@@ -200,7 +200,6 @@
+                                 iface.name,
+                                 iface.typ,
+                                 entity.keyless,
+-                                adapt_reader_qos_for_writer(&entity.qos),
+                                 true,
+                             )
+                             .await?;
+@@ -339,10 +338,10 @@
+                         key_expr_to_ros2_name(&zenoh_key_expr, &self.context.config),
+                         ros2_type,
+                         keyless,
+-                        qos,
+                         true,
+                     )
+                     .await?;
++                route.ensure_remote_writer(qos).await?;
+                 route.add_remote_route(&zenoh_id, &zenoh_key_expr);
+             }
+ 
+@@ -597,7 +596,6 @@
+         ros2_name: String,
+         ros2_type: String,
+         keyless: bool,
+-        writer_qos: Qos,
+         admin_space_ref: bool,
+     ) -> Result<&mut RouteSubscriber, String> {
+         match self.routes_subscribers.entry(ros2_name.clone()) {
+@@ -605,12 +603,11 @@
+                 // ROS2 topic name => Zenoh key expr
+                 let zenoh_key_expr = ros2_name_to_key_expr(&ros2_name, &self.context.config);
+                 // create route
+-                let route = RouteSubscriber::create(
++                let route = RouteSubscriber::create_dormant(
+                     ros2_name.clone(),
+                     ros2_type,
+                     zenoh_key_expr.clone(),
+                     keyless,
+-                    writer_qos,
+                     self.context.clone(),
+                 )
+                 .await?;

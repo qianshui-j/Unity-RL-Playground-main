@@ -1,0 +1,97 @@
+{
+  "probe_evaluated": true,
+  "full_task_evaluated": false,
+  "arm_commands_sent": false,
+  "hand_commands_sent": true,
+  "platform": "Windows Player + WSL ROS 2 Humble",
+  "command_route": "/eldercare/navigation/precision_cmd_vel",
+  "pose_format": "ROS map [x_m, y_m, yaw_rad]",
+  "tail_format": "capture body frame [forward_m, lateral_m, yaw_rad]",
+  "forward_speed": -0.02,
+  "lateral_speed": 0.3,
+  "angular_bias": 0.04,
+  "yaw_gain": 1.2,
+  "angular_limit": 0.15,
+  "heading_reference": "initial measured stationary yaw; parking holds the shared stop-tail midpoint",
+  "note": "Repeated support-0 measurements; full task and final measured SDK IK remain required.",
+  "rows": [
+    {
+      "evidence_directory": "lateral-compound-heading-hold-support0",
+      "before": [
+        -0.4372240305450996,
+        2.031037569047736,
+        3.1386578204039766
+      ],
+      "capture": [
+        -0.46060919754242113,
+        1.847501754784671,
+        3.1387688839629866
+      ],
+      "after": [
+        -0.5280307527100385,
+        1.8386323452308402,
+        3.0972480721261264
+      ],
+      "moving_body": [
+        0.022846420061062134,
+        0.18360365530972525,
+        0.00011106355901002729
+      ],
+      "tail_body": [
+        0.06739624123299258,
+        0.009059756879626046,
+        -0.04152081183686018
+      ],
+      "heading_extrema": [
+        -0.008618861928445298,
+        0.013006954807319528
+      ],
+      "drift_forward_per_lateral": 0.1244333617569976,
+      "physical_duration": 2.2000000327825546,
+      "capture_phase": 23,
+      "final_phase": 58,
+      "observed_support": 0,
+      "reset_confirmed": true,
+      "root_immovable": false
+    },
+    {
+      "evidence_directory": "lateral-compound-heading-hold-support0-repeat-02",
+      "before": [
+        -0.407912015730032,
+        2.027461051922298,
+        3.1295696000916067
+      ],
+      "capture": [
+        -0.43044388296220454,
+        1.8403410911562854,
+        3.129938117607331
+      ],
+      "after": [
+        -0.49996125700952043,
+        1.8364644050507402,
+        3.0970616732555185
+      ],
+      "moving_body": [
+        0.020280539620578623,
+        0.187377331795339,
+        0.00036851751572442026
+      ],
+      "tail_body": [
+        0.06946747293564247,
+        0.004686597223053995,
+        -0.032876444351812584
+      ],
+      "heading_extrema": [
+        -0.008149630559961096,
+        0.008422542681541856
+      ],
+      "drift_forward_per_lateral": 0.10823368774793868,
+      "physical_duration": 2.298474932780664,
+      "capture_phase": 22,
+      "final_phase": 58,
+      "observed_support": 0,
+      "reset_confirmed": true,
+      "root_immovable": false
+    }
+  ]
+}

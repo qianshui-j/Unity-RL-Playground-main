@@ -1,0 +1,77 @@
+{
+  "probe_evaluated": true,
+  "full_task_evaluated": false,
+  "arm_commands_sent": false,
+  "hand_commands_sent": true,
+  "platform": "Windows Player + WSL ROS 2 Humble",
+  "command_route": "/eldercare/navigation/precision_cmd_vel",
+  "pose_format": "ROS map [x_m, y_m, yaw_rad]",
+  "tail_format": "capture body frame [forward_m, lateral_m, yaw_rad]",
+  "forward_speed": 0.08,
+  "measured_lateral_speed": 0.04,
+  "angular_bias": 0.04,
+  "yaw_gain": 1.2,
+  "angular_limit": 0.15,
+  "heading_reference": "initial measured stationary yaw",
+  "note": "Two measured support stops; variable lateral correction and full task require runtime validation.",
+  "rows": [
+    {
+      "observed_support": 0,
+      "before": [
+        -0.3980381493084529,
+        2.045063734015583,
+        -1.5646902518204373
+      ],
+      "capture": [
+        -0.35679471515109695,
+        1.994019865618804,
+        -1.5737361634447187
+      ],
+      "after": [
+        -0.3753696083412434,
+        1.9361907243160652,
+        -1.5769810839996437
+      ],
+      "capture_phase": 13,
+      "final_phase": 58,
+      "physical_duration": 1.2000000178813934,
+      "tail_body": [
+        0.05788349847781613,
+        -0.018404804938008196,
+        -0.0032449205549249798
+      ],
+      "reset_confirmed": true,
+      "root_immovable": false,
+      "evidence_directory": "gait-bridge-heading-held-support0"
+    },
+    {
+      "observed_support": 30,
+      "before": [
+        -0.40337383743707655,
+        2.0352950097259375,
+        -1.5740707300012482
+      ],
+      "capture": [
+        -0.3639119864727552,
+        1.980674862727072,
+        -1.5903761681672623
+      ],
+      "after": [
+        -0.3859831099219897,
+        1.9106701613585984,
+        -1.5608855015411793
+      ],
+      "capture_phase": 53,
+      "final_phase": 28,
+      "physical_duration": 1.5000000223517418,
+      "tail_body": [
+        0.07042340442379443,
+        -0.02069629950892727,
+        0.029490666626083017
+      ],
+      "reset_confirmed": true,
+      "root_immovable": false,
+      "evidence_directory": "gait-bridge-heading-held"
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+uint32 request_id
+uint8 TARGET=1
+uint8 TRANSIT=2
+uint8 DIRECT=3
+uint8 RETREAT=4
+uint8 GRASP_ADJUST=5
+uint8 CLEARANCE=7
+uint8 FACE_TABLE=8
+uint8 CENTER_TURN=9
+uint8 mode
+geometry_msgs/PoseStamped pose

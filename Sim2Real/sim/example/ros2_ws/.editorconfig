@@ -1,0 +1,27 @@
+root = true
+
+[*]
+charset = utf-8
+end_of_line = lf
+insert_final_newline = true
+indent_style = space
+indent_size = 4
+trim_trailing_whitespace = true
+
+[*.{xml,xacro,yaml}]
+indent_size = 2
+
+[CMakeLists.txt]
+indent_size = 2
+
+[colcon.meta]
+indent_size = 2
+
+# The deployed SDK and captured upstream bytes must retain their original hashes.
+[{src/x2_grasp/**,src/aimdk_msgs/source/**,src/aimdk_msgs/msg/**,src/aimdk_msgs/srv/**}]
+charset = unset
+end_of_line = unset
+insert_final_newline = unset
+indent_style = unset
+indent_size = unset
+trim_trailing_whitespace = unset

@@ -1,0 +1,36 @@
+# Fill from measurements, never copy synthetic test values onto a robot.
+# verified=true requires documented motion, timeout, and grid coverage validation.
+version: 1
+verified: false
+evidence: ''
+odom_topic: /aima/mc/leg_odometry
+odom_frame: leg_odom
+odom_noise: null
+vision_noise: null
+position_tolerance: null
+max_measured_speed: null
+yaw_tolerance: null
+cross_track_tolerance: null
+feedback_max_age: null
+vision_max_age: null
+grid_max_age: null
+command_lease: null
+input_timeout_ms: null
+startup_timeout: null
+stop_hold: null
+priority: null
+footprint:
+  front: null
+  rear: null
+  half_width: null
+grid:
+  type: grid_map
+  frame: map
+  topic: /perception/grid_map
+  layer: ''
+  coverage_verified: false
+  free_min: null
+  free_max: null
+directions: []
+# Each measured direction sector: angle_min/max (radians), speed (m/s),
+# min_distance/stop_distance (m), stop_duration (s). No backward motion.

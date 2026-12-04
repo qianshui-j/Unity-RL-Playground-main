@@ -1,0 +1,52 @@
+# Local diagnostics and distributable build outputs.
+/.diagnostics/
+/build/
+/release/
+/log/
+
+# Reproducible Python caches and test reports. Native .pyd modules are assets,
+# not bytecode caches, and must not be hidden by this rule.
+__pycache__/
+*.py[co]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.venv/
+*.egg-info/
+
+# Local credentials and editor/OS scratch files.
+.env
+.env.*
+!.env.example
+*.tmp
+*.log
+.DS_Store
+Thumbs.db
+
+# The single supported colcon workspace.
+/example/ros2_ws/build/
+/example/ros2_ws/install/
+/example/ros2_ws/log/
+/example/ros2_ws/.colcon/
+
+# Model download locks and local cache metadata; pinned model snapshots stay tracked.
+**/.cache/
+**/.locks/
+*.incomplete
+
+# Local editor/OS work files.
+*.bak
+*.orig
+*.swp
+desktop.ini
+
+/validation/
+
+# Local large runtime assets (>5 MiB); restore from the complete delivery or dependency sources.
+/example/dependencies/huggingface/hub/models--IDEA-Research--grounding-dino-tiny/snapshots/a2bb814dd30d776dcf7e30523b00659f4f141c71/model.safetensors
+
+# Docker Humble helper local HOME mount.
+/example/docker/.home/

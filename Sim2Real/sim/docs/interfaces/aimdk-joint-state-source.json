@@ -1,0 +1,61 @@
+{
+  "retrieved_date": "2026-10-13",
+  "official_page": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/control_mod/joint_control.html",
+  "html_sha256": "009e295c5ecafcf90ac76040f7ceb30cf0dace3916501fa0b4017aa162f70d75",
+  "sdk_version": "v1.1.0",
+  "schemas": [
+    {
+      "name": "GetAllJointState.srv",
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/interface/robot/hal/srv/GetAllJointState.srv",
+      "sdk_sha256": "12b55ac3185f2a0cff19b775f571cc640c29006b9d8b588cd4598609d48a6a3c",
+      "repository_sha256": "4c2fe4943bbf18de938deae43a939d5b98e34cfa7aaf658d9bc6ba4d101d6987",
+      "field_definitions_equal": true,
+      "byte_identical": false
+    },
+    {
+      "name": "JointState.msg",
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/interface/robot/hal/msg/JointState.msg",
+      "sdk_sha256": "bdc131e7aa452b5ccc22e5f22cd5d28dcee5929c7794ff2fed0625ae910c9e72",
+      "repository_sha256": "bdc131e7aa452b5ccc22e5f22cd5d28dcee5929c7794ff2fed0625ae910c9e72",
+      "field_definitions_equal": true,
+      "byte_identical": true
+    },
+    {
+      "name": "JointStateArray.msg",
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/interface/robot/hal/msg/JointStateArray.msg",
+      "sdk_sha256": "8a76764eaa243b52673adb1a1aeb27ddc97ec114f3a2ee9b7a2ca4f9afa84ef1",
+      "repository_sha256": "5d87d79c3d0a98527593ec9a861d5b149acc6b074bae7c7bbed78b85b661788f",
+      "field_definitions_equal": true,
+      "byte_identical": false
+    },
+    {
+      "name": "HandState.msg",
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/interface/robot/hal/msg/HandState.msg",
+      "sdk_sha256": "e4ba0630264b7f3ccc8f343c3633310e6431e338671e18829c074ae261936cdc",
+      "repository_sha256": "d9de63ebb9deb843c0a1e887f7fab8f10dd161be5fda3d96ab7a455acd855dff",
+      "field_definitions_equal": true,
+      "byte_identical": false
+    },
+    {
+      "name": "HandStateArray.msg",
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/interface/robot/hal/msg/HandStateArray.msg",
+      "sdk_sha256": "f55ecac562c517debd878f7a8b7b81828d5452fe0ee7ee46a46b22e8bcc06809",
+      "repository_sha256": "d7b4966285a9fcd020280c3107c519f72b3969b88cabb5cbdcf16efe7c129260",
+      "field_definitions_equal": true,
+      "byte_identical": false
+    }
+  ],
+  "implementation_scope": [
+    "Native JointStateArray topics for head/arm/waist/leg, composed by identical physical meas_stamp",
+    "Simulation preserves the previous 50 Hz feedback cadence for all four groups",
+    "Official hardware reference rates are arm/waist/leg 500 Hz and head 333 Hz; not simulation rate guarantees",
+    "Simulation publishes each new physical measurement at most once, without replaying missed periods",
+    "GetAllJointState remains available to x2_arm and other AimDK clients",
+    "HandStateArray for normalized claw opening",
+    "Measured robot TF for separate jaw angles; not AimDK hand fields"
+  ],
+  "excluded": [
+    "Inventing independent jaw angles from scalar claw opening",
+    "Republishing sensor_msgs/JointState"
+  ]
+}

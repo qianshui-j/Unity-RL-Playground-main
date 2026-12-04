@@ -1,0 +1,610 @@
+{
+  "pages": [
+    {
+      "name": "endeffector",
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/control_mod/endeffector.html",
+      "final_url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/control_mod/endeffector.html",
+      "retrieved_at": "2026-10-12T09:10:16.694625+00:00",
+      "sha256": "aac5c1c48072489b3c86e6167409f5fb21c0241746d7aa6fc3c429e6105792f5",
+      "bytes": 85063,
+      "version_labels": [
+        "AimDK_X2 1.1.0"
+      ]
+    },
+    {
+      "name": "screen",
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/interactor/screen.html",
+      "final_url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/interactor/screen.html",
+      "retrieved_at": "2026-10-12T09:10:16.690588+00:00",
+      "sha256": "b2c7af01fa7e25fc94a546e9bad37c963c59c7012540ce77ef02b78a762a3af2",
+      "bytes": 82047,
+      "version_labels": [
+        "AimDK_X2 1.1.0"
+      ]
+    },
+    {
+      "name": "voice",
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/interactor/voice.html",
+      "final_url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/interactor/voice.html",
+      "retrieved_at": "2026-10-12T09:10:16.688026+00:00",
+      "sha256": "2a7d26e3602b215806701be67f08d07d16af0a1d9ec58d57871fe1c43d2fbb54",
+      "bytes": 114483,
+      "version_labels": [
+        "AimDK_X2 1.1.0"
+      ]
+    }
+  ],
+  "sdk_archive_sha256": "dc80fe5d2907881ed77beb230680867efac6bd28b458f83d2ff4e9479abe3615",
+  "definitions": [
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/SetMicSourceRequest.srv",
+      "sha256": "42e6557e1eec7f16d080aba6a5a68cd6509d198368f5dafa79974bbdf09454a6",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/SetMicSourceRequest.srv",
+      "sdk_fields": [
+        "CommonRequest header",
+        "uint32 mic_source",
+        "---",
+        "CommonResponse header"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/extra/x2_rl_deploy/aimdk_msgs/interface/robot/common/msg/CommonResponse.msg",
+      "sha256": "bb33cf169353fa4ac412d85e54785fcf0e6d91d53dfe658f0ca728d555ff8382",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/CommonResponse.msg",
+      "sdk_fields": [
+        "ResponseHeader header",
+        "CommonState status",
+        "string message"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/extra/x2_rl_deploy/aimdk_msgs/interface/robot/common/msg/CommonState.msg",
+      "sha256": "2dfa028420c9906499bd489dc3761f36503f33920302ae14b112c9bf457489d7",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/CommonState.msg",
+      "sdk_fields": [
+        "int32 value",
+        "int32 UNKNOWN = 0",
+        "int32 SUCCESS = 1",
+        "int32 FAILURE = 2",
+        "int32 ABORTED = 3",
+        "int32 TIMEOUT = 4",
+        "int32 INVALID = 5",
+        "int32 IN_MANUAL = 6",
+        "int32 NOT_READY = 100",
+        "int32 PENDING = 200",
+        "int32 CREATED = 300",
+        "int32 RUNNING = 400"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/extra/x2_rl_deploy/aimdk_msgs/interface/robot/common/msg/ResponseHeader.msg",
+      "sha256": "d5d78dddcee2ab78e32c4ad81cac5d69b078a99fc637ba4a08fb9a03ba52d87f",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/ResponseHeader.msg",
+      "sdk_fields": [
+        "builtin_interfaces/Time stamp",
+        "int64 code"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/extra/x2_rl_deploy/aimdk_msgs/interface/robot/common/msg/CommonRequest.msg",
+      "sha256": "4a6cb4e09e314c68a8daccfd82eae36ad85c30b366061ff1b5fd5ebba44340e5",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/CommonRequest.msg",
+      "sdk_fields": [
+        "RequestHeader header"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/extra/x2_rl_deploy/aimdk_msgs/interface/robot/common/msg/RequestHeader.msg",
+      "sha256": "48a9467857fa698ba1de18236f9f80741406e5d4bfedfffd36be6fa50fb10664",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/RequestHeader.msg",
+      "sdk_fields": [
+        "builtin_interfaces/Time stamp"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/GetMicSourceRequest.srv",
+      "sha256": "02318b472491ce37b9761b411e827893be3faaf22e2d6c0dc0fd00a9911beaef",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/GetMicSourceRequest.srv",
+      "sdk_fields": [
+        "CommonRequest header",
+        "---",
+        "CommonResponse header",
+        "uint32 mic_source"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/PlayTts.srv",
+      "sha256": "da8f4e42d786198194ea4f6dbde6fc9318ad4981d990595a45eec9a407a305ff",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/PlayTts.srv",
+      "sdk_fields": [
+        "CommonRequest header",
+        "PlayTtsRequest tts_req",
+        "---",
+        "CommonResponse header",
+        "PlayTtsResponse tts_resp"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/PlayTtsResponse.msg",
+      "sha256": "af084d5d93687aab6ff53bc7a7b35d57324b8a1c38c9c1fcfa087c29c2f8d58d",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/PlayTtsResponse.msg",
+      "sdk_fields": [
+        "string text",
+        "TtsPriorityLevel priority_level",
+        "uint32 priority_weight",
+        "string domain",
+        "string trace_id",
+        "bool is_success",
+        "string error_message",
+        "uint32 estimated_duration",
+        "uint8 error_code",
+        "uint8 ERROR_NONE                  = 0",
+        "uint8 ERROR_HIGHER_PRIORITY_BUSY  = 1",
+        "uint8 ERROR_NETWORK_DISCONNECTED  = 2",
+        "uint8 ERROR_UNKNOWN               = 3"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/TtsPriorityLevel.msg",
+      "sha256": "7eca0d21341a15ec1f3caf7b856f7eb2dc7afb8861842e829a02c3d503423e9a",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/TtsPriorityLevel.msg",
+      "sdk_fields": [
+        "uint8 value",
+        "uint8  UNKNOWN = 0x00",
+        "uint8  BACKGROUND_L1 = 0x01",
+        "uint8  SERVICE_L2 = 0x02",
+        "uint8  MISSION_L4 = 0x04",
+        "uint8  INTERACTION_L6 = 0x06",
+        "uint8  SYSTEM_L7 = 0x07",
+        "uint8  WARNING_L8 = 0x08",
+        "uint8  SAFETY_L10 = 0x0a"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/PlayTtsRequest.msg",
+      "sha256": "53aa9453e2cfc3d99379c98217b87842fac70ed01a208291bfee3d711d6bcfb5",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/PlayTtsRequest.msg",
+      "sdk_fields": [
+        "string text",
+        "TtsPriorityLevel priority_level",
+        "uint32 priority_weight",
+        "string domain",
+        "string trace_id",
+        "bool is_interrupted"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/PlayAudioFile.srv",
+      "sha256": "83b317cef013039da965797aa7cce3dda6386b36ada4c130ce409dcb55568fc9",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/PlayAudioFile.srv",
+      "sdk_fields": [
+        "CommonRequest request",
+        "AudioFile file",
+        "builtin_interfaces/Time play_stamps",
+        "---",
+        "CommonResponse reponse"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/AudioFile.msg",
+      "sha256": "b3c6a8b10cf3c8504b753ab56dddf053400c3d5c43a2e616d359df38831c3bf2",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/AudioFile.msg",
+      "sdk_fields": [
+        "string pkg_name",
+        "string file_name",
+        "string file_path",
+        "AudioInfo info",
+        "uint32 priority",
+        "uint32 priority_weight"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/AudioInfo.msg",
+      "sha256": "59551a2f877e1736de83a3eefb579008323cc6ef48a1d19486cab366fe152d52",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/AudioInfo.msg",
+      "sdk_fields": [
+        "uint8 channels",
+        "uint32 sample_rate",
+        "uint32 size",
+        "string sample_format",
+        "string coding_format"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/StopAudioPlay.srv",
+      "sha256": "22cfd54a879464a700df78155b7adae758241adcaf52a8702f410cb95d3aef93",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/StopAudioPlay.srv",
+      "sdk_fields": [
+        "CommonRequest request",
+        "---",
+        "CommonResponse reponse"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/SetMute.srv",
+      "sha256": "d2afe36b49616efff2109fe70213cb23cba558bb42790ac88c2c394b3f3a0f35",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/SetMute.srv",
+      "sdk_fields": [
+        "CommonRequest request",
+        "bool is_mute",
+        "---",
+        "CommonResponse reponse",
+        "bool is_mute"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/GetMute.srv",
+      "sha256": "3ccf0386fd5f6b87857f8bebb4cd60f69448120e84bab4adfb0e97bbe69845ac",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/GetMute.srv",
+      "sdk_fields": [
+        "CommonRequest request",
+        "---",
+        "CommonResponse reponse",
+        "bool is_mute"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/SetVolume.srv",
+      "sha256": "9d7e534ec0eddacf5ecd53540bf72632e732ae0a53b306f305556b19f167dd19",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/SetVolume.srv",
+      "sdk_fields": [
+        "CommonRequest request",
+        "uint32 audio_volume",
+        "---",
+        "CommonResponse reponse",
+        "uint32 audio_volume"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/GetVolume.srv",
+      "sha256": "23a936cb483e9344b22c167022e10f9f9cee5d667acab4d8d84087ccdf3fda92",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/GetVolume.srv",
+      "sdk_fields": [
+        "CommonRequest request",
+        "---",
+        "CommonResponse reponse",
+        "uint32 audio_volume"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/AbandonAudioFocus.srv",
+      "sha256": "eadd979efb9f5c77648ebea4d80495e6116f4fbdb894d228b33dae7e5a9df730",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/AbandonAudioFocus.srv",
+      "sdk_fields": [
+        "CommonRequest request",
+        "FocusRequester focus_requester",
+        "---",
+        "CommonResponse reponse",
+        "FocusResponse focus_response"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/FocusResponse.msg",
+      "sha256": "0c7711bdf67403c50eadf7ca8764b11d054734db3ad768c4328d42aee2152966",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/FocusResponse.msg",
+      "sdk_fields": [
+        "string pkg_name",
+        "bool focus_gain"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/FocusRequester.msg",
+      "sha256": "6d5ab7c785d78b0dd7c6e86a66a33308dc5d7e45842f3e31732751370d219b97",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/FocusRequester.msg",
+      "sdk_fields": [
+        "string pkg_name",
+        "uint32 priority",
+        "uint32 priority_weight"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/RequestAudioFocus.srv",
+      "sha256": "eadd979efb9f5c77648ebea4d80495e6116f4fbdb894d228b33dae7e5a9df730",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/RequestAudioFocus.srv",
+      "sdk_fields": [
+        "CommonRequest request",
+        "FocusRequester focus_requester",
+        "---",
+        "CommonResponse reponse",
+        "FocusResponse focus_response"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/ProcessedAudioOutput.msg",
+      "sha256": "8f51144eac4be903ff4a448a355d1fd66b5167160d9cf2951f81505871bd8559",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/ProcessedAudioOutput.msg",
+      "sdk_fields": [
+        "MessageHeader header",
+        "uint32 stream_id",
+        "AudioVadStateType audio_vad_state",
+        "uint8[] audio_data"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/AudioVadStateType.msg",
+      "sha256": "fa8cb0aa61b1d9b95be952d3acb29788fb2a16c278a017ba25d39ba34f8fc40e",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/AudioVadStateType.msg",
+      "sdk_fields": [
+        "uint8 value",
+        "uint8 AUDIO_VAD_STATE_NONE = 0x00",
+        "uint8 AUDIO_VAD_STATE_BEGIN = 0x01",
+        "uint8 AUDIO_VAD_STATE_PROCESSING = 0x02",
+        "uint8 AUDIO_VAD_STATE_END = 0x03"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/extra/x2_rl_deploy/aimdk_msgs/interface/robot/common/msg/MessageHeader.msg",
+      "sha256": "ea70387167120925f14373d1ac9030ac529b1c44c49503db6c2ac012d5a3efb4",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/MessageHeader.msg",
+      "sdk_fields": [
+        "builtin_interfaces/Time stamp",
+        "string frame_id",
+        "uint32 sequence",
+        "builtin_interfaces/Time meas_stamp"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/AudioCapture.msg",
+      "sha256": "812adc0e5e8580fa5617e951a1e05ad6d316c9ab9634e8469f707825e9cb45df",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/AudioCapture.msg",
+      "sdk_fields": [
+        "builtin_interfaces/Time stamps",
+        "uint8 mic_channels",
+        "uint8 ref_channels",
+        "AudioInfo info",
+        "AudioData data",
+        "string pkg_name"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/AudioData.msg",
+      "sha256": "0f28b78583b9e0235845a7ab0b4e777c2a54c7e2bcba5229adcd965c7bb1f8cd",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/AudioData.msg",
+      "sdk_fields": [
+        "uint8[] data"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/PlayStateChange.msg",
+      "sha256": "9aaf17a10fe887b7bdc3990c711eba548412180333ebd263322599506de3a7c8",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/PlayStateChange.msg",
+      "sdk_fields": [
+        "string pkg_name",
+        "PlayStateType state"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/PlayStateType.msg",
+      "sha256": "1f67e7d5372f46e56a96301ce709f960d88b9f466e113e488d693515768f2b58",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/PlayStateType.msg",
+      "sdk_fields": [
+        "uint8 value",
+        "uint8 PLAYER_STATE_CLOSED = 0x00",
+        "uint8 PLAYER_STATE_PLAYING = 0x01",
+        "uint8 PLAYER_STATE_STOPED = 0x02"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/AudioPlayback.msg",
+      "sha256": "7981abe931feb64b55be99688608c22aa27085ff4e91ca31e22c22a0a33ca00c",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/AudioPlayback.msg",
+      "sdk_fields": [
+        "builtin_interfaces/Time stamps",
+        "AudioInfo info",
+        "AudioData data",
+        "string pkg_name",
+        "string token_id"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/PlayEmojiGroup.srv",
+      "sha256": "4ffc20452589020fa31475c3848a38c27f950a737152bf3892f9d23842e0ab41",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/PlayEmojiGroup.srv",
+      "sdk_fields": [
+        "CommonRequest header",
+        "uint8[] emotion_ids",
+        "uint8 EMOTION_UNKNOWN = 0",
+        "uint8 EMOTION_IDLE_BLINK = 1",
+        "uint8 EMOTION_IDLE_CALM_1 = 10",
+        "uint8 EMOTION_IDLE_CALM_2 = 11",
+        "uint8 EMOTION_IDLE_GAME = 20",
+        "uint8 EMOTION_IDLE_CUTE_1 = 30",
+        "uint8 EMOTION_IDLE_CUTE_2 = 31",
+        "uint8 EMOTION_IDLE_CUTE_3 = 32",
+        "uint8 EMOTION_IDLE_CUTE_4 = 33",
+        "uint8 EMOTION_EYE_CLOSE = 40",
+        "uint8 EMOTION_EYE_OPEN = 50",
+        "uint8 EMOTION_EYE_BORING_1 = 60",
+        "uint8 EMOTION_EYE_ABNORMAL = 70",
+        "uint8 EMOTION_EYE_SLEEPY = 80",
+        "uint8 EMOTION_EYE_HAPPY = 90",
+        "uint8 EMOTION_EYE_EXTREMEHAPPY_1 = 100",
+        "uint8 EMOTION_EYE_EXTREMEHAPPY_2 = 101",
+        "uint8 EMOTION_EYE_SAD = 110",
+        "uint8 EMOTION_EYE_SYMPATHY = 120",
+        "uint8 EMOTION_EYE_CONFUSE = 130",
+        "uint8 EMOTION_EYE_SHOCK = 140",
+        "uint8 EMOTION_EYE_ACTCUTE = 150",
+        "uint8 EMOTION_EYE_SERIOUS = 160",
+        "uint8 EMOTION_EYE_THINKING = 170",
+        "uint8 EMOTION_EYE_ANGRY = 180",
+        "uint8 EMOTION_EYE_EXTREMEANGRY = 190",
+        "uint8 EMOTION_EYE_ADORE = 200",
+        "uint8 EMOTION_EYE_EXTREMEADORE = 210",
+        "uint8 EMOTION_EYE_CHARGE = 220",
+        "uint8 mode",
+        "uint8 EMOTION_MODE_ONCE = 1",
+        "uint8 EMOTION_MODE_LOOP = 2",
+        "int32 priority",
+        "---",
+        "CommonResponse header",
+        "bool success",
+        "string message"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/PlayEmoji.srv",
+      "sha256": "abe7098c7d5296d233a51d209ee704432000fdc21e833937d1466149660a6d5e",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/PlayEmoji.srv",
+      "sdk_fields": [
+        "CommonRequest header",
+        "uint8 emotion_id",
+        "uint8 EMOTION_UNKNOWN = 0",
+        "uint8 EMOTION_IDLE_BLINK = 1",
+        "uint8 EMOTION_IDLE_CALM_1 = 10",
+        "uint8 EMOTION_IDLE_CALM_2 = 11",
+        "uint8 EMOTION_IDLE_GAME = 20",
+        "uint8 EMOTION_IDLE_CUTE_1 = 30",
+        "uint8 EMOTION_IDLE_CUTE_2 = 31",
+        "uint8 EMOTION_IDLE_CUTE_3 = 32",
+        "uint8 EMOTION_IDLE_CUTE_4 = 33",
+        "uint8 EMOTION_EYE_CLOSE = 40",
+        "uint8 EMOTION_EYE_OPEN = 50",
+        "uint8 EMOTION_EYE_BORING_1 = 60",
+        "uint8 EMOTION_EYE_ABNORMAL = 70",
+        "uint8 EMOTION_EYE_SLEEPY = 80",
+        "uint8 EMOTION_EYE_HAPPY = 90",
+        "uint8 EMOTION_EYE_EXTREMEHAPPY_1 = 100",
+        "uint8 EMOTION_EYE_EXTREMEHAPPY_2 = 101",
+        "uint8 EMOTION_EYE_SAD = 110",
+        "uint8 EMOTION_EYE_SYMPATHY = 120",
+        "uint8 EMOTION_EYE_CONFUSE = 130",
+        "uint8 EMOTION_EYE_SHOCK = 140",
+        "uint8 EMOTION_EYE_ACTCUTE = 150",
+        "uint8 EMOTION_EYE_SERIOUS = 160",
+        "uint8 EMOTION_EYE_THINKING = 170",
+        "uint8 EMOTION_EYE_ANGRY = 180",
+        "uint8 EMOTION_EYE_EXTREMEANGRY = 190",
+        "uint8 EMOTION_EYE_ADORE = 200",
+        "uint8 EMOTION_EYE_EXTREMEADORE = 210",
+        "uint8 EMOTION_EYE_CHARGE = 220",
+        "uint8 mode",
+        "uint8 EMOTION_MODE_ONCE = 1",
+        "uint8 EMOTION_MODE_LOOP = 2",
+        "int32 priority",
+        "---",
+        "CommonResponse header",
+        "bool success",
+        "string message"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/face_ui/FaceEmojiStatus.msg",
+      "sha256": "3bee5f0af2f9937a70f7d88bcba2031434c145c627b46d4f49b3de9580b72df4",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/FaceEmojiStatus.msg",
+      "sdk_fields": [
+        "MessageHeader header",
+        "string e_path",
+        "string[] e_path_list",
+        "uint8 e_id",
+        "uint8 mode",
+        "int32 priority",
+        "uint8 STATUS_IDLE=0",
+        "uint8 STATUS_START=1",
+        "uint8 STATUS_RUNNING=2",
+        "uint8 STATUS_FINISHED=3",
+        "uint8 STATUS_STOPPED=4",
+        "uint8 status",
+        "float64 time_to_end_ms",
+        "uint8 display_type",
+        "string trace_id",
+        "int32 error_code"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/srv/GetHandType.srv",
+      "sha256": "4e13fb2918e794ea41d76aedff03a90446ef1056dd69e3e92c5036dcc8800c77",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/srv/GetHandType.srv",
+      "sdk_fields": [
+        "CommonRequest request",
+        "---",
+        "CommonResponse reponse",
+        "HandType left_hands_type",
+        "HandType right_hands_type"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/HandType.msg",
+      "sha256": "60b6a5352f23b2269a2b9d8ba61b834da31f8659270d6aa6689e37f11c67f5cb",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/HandType.msg",
+      "sdk_fields": [
+        "uint8 value",
+        "uint8 NONE=0x00",
+        "uint8 NIMBLE_HANDS=0x01",
+        "uint8 CLAW=0x02",
+        "uint8 LEISAI_NIMBLE_HANDS=0x03",
+        "uint8 LITE_S_HANDS=0x04",
+        "uint8 ERROR=0xFF"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/HandStateArray.msg",
+      "sha256": "f55ecac562c517debd878f7a8b7b81828d5452fe0ee7ee46a46b22e8bcc06809",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/HandStateArray.msg",
+      "sdk_fields": [
+        "MessageHeader header",
+        "HandType left_hand_type",
+        "HandState[] left_hands",
+        "HandTouchSensorData left_touch_sensors",
+        "HandType right_hand_type",
+        "HandState[] right_hands",
+        "HandTouchSensorData right_touch_sensors"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/HandTouchSensorData.msg",
+      "sha256": "d8b679611214dad127179a9602eea7a5c5c5da11471d7c8a47342b190152c313",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/HandTouchSensorData.msg",
+      "sdk_fields": [
+        "uint8[36] palm_touch_data",
+        "uint8[36] back_of_hand_touch_data",
+        "uint8[16] thumb_touch_data",
+        "uint8[16] index_finger_touch_data",
+        "uint8[16] middle_finger_touch_data",
+        "uint8[16] ring_finger_touch_data",
+        "uint8[16] little_finger_touch_data"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/HandState.msg",
+      "sha256": "e4ba0630264b7f3ccc8f343c3633310e6431e338671e18829c074ae261936cdc",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/HandState.msg",
+      "sdk_fields": [
+        "string name",
+        "float64 position",
+        "float64 velocity",
+        "float64 effort",
+        "int32 state",
+        "int32 faultcode"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/HandCommandArray.msg",
+      "sha256": "1a2285fa12644f28839856699aab60c3c6fe419a6f81340b6a6a9c6dd37d91b6",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/HandCommandArray.msg",
+      "sdk_fields": [
+        "MessageHeader header",
+        "HandType left_hand_type",
+        "HandCommand[] left_hands",
+        "HandType right_hand_type",
+        "HandCommand[] right_hands"
+      ]
+    },
+    {
+      "sdk_path": "aimdk-aarch64-faf4c945-artifacts/src/aimdk_msgs/prebuilt_aarch64/share/aimdk_msgs/msg/HandCommand.msg",
+      "sha256": "61af3b2d7a3e6cde52a24dbd9894e76ac3e014a3b07c3e3121c0ffcdfebfaeba",
+      "local_path": "example/ros2_ws/src/aimdk_msgs/msg/HandCommand.msg",
+      "sdk_fields": [
+        "string name",
+        "float64 position",
+        "float64 velocity",
+        "float64 acceleration",
+        "float64 deceleration",
+        "float64 effort"
+      ]
+    }
+  ],
+  "sdk_version": "v1.1.0-rc10-p1",
+  "sdk_url": "https://x2-aimdk.agibot.com/downloads/aimdk-sdk-v1_1_0-aimdk-aarch64-faf4c945-artifacts.zip",
+  "artifact_id": "faf4c945"
+}

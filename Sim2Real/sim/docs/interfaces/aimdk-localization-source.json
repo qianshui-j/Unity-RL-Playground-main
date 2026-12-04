@@ -1,0 +1,42 @@
+{
+  "retrieved": "2026-10-12",
+  "document_version": "AimDK_X2 1.1.0",
+  "section": "5.5.2 (section number, not SDK version)",
+  "sdk_version": "v1.1.0-rc10-p1",
+  "artifact_id": "faf4c945",
+  "sdk_sha256": "dc80fe5d2907881ed77beb230680867efac6bd28b458f83d2ff4e9479abe3615",
+  "sdk_url": "https://x2-aimdk.agibot.com/downloads/aimdk-sdk-v1_1_0-aimdk-aarch64-faf4c945-artifacts.zip",
+  "download_index": "https://x2-aimdk.agibot.com/sdk-downloads.json",
+  "pages": [
+    "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/perception/SLAM.html",
+    "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/perception/navigation.html#nav-coordinate-conversion",
+    "https://x2-aimdk.agibot.com/zh-cn/latest/example/Python.html#py-relocate"
+  ],
+  "definitions_sha256": {
+    "srv/GetStoredMapByName.srv": "67150a6aa5de3e96ec0112766b5edad7d5b23a88c5bb5ded0e6f39bc08229de0",
+    "msg/NaviPoint.msg": "3baba49d73f3c3f2b83514044052242703a1b0c92b02cf6e0b8266fe58836725",
+    "msg/QRCode.msg": "7570368020efcf3c222a62d31801d8a6ad4dea81e601e34831fcfdca060dfffb",
+    "msg/QRPoint.msg": "5ddbf9f9b4940c058c100c9a5fc7bbd7548271ff6faa53d0f0f2d802fd51b260",
+    "msg/HRPoint.msg": "3eb90be5c8e70c3af61fdb9bc106ee36a6853935ec0913e6672e689c9ce7a29b",
+    "msg/Path.msg": "40a930784418b6033b968047c3ff343c2d512f1654bd9febe80d428235c8af71",
+    "msg/Region.msg": "fd23a68ddde57846b1472ef5aac36caa41cc9211a9218eedd3d6d99bbad2e89f"
+  },
+  "confirmed": {
+    "initial_position": "pixel u/v",
+    "pixel_metres_formula": "x=(u-origin_u)/pixels_per_metre; y=-(v-origin_v)/pixels_per_metre",
+    "localization_frame": "map",
+    "localization_child": "torso_link",
+    "localization_hz": 10,
+    "command_qos": "RELIABLE + TRANSIENT_LOCAL",
+    "initial_pose_qos": "BEST_EFFORT + VOLATILE",
+    "localization_qos": "RELIABLE + TRANSIENT_LOCAL"
+  },
+  "not_specified": [
+    "nonzero initial quaternion handling by the real SLAM server",
+    "initial z meaning beyond the SDK example z=0",
+    "full TF ownership",
+    "history invalidation protocol",
+    "nonzero error codes",
+    "map query service QoS beyond normal ROS service defaults"
+  ]
+}

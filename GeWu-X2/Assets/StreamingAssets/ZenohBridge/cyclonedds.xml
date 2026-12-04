@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CycloneDDS>
+  <Domain>
+    <General>
+      <Interfaces>
+        <!-- Keep even a single best-effort image reader on Linux loopback.
+             WSL mirrored unicast otherwise crosses the Windows gateway. -->
+        <NetworkInterface address="127.0.0.1" multicast="true" prefer_multicast="true"/>
+      </Interfaces>
+      <AllowMulticast>true</AllowMulticast>
+    </General>
+    <Discovery>
+      <ParticipantIndex>auto</ParticipantIndex>
+      <MaxAutoParticipantIndex>64</MaxAutoParticipantIndex>
+      <Peers>
+        <Peer address="127.0.0.1"/>
+      </Peers>
+    </Discovery>
+    <Internal>
+      <!-- HD RGB-D bursts must not evict localization and task feedback. -->
+      <SocketReceiveBufferSize max="16MiB"/>
+    </Internal>
+  </Domain>
+</CycloneDDS>

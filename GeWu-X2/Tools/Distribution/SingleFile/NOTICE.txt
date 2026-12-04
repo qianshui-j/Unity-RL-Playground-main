@@ -1,0 +1,14 @@
+X02 Elder Care single-file portable launcher
+
+Adapted from Unity-Agent-Playground, tools/unity-packager:
+https://github.com/Cans518/Unity-Agent-Playground
+Reference checkout: 4ed8a60daab249dd39224618ce534be56333c524
+The copied sources may include local changes in the reference checkout.
+
+PortableLauncher.cs, StartupWindow.cs and pack.py are modified for this project:
+application branding, launch defaults, application-specific cache, cache content
+checks, distribution exclusions, and a larger configurable payload size limit.
+The upstream Apache 2.0 license is included as LICENSE-Upstream.txt.
+
+The unmodified managed LZMA decoder is from Igor Pavlov's LZMA SDK 26.03.
+It is public domain; see vendor/lzma/lzma-sdk.txt.

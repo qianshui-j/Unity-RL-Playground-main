@@ -1,0 +1,322 @@
+{
+  "retrieved_on": "2026-10-12",
+  "timezone": "Asia/Shanghai",
+  "scope": "Online interface tables; rows include vendor interfaces not implemented in the simulator. History/depth are not specified in these tables.",
+  "sources": [
+    {
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/control_mod/locomotion.html",
+      "title": "5.1.2 走跑控制 — AimDK_X2 1.1.0 文档",
+      "sha256": "0b09a4d64e73f5f2300507e162776d190145b756d3caaa0eb81c42ca653e9986",
+      "qos_rows": [
+        {
+          "topic": "/aima/mc/locomotion/velocity",
+          "type": "McLocomotionVelocity",
+          "description": "走跑控制( 稳定站立模式下执行 )",
+          "qos": "BEST_EFFORT + VOLATILE",
+          "frequency": "用户发送（推荐50Hz）"
+        }
+      ]
+    },
+    {
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/control_mod/mc_status.html",
+      "title": "5.1.4 运控状态查询 — AimDK_X2 1.1.0 文档",
+      "sha256": "6867b8feeabad15adbc28ae07f0a79c671d6e23be896e5a514a0304c2faaad63",
+      "qos_rows": [
+        {
+          "topic": "/aima/mc/common/state",
+          "type": "McCommonState",
+          "description": "运控状态（输入源、动作、姿态、速度等）",
+          "qos": "BEST_EFFORT + TRANSIENT_LOCAL",
+          "frequency": "机器人发布（10Hz）"
+        }
+      ]
+    },
+    {
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/control_mod/upper_body_control.html",
+      "title": "5.1.5 上肢控制 — AimDK_X2 1.1.0 文档",
+      "sha256": "4417ce5da47e4b13d35c5236c36940718123154dbe427d0788a8059196a5ff69",
+      "qos_rows": [
+        {
+          "topic": "/mc/upper_body_command",
+          "type": "aimdk_msgs/msg/UpperBodyCommandArray",
+          "description": "上肢控制指令",
+          "qos": "BEST_EFFORT + VOLATILE",
+          "frequency": "用户发送（推荐50Hz）"
+        }
+      ]
+    },
+    {
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/control_mod/endeffector.html",
+      "title": "5.1.8 末端执行器控制 — AimDK_X2 1.1.0 文档",
+      "sha256": "aac5c1c48072489b3c86e6167409f5fb21c0241746d7aa6fc3c429e6105792f5",
+      "qos_rows": [
+        {
+          "topic": "/aima/hal/joint/hand/command",
+          "type": "HandCommandArray",
+          "description": "手部控制命令",
+          "qos": "BEST_EFFORT + VOLATILE",
+          "frequency": "用户发送（按需）"
+        },
+        {
+          "topic": "/aima/hal/joint/hand/state",
+          "type": "HandStateArray",
+          "description": "手部状态信息",
+          "qos": "BEST_EFFORT + TRANSIENT_LOCAL",
+          "frequency": "200Hz（调度优先级低，负载增大时频率会降低）"
+        }
+      ]
+    },
+    {
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/control_mod/joint_control.html",
+      "title": "5.1.9 关节控制 — AimDK_X2 1.1.0 文档",
+      "sha256": "009e295c5ecafcf90ac76040f7ceb30cf0dace3916501fa0b4017aa162f70d75",
+      "qos_rows": [
+        {
+          "topic": "/aima/hal/joint/*/command",
+          "type": "JointCommandArray",
+          "description": "关节控制命令",
+          "qos": "BEST_EFFORT + VOLATILE",
+          "frequency": "用户发送（按需）"
+        },
+        {
+          "topic": "/aima/hal/joint/*/state",
+          "type": "JointStateArray",
+          "description": "关节状态反馈",
+          "qos": "BEST_EFFORT + TRANSIENT_LOCAL",
+          "frequency": "见下方说明"
+        }
+      ]
+    },
+    {
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/interactor/voice.html",
+      "title": "5.2.1 语音控制 — AimDK_X2 1.1.0 文档",
+      "sha256": "2a7d26e3602b215806701be67f08d07d16af0a1d9ec58d57871fe1c43d2fbb54",
+      "qos_rows": [
+        {
+          "topic": "/aima/hal/audio/playback",
+          "type": "AudioPlayback",
+          "description": "音频流播放",
+          "qos": "RELIABLE + VOLATILE",
+          "frequency": "用户发送（按需）"
+        },
+        {
+          "topic": "/aima/hal/audio/focus_response",
+          "type": "FocusResponse",
+          "description": "音频焦点切换监听",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "触发式（事件驱动）"
+        },
+        {
+          "topic": "/aima/hal/audio/play_state",
+          "type": "PlayStateChange",
+          "description": "音频播放状态监听",
+          "qos": "BEST_EFFORT + TRANSIENT_LOCAL",
+          "frequency": "触发式（事件驱动）"
+        },
+        {
+          "topic": "/agent/process_audio_output",
+          "type": "ProcessedAudioOutput",
+          "description": "VAD音频采集",
+          "qos": "BEST_EFFORT + TRANSIENT_LOCAL",
+          "frequency": "触发式, 识别到语言后先将识别阶段堆积的数据极速发出, 后续约25Hz"
+        },
+        {
+          "topic": "/aima/hal/audio/capture",
+          "type": "AudioCapture",
+          "description": "原始音频采集",
+          "qos": "RELIABLE + VOLATILE",
+          "frequency": "33.3Hz"
+        }
+      ]
+    },
+    {
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/interactor/screen.html",
+      "title": "5.2.2 屏幕控制 — AimDK_X2 1.1.0 文档",
+      "sha256": "b2c7af01fa7e25fc94a546e9bad37c963c59c7012540ce77ef02b78a762a3af2",
+      "qos_rows": [
+        {
+          "topic": "/face_ui_proxy/status",
+          "type": "FaceEmojiStatus",
+          "description": "Emoji播放状态",
+          "qos": "BEST_EFFORT + TRANSIENT_LOCAL",
+          "frequency": "事件驱动 + 播放期间叠加 1Hz（详见下方）"
+        }
+      ]
+    },
+    {
+      "url": "https://x2-aimdk.agibot.com/zh-cn/latest/Interface/hal/sensor.html",
+      "title": "5.4.1 传感器接口 — AimDK_X2 1.1.0 文档",
+      "sha256": "e9d161e8879290d733c5a546b67de867ff99c5a04e3ea7d7e8b387546149875e",
+      "qos_rows": [
+        {
+          "topic": "/aima/hal/imu/chest/state",
+          "type": "Imu",
+          "description": "胸部IMU数据",
+          "qos": "BEST_EFFORT + TRANSIENT_LOCAL",
+          "frequency": "500Hz"
+        },
+        {
+          "topic": "/aima/hal/imu/torso/state",
+          "type": "Imu",
+          "description": "胯部IMU数据",
+          "qos": "BEST_EFFORT + TRANSIENT_LOCAL",
+          "frequency": "500Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/lidar_chest_front/imu",
+          "type": "Imu",
+          "description": "Lidar IMU数据",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "200Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/rgbd_head_front/imu",
+          "type": "Imu",
+          "description": "深度相机 IMU数据",
+          "qos": "RELIABLE + VOLATILE",
+          "frequency": "200Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/stereo_head_front/imu",
+          "type": "Imu",
+          "description": "双目相机 IMU数据",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "200Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/touch_head",
+          "type": "TouchState",
+          "description": "头部触摸状态",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "100Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/rgb_head_rear/camera_info",
+          "type": "CameraInfo",
+          "description": "相机内参",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "1Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/rgb_head_rear/rgb_image",
+          "type": "Image",
+          "description": "原始图像",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "10Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/rgb_head_rear/rgb_image/compressed",
+          "type": "CompressedImage",
+          "description": "压缩图像",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "10Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/stereo_head_front_left/camera_info",
+          "type": "CameraInfo",
+          "description": "左目内参",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "1Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/stereo_head_front_left/rgb_image",
+          "type": "Image",
+          "description": "左目原始图像",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "10Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/stereo_head_front_left/rgb_image/compressed",
+          "type": "CompressedImage",
+          "description": "左目压缩图像",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "10Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/stereo_head_front_right/camera_info",
+          "type": "CameraInfo",
+          "description": "右目内参",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "1Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/stereo_head_front_right/rgb_image",
+          "type": "Image",
+          "description": "右目原始图像",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "10Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/stereo_head_front_right/rgb_image/compressed",
+          "type": "CompressedImage",
+          "description": "右目压缩图像",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "10Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/rgbd_head_front/rgb_camera_info",
+          "type": "CameraInfo",
+          "description": "RGB内参",
+          "qos": "RELIABLE + VOLATILE",
+          "frequency": "30Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/rgbd_head_front/rgb_image",
+          "type": "Image",
+          "description": "原始图像",
+          "qos": "RELIABLE + VOLATILE",
+          "frequency": "30Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/rgbd_head_front/rgb_image/compressed",
+          "type": "CompressedImage",
+          "description": "压缩图像",
+          "qos": "RELIABLE + VOLATILE",
+          "frequency": "30Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/rgbd_head_front/depth_camera_info",
+          "type": "CameraInfo",
+          "description": "深度内参",
+          "qos": "RELIABLE + VOLATILE",
+          "frequency": "30Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/rgbd_head_front/depth_image",
+          "type": "Image",
+          "description": "深度图像",
+          "qos": "RELIABLE + VOLATILE",
+          "frequency": "30Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/rgbd_head_front/imu",
+          "type": "Imu",
+          "description": "IMU数据",
+          "qos": "RELIABLE + VOLATILE",
+          "frequency": "200Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/lidar_chest_front/lidar_pointcloud",
+          "type": "PointCloud2",
+          "description": "Lidar点云",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "10Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/lidar_chest_front/imu",
+          "type": "Imu",
+          "description": "Lidar IMU数据",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "200Hz"
+        },
+        {
+          "topic": "/aima/hal/sensor/gnss",
+          "type": "NavSatFix",
+          "description": "GNSS定位数据 (经纬度、海拔)",
+          "qos": "RELIABLE + TRANSIENT_LOCAL",
+          "frequency": "1Hz"
+        }
+      ]
+    }
+  ]
+}

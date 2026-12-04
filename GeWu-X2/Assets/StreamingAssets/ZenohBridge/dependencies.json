@@ -1,0 +1,37 @@
+{
+  "version": "1.10.1",
+  "artifacts": [
+    {
+      "path": "Assets/Plugins/Zenoh/Windows/x86_64/zenohc.dll",
+      "sha256": "620e8d0b2ead4f5c2280057d9f1aab8a70f390d6503b7bf5e54a7114ca57f5e5",
+      "source": "https://github.com/eclipse-zenoh/zenoh-c/releases/download/1.10.1/zenoh-c-1.10.1-x86_64-pc-windows-msvc-standalone.zip",
+      "archive_sha256": "91c7a7ae6a047e7052dde15d780205b105c0ccc3a760134be68986423468f849"
+    },
+    {
+      "path": "Assets/Plugins/Zenoh/Linux/x86_64/libzenohc.so",
+      "sha256": "1b30578224f591dae188cb32fda02f9efac851943b22b2df1f621d3d008cd3a2",
+      "source": "https://github.com/eclipse-zenoh/zenoh-c/releases/download/1.10.1/zenoh-c-1.10.1-x86_64-unknown-linux-gnu-standalone.zip",
+      "archive_sha256": "9ee0f2d732b0f3042a7e1cd3076042a2bc3ac0415587c40bc3ed7b8b62fbde11"
+    },
+    {
+      "source": "https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds/archive/refs/tags/1.10.1.tar.gz",
+      "source_sha256": "2c66aec0ab999d346c17497f2a6e84600478e57a197bb8c1dc5e6dd5bbbe5c03",
+      "patch_sha256": "0869edc2cab07a726302fc343c782940e71d404d2962a0df1dfefaf68bcaa4ab",
+      "ubuntu": "22.04",
+      "sha256": "e71e6b991eac01be4a23355ccdc0353b2b1e1c568a288b747de9775bd07cdf44",
+      "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "build": "cargo build --locked --release -p zenoh-bridge-ros2dds",
+      "path": "Assets/StreamingAssets/ZenohBridge/linux-x86_64/zenoh-bridge-ros2dds"
+    },
+    {
+      "source": "https://github.com/eclipse-zenoh/zenoh-plugin-ros2dds/archive/refs/tags/1.10.1.tar.gz",
+      "source_sha256": "2c66aec0ab999d346c17497f2a6e84600478e57a197bb8c1dc5e6dd5bbbe5c03",
+      "patch_sha256": "0869edc2cab07a726302fc343c782940e71d404d2962a0df1dfefaf68bcaa4ab",
+      "target": "x86_64-pc-windows-msvc",
+      "sha256": "9dda1d29d1eb1ae795e47ce8b7657c3c8cf0ba52ca8f731adfc40889a1aab2d6",
+      "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+      "build": "cargo build --locked --release -p zenoh-bridge-ros2dds",
+      "path": "Assets/StreamingAssets/ZenohBridge/windows-x86_64/zenoh-bridge-ros2dds.exe"
+    }
+  ]
+}

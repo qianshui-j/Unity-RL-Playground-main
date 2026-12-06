@@ -1,0 +1,1067 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu-22/.ros/log/2026-12-04-20-55-07-656815-LAPTOP-ICLG4PG3-725
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ros2-1]: process started with pid [741]
+[ros2-1] Unity confirmed stable Ready; starting delivery observer
+[INFO] [ros2-1]: process has finished cleanly [pid 741]
+[INFO] [ros2-2]: process started with pid [753]
+[ros2-2] [INFO] [1796388911.297546730] [eldercare_delivery]: Delivery observer ready; waiting for a running Unity episode
+[ros2-2] {"phase": "preparing", "wall": 9204.619011174, "sim": 67.94039239897384}
+[ros2-2] ARM {'frames_requested': 101, 'frames_published': 101, 'deadline_misses': 0, 'max_lateness_ms': 1.260692, 'elapsed_seconds': 2.000488149, 'hold_published': False}
+[ros2-2] {"phase": "navigating", "wall": 9207.781052946, "sim": 70.95153412430581}
+[ros2-2] NAV 388910 1 Direct ROS odometry motion accepted.
+[ros2-2] NAV 388910 2 Direct ROS odometry motion is active.
+[ros2-2] NAV 388910 3 Withdrawal clearance reached; continuing without a physical stop wait.
+[ros2-2] NAV 388911 1 Nav2 accepted the path planning request.
+[ros2-2] NAV 388911 2 Nav2 is planning the requested path.
+[ros2-2] NAV 388911 2 Nav2 path ready; ROS odometry path following started.
+[ros2-2] NAV 388911 3 Requested pose reached while walking; single physical stop confirmed.
+[ros2-2] [INFO] [1796389041.223943448] [eldercare_delivery]: 视觉定位attempt 1/1: medicinebottle
+[ros2-2] HANDOFF {"kind": "visual_received", "episode_id": 1, "session_id": "4efc77dfd8e1403cbc476fc638a0c936", "target": "medicinebottle", "source": "grounding", "frame": "base_link", "image_stamp": "1796389041.092689100", "vector": [0.3675499635574545, -0.2163627235414553, 0.1528114492717234], "seconds": 2.925521368999398}
+[ros2-2] HANDOFF {"kind": "fresh_perception", "episode_id": 1, "session_id": "4efc77dfd8e1403cbc476fc638a0c936", "target": "medicinebottle", "source": "grounding", "frame": "base_link", "image_stamp": "1796389041.092689100", "base_measurement_ns": 1796389044126739900, "age_seconds": 3.0340508, "frame_age_checks_enabled": false, "vector": [0.3675499635574545, -0.2163627235414553, 0.1528114492717234], "map_target": [0.6424221937313332, -2.369344889549736, 0.7978104510688652], "pose": [0.8534528613231412, -1.998967647537607, -1.5560385578092988], "seconds": 2.953442529000313}
+[ros2-2] HANDOFF {"kind": "handoff_ready", "episode_id": 1, "session_id": "4efc77dfd8e1403cbc476fc638a0c936", "attempt": 0, "proof": {"grip_x": 0.2776132809261832, "vector": [0.3676132809261832, -0.21637105753814279, 0.1527668193503402], "side": "right"}, "physical_stop": true, "direct_table_navigation": true}
+[ros2-2] {"phase": "arrived", "wall": 9279.736434159, "sim": 137.41671378575523}
+[ros2-2] {"phase": "picking", "wall": 9279.736455427, "sim": 137.41671378575523}
+[ros2-2] ARM {'frames_requested': 101, 'frames_published': 101, 'deadline_misses': 0, 'max_lateness_ms': 1.833069, 'elapsed_seconds': 2.000190927, 'hold_published': False}
+[ros2-2] GRASP accepted target=medicinebottle
+[ros2-2] GRASP grounding attempt 1/3: medicinebottle
+[ros2-2] GRASP reading_joint_state reading current arm position
+[ros2-2] GRASP planning solving staged grasp IK
+[ros2-2] GRASP switching_mode enabling upper-body remote control
+[ros2-2] GRASP preparing closing gripper and moving to clearance pose
+[ros2-2] GRASP approaching opening gripper and moving to pre-grasp pose
+[ros2-2] GRASP approaching cartesian step 1/4
+[ros2-2] GRASP approaching cartesian step 2/4
+[ros2-2] GRASP approaching cartesian step 3/4
+[ros2-2] GRASP approaching cartesian step 4/4
+[ros2-2] GRASP gripping setting right gripper to 0.100
+[ros2-2] GRASP lifting lift step 1/3
+[ros2-2] GRASP lifting lift step 2/3
+[ros2-2] GRASP lifting lift step 3/3
+[ros2-2] GRASP retracting high retract step 1/4
+[ros2-2] GRASP retracting high retract step 2/4
+[ros2-2] GRASP retracting high retract step 3/4
+[ros2-2] GRASP retracting high retract step 4/4
+[ros2-2] GRASP return_raising holding object; step 1/1
+[ros2-2] GRASP returning_high holding object; step 1/11
+[ros2-2] GRASP returning_high holding object; step 2/11
+[ros2-2] GRASP returning_high holding object; step 3/11
+[ros2-2] GRASP returning_high holding object; step 4/11
+[ros2-2] GRASP returning_high holding object; step 5/11
+[ros2-2] GRASP returning_high holding object; step 6/11
+[ros2-2] GRASP returning_high holding object; step 7/11
+[ros2-2] GRASP returning_high holding object; step 8/11
+[ros2-2] GRASP returning_high holding object; step 9/11
+[ros2-2] GRASP returning_high holding object; step 10/11
+[ros2-2] GRASP returning_high holding object; step 11/11
+[ros2-2] GRASP return_lowering holding object; step 1/2
+[ros2-2] GRASP return_lowering holding object; step 2/2
+[ros2-2] GRASP returning holding object and restoring initial arm posture
+[ros2-2] GRASP completed grasp and return to initial arm posture completed
+[ros2-2] GRASP announcing playing completion audio
+[ros2-2] {"phase": "returning", "wall": 9299.292604142, "sim": 152.41647833923716}
+[ros2-2] NAV 388912 1 Direct ROS odometry motion accepted.
+[ros2-2] NAV 388912 2 Direct ROS odometry motion is active.
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.005247663637963029}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0043625346630484785}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0039692571994007775}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00441152968105385}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003961037775841447}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002523214284409825}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003228490674132223}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002255652839951508}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0032371989696891035}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0031259767025382246}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00237305082973549}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020909581482410483}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002379309317436906}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024075854718685202}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022697046349573063}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002905791127318258}
+[ros2-2] NAV 388912 3 Loaded withdrawal clearance reached; continuing without a physical stop wait.
+[ros2-2] NAV 388913 1 Nav2 accepted the path planning request.
+[ros2-2] NAV 388913 2 Nav2 is planning the requested path.
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00224440991383075}
+[ros2-2] NAV 388913 2 Nav2 path ready; ROS odometry path following started.
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002316866554445296}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020947389255094456}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0036301803588867365}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002149175783959123}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018528328862838228}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020596796301059206}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018437916067294557}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020084196355990847}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002008923138194077}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002151643127202993}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002189059550576203}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023115984409720625}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021301515350866246}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002157037579649801}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018564309856054784}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021316460009754845}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017851299681561628}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00210787773132326}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024533611909809405}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001778911950891443}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020094925192050417}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001873538638167374}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002171152472496038}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002100144321732514}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022639683123768517}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017689175047772565}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0025308472291889483}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018679575648955782}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018633233037642916}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019541011777572115}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017994350829022565}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002013710528612142}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021397329817342686}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002018213423793741}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022108178516981603}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024852207537831017}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017872156229667147}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020512682573261554}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018970114366474444}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018399066367047467}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002195273079103499}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018094034519843538}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019198732104949434}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018144360989005293}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002061543256044393}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002145205433182709}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002195147067308431}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022036142597722935}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002118890606993551}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001840406449127141}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002630863823122054}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017204099920443972}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022518825531006037}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019299799230746706}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021246782749564375}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002158950945702287}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019319764583975996}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019896563291549735}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002076737203275919}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002518241726988668}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018779307554292607}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002530370392030745}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018383787599257906}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018079319623164614}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001907594653671213}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017919802692584474}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018875637677363832}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001768679086198155}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001928661170309015}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021391741881894993}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020959425866603903}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020762614856290745}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019166396585158785}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001775838586395212}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019741398469868}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020060879365864093}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001775734278266855}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019021296528033693}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018479935139090742}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019709655669383486}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019965477238225865}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023813894625843712}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017265492704562624}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021390062944355304}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018682742145709474}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002447385787963885}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018972271707705934}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002123664995995256}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001955647173231073}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019293961837767992}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019709143936634116}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00206270887952327}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019760841158084352}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017910968443510533}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018807358183758893}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018510559228114565}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018862790503400007}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019769021633921913}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001770451816623636}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019108058539084871}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017939595296859179}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019508378234557588}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018847746565818224}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019395203915290316}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018613867412137913}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020987179279327445}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019955418954420018}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001926154557694737}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017532782283477266}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001747265609806009}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018870608535460909}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017567874518088777}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001965161564653345}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001738638345231358}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001971066149776407}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018432227685927782}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020478304624557547}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018128989055632982}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002013117734422032}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001752377839374486}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018805751231364687}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017237676098822985}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002024326957887679}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018841886547259767}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017434956160239656}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018859544423274477}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001767785016526524}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019719490435771425}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002004155309486333}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002003525584936147}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002089060463583231}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019153065123456159}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016842076209239443}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018333123651198824}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001891061815326639}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001757539960449167}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018863493230990847}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00178775257252628}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019520932462863405}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002143049032974187}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019271082320111432}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022610571166632176}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0025590113040150353}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018324699184057713}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022816112872303673}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001755268041123692}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002388542019957418}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001802984776800104}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020017928519147077}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001875948312585779}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021099192277851397}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00249093261993516}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017823988226108034}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018952304151706179}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021758270263672053}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018783250477961977}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022251121014029707}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017586538222484072}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018349812951735933}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018479602065734346}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018213914361648043}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019026623693160494}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018638783720187624}
+[ros2-2] NAV 388913 3 Requested pose reached while walking; single physical stop confirmed.
+[ros2-2] {"phase": "releasing", "wall": 9393.128648905, "sim": 202.9164790917458}
+[ros2-2] PLACEMENT_PLAN [["raise", [0.25, -0.23, 0.34420661076627174], [-1.2563205487037763, -1.5007963267948965, -1.8852721048860168]], ["over_tray", [0.40514175366442773, -0.3057474135075131, 0.34420661076627174], [-1.2563205487037763, -1.5007963267948965, -1.8852721048860168]], ["lower", [0.40514175366442773, -0.3057474135075131, 0.28420661076627174], [-1.2563205487037763, -1.5007963267948965, -1.8852721048860168]]]
+[ros2-2] PLACE raise
+[ros2-2] TRACKING raise [0.020385537327049535, 0.006839810732983065, -0.0027027871632020473, 0.004085774426504152, 0.012215192405472752, -0.01921032619476315, 0.012390965508920049]
+[ros2-2] PLACE over_tray
+[ros2-2] TRACKING over_tray [0.004723782494731599, 0.002347144998017081, -0.00013627726428663833, -0.010315922717109127, 0.0024748106760164035, 0.0006253879066960011, -0.00282038319698219]
+[ros2-2] PLACE lower
+[ros2-2] TRACKING lower [0.005221303736373084, 0.001805326812020669, -5.7420825774229245e-05, -0.01031670732675316, 0.0024391981561063814, 0.001097682941514827, -0.003812030967323049]
+[ros2-2] MEASURED_TOOL   R =
+[ros2-2] -0.0304738  -0.148833   0.988393
+[ros2-2] -0.0635719  -0.986561  -0.150517
+[ros2-2]   0.997512 -0.0674208  0.0206027
+[ros2-2]   p = 0.697117  1.74898 0.929989
+[ros2-2]  JUDGE {'episode_id': 1, 'state': 'running', 'pause_requested': False, 'delivery_completed': False, 'elapsed_sec': 202.705, 'target_index': 1, 'seed': 42, 'detail': 'grasped MedicineBottle ; waiting for lift', 'navigation_metrics': {'path_length_m': 19.946, 'unsafe_command_sec': 8.46, 'limiter_interventions': 64, 'collision_count': 0, 'collision_blocked_sec': 0.0, 'penalty_sec': 42.3, 'adjusted_time_sec': 245.005}, 'judge_metrics': {'target_lifted': True, 'target_held': True, 'release_commanded': False, 'delivery_distance_m': 0.058, 'delivery_supported': False, 'target_jaw_contact': True, 'delivery_actuation_settled': False, 'gripper_environment_monitor_ready': True, 'gripper_environment_contact_count': 0, 'delivery_radius_m': 0.5, 'delivery_required_stable_sec': 1.0, 'target_displaced_for_delivery': True, 'delivery_ready': False, 'delivery_stable_sec': 0.0, 'target_speed_mps': 0.083, 'target_angular_speed_radps': 1.436, 'target_displacement_m': 4.126, 'target_vertical_displacement_m': 0.158, 'target_max_vertical_displacement_m': 0.222, 'target_tilt_deg': 2.5, 'max_non_target_displacement_m': 0.0, 'max_non_target_tilt_deg': 0.0, 'narrow_contact_distance_m': -1.0, 'wide_contact_distance_m': -1.0, 'narrow_contact_offset_unity': [0.0, 0.0, 0.0], 'wide_contact_offset_unity': [0.0, 0.0, 0.0]}}
+[ros2-2] MEASURED_RELEASE_OPENINGS {"hand_opening": 0.3959759473800659, "stages": [[0.8119518947601319, 0.4], [0.8746345965067546, 0.4], [0.9373172982533773, 0.6], [1.0, 1.0]]}
+[ros2-2] RELEASE_OPENING 0.8119518947601319
+[ros2-2] RELEASE_OPENING 0.8746345965067546
+[ros2-2] RELEASE_OPENING 0.9373172982533773
+[ros2-2] RELEASE_OPENING 1.0
+[ros2-2] RELEASE_WITHDRAWN   R =
+[ros2-2] -0.0330895  -0.141217   0.989425
+[ros2-2] -0.0609373  -0.987841  -0.143029
+[ros2-2]   0.997593 -0.0650256  0.0240818
+[ros2-2]   p = 0.641461  1.75213  1.00946
+[ros2-2] 
+[ros2-2] {"phase": "judging", "wall": 9415.017379523, "sim": 216.93377967055974}
+[ros2-2] {"phase": "finished", "wall": 9415.096115672, "sim": 217.0976746705597}
+[ros2-2] [INFO] [1796389180.815002228] [eldercare_delivery]: Task result: /home/ubuntu-22/x02-sim/validation/delivery_20261204_205507_692967/20261204_205609_052296_medicinebottle/result.json
+[ros2-2] {"phase": "preparing", "wall": 9469.197234266, "sim": 230.92491132553178}
+[ros2-2] ARM {'frames_requested': 101, 'frames_published': 101, 'deadline_misses': 0, 'max_lateness_ms': 0.367339, 'elapsed_seconds': 2.000263219, 'hold_published': False}
+[ros2-2] {"phase": "navigating", "wall": 9472.334656604, "sim": 233.90019245235388}
+[ros2-2] NAV 388914 1 Direct ROS odometry motion accepted.
+[ros2-2] NAV 388914 2 Direct ROS odometry motion is active.
+[ros2-2] NAV 388914 3 Withdrawal clearance reached; continuing without a physical stop wait.
+[ros2-2] NAV 388915 1 Nav2 accepted the path planning request.
+[ros2-2] NAV 388915 2 Nav2 is planning the requested path.
+[ros2-2] NAV 388915 2 Nav2 path ready; ROS odometry path following started.
+[ros2-2] NAV 388915 3 Requested pose reached while walking; single physical stop confirmed.
+[ros2-2] [INFO] [1796389318.955257033] [eldercare_delivery]: 视觉定位attempt 1/1: medicinebox
+[ros2-2] HANDOFF {"kind": "visual_received", "episode_id": 2, "session_id": "4efc77dfd8e1403cbc476fc638a0c936", "target": "medicinebox", "source": "grounding", "frame": "base_link", "image_stamp": "1796389318.708731000", "vector": [0.42882773222597714, -0.2602621303939098, 0.16465247766826985], "seconds": 2.73625005500071}
+[ros2-2] HANDOFF {"kind": "fresh_perception", "episode_id": 2, "session_id": "4efc77dfd8e1403cbc476fc638a0c936", "target": "medicinebox", "source": "grounding", "frame": "base_link", "image_stamp": "1796389318.708731000", "base_measurement_ns": 1796389321579557600, "age_seconds": 2.9256753, "frame_age_checks_enabled": false, "vector": [0.42882773222597714, -0.2602621303939098, 0.16465247766826985], "map_target": [-0.39113662329148413, -1.879701142765257, 0.8099228402186379], "pose": [0.05123326176707054, -2.115597963350661, -3.085198775193188], "seconds": 2.7489650130009977}
+[ros2-2] HANDOFF {"kind": "handoff_ready", "episode_id": 2, "session_id": "4efc77dfd8e1403cbc476fc638a0c936", "attempt": 0, "proof": {"grip_x": 0.3188449021856805, "vector": [0.4288449021856805, -0.26035467928683054, 0.16458655428077829], "side": "right"}, "physical_stop": true, "direct_table_navigation": true}
+[ros2-2] {"phase": "arrived", "wall": 9557.360089322, "sim": 308.1935687475892}
+[ros2-2] {"phase": "picking", "wall": 9557.360126819, "sim": 308.1935687475892}
+[ros2-2] ARM {'frames_requested': 101, 'frames_published': 101, 'deadline_misses': 0, 'max_lateness_ms': 1.932322, 'elapsed_seconds': 2.000247355, 'hold_published': False}
+[ros2-2] GRASP accepted target=medicinebox
+[ros2-2] GRASP grounding attempt 1/3: medicinebox
+[ros2-2] GRASP reading_joint_state reading current arm position
+[ros2-2] GRASP planning solving staged grasp IK
+[ros2-2] GRASP preparing closing gripper and moving to clearance pose
+[ros2-2] GRASP approaching opening gripper and moving to pre-grasp pose
+[ros2-2] GRASP approaching cartesian step 1/7
+[ros2-2] GRASP approaching cartesian step 2/7
+[ros2-2] GRASP approaching cartesian step 3/7
+[ros2-2] GRASP approaching cartesian step 4/7
+[ros2-2] GRASP approaching cartesian step 5/7
+[ros2-2] GRASP approaching cartesian step 6/7
+[ros2-2] GRASP approaching cartesian step 7/7
+[ros2-2] GRASP gripping setting right gripper to 0.100
+[ros2-2] GRASP lifting lift step 1/3
+[ros2-2] GRASP lifting lift step 2/3
+[ros2-2] GRASP lifting lift step 3/3
+[ros2-2] GRASP retracting high retract step 1/7
+[ros2-2] GRASP retracting high retract step 2/7
+[ros2-2] GRASP retracting high retract step 3/7
+[ros2-2] GRASP retracting high retract step 4/7
+[ros2-2] GRASP retracting high retract step 5/7
+[ros2-2] GRASP retracting high retract step 6/7
+[ros2-2] GRASP retracting high retract step 7/7
+[ros2-2] GRASP return_raising holding object; step 1/1
+[ros2-2] GRASP returning_high holding object; step 1/11
+[ros2-2] GRASP returning_high holding object; step 2/11
+[ros2-2] GRASP returning_high holding object; step 3/11
+[ros2-2] GRASP returning_high holding object; step 4/11
+[ros2-2] GRASP returning_high holding object; step 5/11
+[ros2-2] GRASP returning_high holding object; step 6/11
+[ros2-2] GRASP returning_high holding object; step 7/11
+[ros2-2] GRASP returning_high holding object; step 8/11
+[ros2-2] GRASP returning_high holding object; step 9/11
+[ros2-2] GRASP returning_high holding object; step 10/11
+[ros2-2] GRASP returning_high holding object; step 11/11
+[ros2-2] GRASP return_lowering holding object; step 1/3
+[ros2-2] GRASP return_lowering holding object; step 2/3
+[ros2-2] GRASP return_lowering holding object; step 3/3
+[ros2-2] GRASP returning holding object and restoring initial arm posture
+[ros2-2] GRASP completed grasp and return to initial arm posture completed
+[ros2-2] GRASP announcing playing completion audio
+[ros2-2] {"phase": "returning", "wall": 9576.185777062, "sim": 318.21858315189735}
+[ros2-2] NAV 388916 1 Direct ROS odometry motion accepted.
+[ros2-2] NAV 388916 2 Direct ROS odometry motion is active.
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.012971465909117574}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.010230844342345113}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00873500617706191}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.007788728854027482}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.008800332867735738}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00878376277648818}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.005915944897765035}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0036670676678092207}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.006085102879637594}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.005151819369164201}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0059376409884632775}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0052128485079945275}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.006383245312804098}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0033714226123036095}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.004035656773680563}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0031904689281851972}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.004960244023436422}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0032477489918143476}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002736811334900849}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0035680047481925214}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0035077444523246015}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003423040234679098}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003137116521596914}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.005030458294981832}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024097531984376835}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003084849497643205}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0035548400878906428}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0038051060076893517}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0030940225955189415}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0025914616833257603}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0027185789554984297}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0031746736973197187}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0034914663668812462}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0030133239239127363}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024900981549083046}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024548223849476525}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002883147379723283}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0026413542406025226}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0027298379838466696}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002023006764676455}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002229747171216004}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002742897650566789}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0034573268890381037}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003186886632079}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002049103758657217}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019861561930440697}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00218589305382251}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021605006664664472}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003620689236754293}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022062372565269522}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0030482360485850624}
+[ros2-2] NAV 388916 3 Loaded withdrawal clearance reached; continuing without a physical stop wait.
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021772578309106755}
+[ros2-2] NAV 388917 1 Nav2 accepted the path planning request.
+[ros2-2] NAV 388917 2 Nav2 is planning the requested path.
+[ros2-2] NAV 388917 2 Nav2 path ready; ROS odometry path following started.
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002419423243370744}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002742443718141585}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024030855532826134}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002003621241417619}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020381145129728245}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002085518023339006}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003813524246215838}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003401582562559957}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002094179771268606}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019306920419263768}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002185591305308335}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017556063145072187}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003225748860472555}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022511486032845973}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002542669451600199}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002178092295937531}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017736412535238194}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0027086925506591975}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002440398060912008}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019312504747750758}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020660860216878685}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022392466614770817}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020822993725211347}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002372329556578512}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023152161458375453}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002064977325624495}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001865233269955996}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019633777390050816}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020301532745361506}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002443616711729879}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021636117318513393}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018822294847431476}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021368272553014683}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018132187376546788}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019471836090088068}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022711765170097403}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018462938940786155}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020841740022230076}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001850854536858293}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023703029986561486}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002193652472818136}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001968900648381594}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002005134517960541}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002114315032959002}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022343922475221156}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002323303856081038}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002104298020415299}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017203194773458275}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024358681079090783}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017859239280223899}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019206357872747215}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017505928824472355}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002240453399843245}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002360321960771322}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00175288740558055}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021089583585786748}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018640867679984297}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019693452933671474}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020523411409321124}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021973363369376386}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002373402440184469}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019165984600455488}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021728210101652073}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017471022047894635}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001832150302255392}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019452137663840685}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019432417362601484}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021354606982411095}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021861144665538124}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020582912281035814}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0025674751635731408}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017410225310223737}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002140582347922318}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016137070097821393}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002060027062892919}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021759611741962726}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00186915823965067}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023055723544300744}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001677416644418478}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002235078061633103}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024594408647480304}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017907250741364955}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019086403525136741}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001628608170975987}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0026657036181629845}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018408638612690265}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019486350691579613}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0029542786256733233}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002537315213316793}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.004883224642640238}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021604550755285057}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0030482006072998225}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021953333318233542}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020121140158437523}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001968900648381594}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002531831585997457}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002375017783013078}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001996274081494692}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018979422062308515}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0029642036791981408}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.004298383868104105}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018245083964132103}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022139627555253505}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002712856909599992}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019575161612294945}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002779994644350081}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002156805178490373}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002149770942952517}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002681087633934709}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018641061224835553}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019207545880137733}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002300392767754289}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002892678105467672}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002149294993248674}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020218387196588444}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002328579747313375}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019212476223380293}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020341081297658714}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023212623596191584}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002027944862842565}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018868995583318504}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017068622425078783}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002752726399535055}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016808314001821312}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002314896131567948}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001771922198560122}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016480637467168602}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019617317035674486}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016300386824505964}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018090314307110944}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00190702501696971}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019991649067662987}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017752600586675438}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002056711554527288}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017278743660711082}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018684834192323613}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015107197439931663}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002038305127257223}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019353855470063686}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017108572399877342}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017693428113936815}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023832968112171837}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016872591414349714}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002029889614868108}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016020244994061628}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017737377503755092}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017087710774205955}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019365660160453047}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002576177441710348}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001617059491002798}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00198612436156749}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022720438615742022}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016498643973710536}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019082231200002464}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015510029234784284}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017434663214581647}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018950206911824974}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022498480289847578}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0025115660067738244}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003538424647217875}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018918765461705955}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022450140353382775}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017655006855399336}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020845932638906273}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002245683670043963}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020723056197166495}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002393419421082621}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017803771212577257}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023964098330677697}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016972131171124616}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002100911731533997}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015491200363897117}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018587417044537702}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018884543398263454}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001667062727239016}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018944231584548388}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022444915771484553}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021183196524026393}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018531984724896589}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018585575497411522}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001956071220212907}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019176653262318322}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0031545707348643592}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00215150117378711}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018148612976074396}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015985769903920921}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019232867076873217}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020876782758769696}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018588166832923941}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018400205052160057}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001643191954460832}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0027784756060780236}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001792561194267961}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019916696226857933}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002003688812255877}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017198775032403468}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001982171828560822}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019097415521621142}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017816228544973167}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001905785143375402}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016489926794412135}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001963832224421494}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016208393252157005}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021315267916859337}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017442483523728847}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017448914921544822}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001802141753461245}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018558692932129084}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002058580897176504}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023401328686534217}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019343448555730614}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001627544847752932}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021540573474110314}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001752526227464024}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001843403068807009}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015008158125775495}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002337282025450582}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018106106737496852}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00187500843169916}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020351520985038007}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002476995312804098}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001594752732743565}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021092303047704625}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001704902116288487}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017477799275758266}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017847819006704124}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001879300437742204}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002175515019530172}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015464875915887355}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020830526898431706}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017501665032171043}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016979876974465846}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019125355198859606}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017226594312724774}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019068431258201651}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016098124659322532}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019151730254172716}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00206536563598525}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017266578116315046}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020836561868715214}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016760332262777122}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018111292421817832}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016799075281881126}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015758580603497663}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002017920338744039}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016722906449677943}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020883426020669865}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002014909424013167}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016058391966717878}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002137081117916051}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015961832442181745}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017141408362286725}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018762506495046544}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016952691390990648}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0025267055865467736}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019457642057778834}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018799541309356127}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018692917265790143}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017101544955613612}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019099963581823143}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015774625165996259}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002326433980101461}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015585375702642235}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001943956104543093}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017590182645854657}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002693240964049215}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016925043501752057}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019405735409520897}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017650979383525556}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024732998248280236}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016975111403363385}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019013834870122703}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019302028043803876}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023527792330921837}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015684668043496608}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019529862082265648}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015530294814007917}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0026728561755360314}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016622251906293073}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019526285803579124}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017104339599609553}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018434829153912702}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016979528343938621}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017777336514257225}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018319142735265526}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019740415489934715}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019447756684087547}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018984479582570823}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019061518585943016}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018367124474309715}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001963506428029421}
+[ros2-2] NAV 388917 3 Requested pose reached while walking; single physical stop confirmed.
+[ros2-2] {"phase": "releasing", "wall": 9753.562523477, "sim": 369.61858391781703}
+[ros2-2] PLACEMENT_PLAN [["raise", [0.25, -0.23, 0.3559809065669228], [-1.2563205487037763, -1.5007963267948965, -1.8852721048860168]], ["over_tray", [0.346178756358427, -0.36929656702360325, 0.3559809065669228], [-1.2563205487037763, -1.5007963267948965, -1.8852721048860168]], ["lower", [0.346178756358427, -0.36929656702360325, 0.2959809065669228], [-1.2563205487037763, -1.5007963267948965, -1.8852721048860168]]]
+[ros2-2] PLACE raise
+[ros2-2] TRACKING raise [0.01396466076733291, 0.007700056632969188, -0.003628542006561583, 0.0038310958421039487, 0.01932317710454967, -0.008175837516784634, 0.01291576581528775]
+[ros2-2] PLACE over_tray
+[ros2-2] TRACKING over_tray [0.0017717756870384571, 0.007323677466724354, 0.005139123773151649, 0.00344083840311038, 0.008081092730602979, -0.011307992951367418, 0.003744738309230611]
+[ros2-2] PLACE lower
+[ros2-2] TRACKING lower [0.017379320676382037, 0.014690961539150948, 0.003601238008001842, -0.006347288656862959, 0.006297434981810568, -0.020623101208135042, -0.00549797606809696]
+[ros2-2] MEASURED_TOOL   R =
+[ros2-2] -0.0203718 -0.0299312   0.999344
+[ros2-2] -0.0697991   -0.99707  -0.031286
+[ros2-2]   0.997353 -0.0703907  0.0182229
+[ros2-2]   p = 0.697193  1.74471 0.945976
+[ros2-2]  JUDGE {'episode_id': 2, 'state': 'running', 'pause_requested': False, 'delivery_completed': False, 'elapsed_sec': 296.537, 'target_index': 2, 'seed': 42, 'detail': 'grasped MedicineBox; waiting for lift', 'navigation_metrics': {'path_length_m': 21.054, 'unsafe_command_sec': 6.1, 'limiter_interventions': 51, 'collision_count': 0, 'collision_blocked_sec': 0.0, 'penalty_sec': 30.5, 'adjusted_time_sec': 327.037}, 'judge_metrics': {'target_lifted': True, 'target_held': True, 'release_commanded': False, 'delivery_distance_m': 0.023, 'delivery_supported': False, 'target_jaw_contact': True, 'delivery_actuation_settled': False, 'gripper_environment_monitor_ready': True, 'gripper_environment_contact_count': 0, 'delivery_radius_m': 0.5, 'delivery_required_stable_sec': 1.0, 'target_displaced_for_delivery': True, 'delivery_ready': False, 'delivery_stable_sec': 0.0, 'target_speed_mps': 0.062, 'target_angular_speed_radps': 0.232, 'target_displacement_m': 3.859, 'target_vertical_displacement_m': 0.164, 'target_max_vertical_displacement_m': 0.222, 'target_tilt_deg': 3.1, 'max_non_target_displacement_m': 0.0, 'max_non_target_tilt_deg': 0.0, 'narrow_contact_distance_m': -1.0, 'wide_contact_distance_m': -1.0, 'narrow_contact_offset_unity': [0.0, 0.0, 0.0], 'wide_contact_offset_unity': [0.0, 0.0, 0.0]}}
+[ros2-2] MEASURED_RELEASE_OPENINGS {"hand_opening": 0.35293132066726685, "stages": [[0.7258626413345337, 0.8]]}
+[ros2-2] RELEASE_OPENING 0.7258626413345337
+[ros2-2] {"phase": "failed", "wall": 9769.084305809, "sim": 376.382332895303}
+[ros2-2] [INFO] [1796389534.731430882] [eldercare_delivery]: Task result: /home/ubuntu-22/x02-sim/validation/delivery_20261204_205507_692967/20261204_210033_646951_medicinebox/result.json
+[ros2-2] {"phase": "preparing", "wall": 9868.219284812, "sim": 475.3767866012635}
+[ros2-2] ARM {'frames_requested': 101, 'frames_published': 101, 'deadline_misses': 0, 'max_lateness_ms': 0.392476, 'elapsed_seconds': 2.000225474, 'hold_published': False}
+[ros2-2] {"phase": "navigating", "wall": 9871.294225761, "sim": 478.4969015012635}
+[ros2-2] NAV 388918 1 Direct ROS odometry motion accepted.
+[ros2-2] NAV 388918 2 Direct ROS odometry motion is active.
+[ros2-2] NAV 388918 3 Withdrawal clearance reached; continuing without a physical stop wait.
+[ros2-2] NAV 388919 1 Nav2 accepted the path planning request.
+[ros2-2] NAV 388919 2 Nav2 is planning the requested path.
+[ros2-2] NAV 388919 2 Nav2 path ready; ROS odometry path following started.
+[ros2-2] NAV 388919 3 Requested pose reached while walking; single physical stop confirmed.
+[ros2-2] [INFO] [1796389709.020456784] [eldercare_delivery]: 视觉定位attempt 1/1: medicinebox
+[ros2-2] HANDOFF {"kind": "visual_received", "episode_id": 3, "session_id": "4efc77dfd8e1403cbc476fc638a0c936", "target": "medicinebox", "source": "grounding", "frame": "base_link", "image_stamp": "1796389709.031772600", "vector": [0.42580474515148004, -0.25133254847660014, 0.1657658843772809], "seconds": 1.7993860879996646}
+[ros2-2] HANDOFF {"kind": "fresh_perception", "episode_id": 3, "session_id": "4efc77dfd8e1403cbc476fc638a0c936", "target": "medicinebox", "source": "grounding", "frame": "base_link", "image_stamp": "1796389709.031772600", "base_measurement_ns": 1796389710754453200, "age_seconds": 1.7822820000000001, "frame_age_checks_enabled": false, "vector": [0.42580474515148004, -0.25133254847660014, 0.1657658843772809], "map_target": [-0.39168334640149266, -1.881024872897771, 0.8108983934761004], "pose": [0.039224147752465695, -2.1229007244226423, -3.119425356590795], "seconds": 1.802053714000067}
+[ros2-2] HANDOFF {"kind": "handoff_ready", "episode_id": 3, "session_id": "4efc77dfd8e1403cbc476fc638a0c936", "attempt": 0, "proof": {"grip_x": 0.31586424158097937, "vector": [0.42586424158097935, -0.25124826280504986, 0.16573817603961172], "side": "right"}, "physical_stop": true, "direct_table_navigation": true}
+[ros2-2] {"phase": "arrived", "wall": 9946.319140212, "sim": 553.3053623161647}
+[ros2-2] {"phase": "picking", "wall": 9946.319157979, "sim": 553.3053623161647}
+[ros2-2] ARM {'frames_requested': 101, 'frames_published': 101, 'deadline_misses': 0, 'max_lateness_ms': 0.443716, 'elapsed_seconds': 2.000205613, 'hold_published': False}
+[ros2-2] GRASP accepted target=medicinebox
+[ros2-2] GRASP grounding attempt 1/3: medicinebox
+[ros2-2] GRASP reading_joint_state reading current arm position
+[ros2-2] GRASP planning solving staged grasp IK
+[ros2-2] GRASP preparing closing gripper and moving to clearance pose
+[ros2-2] GRASP approaching opening gripper and moving to pre-grasp pose
+[ros2-2] GRASP approaching cartesian step 1/7
+[ros2-2] GRASP approaching cartesian step 2/7
+[ros2-2] GRASP approaching cartesian step 3/7
+[ros2-2] GRASP approaching cartesian step 4/7
+[ros2-2] GRASP approaching cartesian step 5/7
+[ros2-2] GRASP approaching cartesian step 6/7
+[ros2-2] GRASP approaching cartesian step 7/7
+[ros2-2] GRASP gripping setting right gripper to 0.100
+[ros2-2] GRASP lifting lift step 1/3
+[ros2-2] GRASP lifting lift step 2/3
+[ros2-2] GRASP lifting lift step 3/3
+[ros2-2] GRASP retracting high retract step 1/7
+[ros2-2] GRASP retracting high retract step 2/7
+[ros2-2] GRASP retracting high retract step 3/7
+[ros2-2] GRASP retracting high retract step 4/7
+[ros2-2] GRASP retracting high retract step 5/7
+[ros2-2] GRASP retracting high retract step 6/7
+[ros2-2] GRASP retracting high retract step 7/7
+[ros2-2] GRASP return_raising holding object; step 1/1
+[ros2-2] GRASP returning_high holding object; step 1/11
+[ros2-2] GRASP returning_high holding object; step 2/11
+[ros2-2] GRASP returning_high holding object; step 3/11
+[ros2-2] GRASP returning_high holding object; step 4/11
+[ros2-2] GRASP returning_high holding object; step 5/11
+[ros2-2] GRASP returning_high holding object; step 6/11
+[ros2-2] GRASP returning_high holding object; step 7/11
+[ros2-2] GRASP returning_high holding object; step 8/11
+[ros2-2] GRASP returning_high holding object; step 9/11
+[ros2-2] GRASP returning_high holding object; step 10/11
+[ros2-2] GRASP returning_high holding object; step 11/11
+[ros2-2] GRASP return_lowering holding object; step 1/3
+[ros2-2] GRASP return_lowering holding object; step 2/3
+[ros2-2] GRASP return_lowering holding object; step 3/3
+[ros2-2] GRASP returning holding object and restoring initial arm posture
+[ros2-2] GRASP completed grasp and return to initial arm posture completed
+[ros2-2] GRASP announcing playing completion audio
+[ros2-2] {"phase": "returning", "wall": 9963.100411852, "sim": 564.8525961787496}
+[ros2-2] NAV 388920 1 Direct ROS odometry motion accepted.
+[ros2-2] NAV 388920 2 Direct ROS odometry motion is active.
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.008227836272087785}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.006648849627342912}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0060410014599234785}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.007020299756163473}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0031580673777795998}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.004276459538573141}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.005129163586729879}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.004487817608946676}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003748308798638078}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003868644559019918}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0036439350482166954}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003358434817162248}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0028529357910156428}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0027067076563835196}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002380978247490617}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0030697924272480304}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002359539649808645}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00273254587750911}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002833198687401506}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0033414474934012617}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021425083230066228}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0031172744244010175}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003459875905150289}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0025748359286524025}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024446360081107343}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003495996319884176}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022133103817374433}
+[ros2-2] NAV 388920 3 Loaded withdrawal clearance reached; continuing without a physical stop wait.
+[ros2-2] NAV 388921 1 Nav2 accepted the path planning request.
+[ros2-2] NAV 388921 2 Nav2 is planning the requested path.
+[ros2-2] NAV 388921 2 Nav2 path ready; ROS odometry path following started.
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022013641844320225}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0024812561647358233}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022388178923966884}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020490519652891087}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002129827650759336}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0027784756060780236}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002716476595765238}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021178237408072675}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003557985150450582}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020047537296683515}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002337061608843796}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002269763946533221}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023139495471360683}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018223606000471043}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019720903843314375}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002479141080016012}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021633249895038897}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002124790842347138}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020299858488934674}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021197725156190395}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002095331246666901}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001986254962656614}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002259008965814352}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017388658845163552}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017984854304529396}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002543990933531637}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023519140855732257}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002188053722195618}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002368946075439471}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002110623202646017}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001840528840832703}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019396441304422585}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002387588345641012}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021697827938853553}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020233400116491246}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022369963304462726}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018869046190621852}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021344585135459337}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002413641592827531}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021557446718215995}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021443707124653155}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020909420460135664}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002500360333556051}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021514194333292214}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022150397251176762}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0026425463334980304}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018669072607400417}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021467737803983616}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00194673708317053}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00211110003980422}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017819002221155095}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019381157368094648}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022508552905262658}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022943359987201983}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002061666341113988}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002121244110292464}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020090452640921797}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002164036775641434}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018841671073175636}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018086958745362758}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001882464976596776}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021417932831979958}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001976990342140203}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018136805930035749}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001926680120203611}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0028399875994862267}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002955133593445902}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023430100887686933}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0031628063555897423}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003532941019898539}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018472380080121198}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022730607608201503}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002174328944054338}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021517923709095665}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003060359954834002}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001879394433820486}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018394932101297307}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003018151900139543}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002499883496397848}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002418930209046488}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00235469259914467}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0031930855151356408}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023329369038016523}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002026148880534165}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002886925377077132}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002129327437248918}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019542656789350438}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002476234436035174}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001938407510519033}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001982812794420835}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023265592068106855}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0031681707736195275}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017755823456979958}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021334074388074803}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0025923592225971515}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020519126275422572}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001811486477665894}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016744441428082624}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002744500958556051}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017179893576837746}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022531717966127324}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018866962828534284}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016656226553815046}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002137766571330968}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016967362799542585}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018699816104115197}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001913581527895003}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001849905939388219}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018812722601788678}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017203245380761623}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002088484163098328}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001796752873887364}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001720935765733067}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020295575211572575}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001886401809877425}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001692683164109532}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019918687592077183}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002440486587709456}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001691789094437901}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001961220795922272}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002668891586488753}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017313472240836347}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018803782711553502}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.00280121389789012}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019248239010245527}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019730001638460087}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0028107506410541827}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017791841247918605}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019254846289634142}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0027771336214008624}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018528256634118556}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021144792388009953}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017082995810406842}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018565435031297206}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020657747934389042}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016665654504038063}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001938477537954092}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016675082757949267}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016803043210245339}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002189360938394308}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016233033575909772}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001709629806254026}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001822859428251028}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001970389278221074}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001934375129514665}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001832835755670309}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019546909049033556}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001715605171892759}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001812495670640707}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018680108502387438}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001760889800760862}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018618483165147304}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017478255346297655}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018319832408167092}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019525144317986964}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001955354006576482}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017617987715936867}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019676465609910487}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019482312515258227}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017420845353342262}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001964502415979147}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016390985884564557}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001721953066561338}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019788149813058376}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015871829428570905}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016889171921945778}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019198585370423793}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001555056039323155}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016724514090753761}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.002051756165349722}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0013254589476483503}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019818655460746015}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018819279112713971}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017361313055086064}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021804231031474774}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018665354847908072}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016549987509726916}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020370143278178876}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019862506607415675}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017315609171866808}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016971486433086103}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018775474429130606}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019141299441337023}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001727790299882237}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018119219759347438}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018384767487525377}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017278390252329079}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020005408743264674}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016166276373761335}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001720880182955381}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020937699893357753}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0015927261748212018}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019716876371440595}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018337521770837306}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001878858895587865}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021143811567363446}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019502569058778285}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018785757735251818}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016716318452097145}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018654841998460292}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001907320113468114}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001707484039042112}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018265549162271022}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019057107880591784}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016893493258691994}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019360933521630763}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018434537365912829}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017555849873758522}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001950018487298727}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0020186690404891405}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017014937722421852}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016628212370770612}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019351405814170275}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019927215576172053}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017640370944383144}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018727270677565966}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023181778566303546}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018620602100760664}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001787693591403905}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0021763494845570275}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001796852728691789}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018575683186578679}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0022575310107411095}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001709193650712315}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018258554652213488}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0026695183154286095}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017401324832178322}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017243332304852643}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0027816942568958947}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0037907907131968788}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001704127255906407}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0026630810137928673}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.003033215678101664}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016904777922528424}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0023670843478382775}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.001653844988709574}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0019757938385009943}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0016457743086712995}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017900066697336403}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0017949389540888039}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018117176615930763}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018288241946436135}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018176036202646462}
+[ros2-2] CARRY_INITIAL_POSTURE {'max_joint_error_rad': 0.0018137740218378273}
+[ros2-2] NAV 388921 3 Requested pose reached while walking; single physical stop confirmed.
+[ros2-2] {"phase": "releasing", "wall": 10103.306874948, "sim": 617.1525969580804}
+[ros2-2] PLACEMENT_PLAN [["raise", [0.25, -0.23, 0.35389093818173606], [-1.2563205487037763, -1.5007963267948965, -1.8852721048860168]], ["over_tray", [0.3344324288856857, -0.3859366897400929, 0.35389093818173606], [-1.2563205487037763, -1.5007963267948965, -1.8852721048860168]], ["lower", [0.3344324288856857, -0.3859366897400929, 0.29389093818173606], [-1.2563205487037763, -1.5007963267948965, -1.8852721048860168]]]
+[ros2-2] PLACE raise
+[ros2-2] TRACKING raise [0.019899222056128846, 0.008435820568951258, -0.0032423410878486547, 0.004528335359318625, 0.020994673565779998, -0.015031504154205289, 0.014995230332468301]
+[ros2-2] PLACE over_tray
+[ros2-2] TRACKING over_tray [-0.0023698607554880624, 0.0037776907313066266, 0.005905464667375557, 0.005481759409973863, 0.0004310818706068087, -0.007842794983732415, 0.004130138700323693]
+[ros2-2] PLACE lower
+[ros2-2] TRACKING lower [0.010469473412877073, 0.008810930722425114, 0.002151222398033961, -0.00980647510007393, 0.0011154735295436646, -0.009301952797758688, -0.007010321823392729]
+[ros2-2] MEASURED_TOOL   R =
+[ros2-2] -0.0159126  0.0358639    0.99923
+[ros2-2] -0.0680885  -0.997076  0.0347022
+[ros2-2]   0.997552 -0.0674839   0.018308
+[ros2-2]   p = 0.700434  1.74407 0.940729
+[ros2-2]  JUDGE {'episode_id': 3, 'state': 'running', 'pause_requested': False, 'delivery_completed': False, 'elapsed_sec': 246.884, 'target_index': 2, 'seed': 42, 'detail': 'grasped MedicineBox; waiting for lift', 'navigation_metrics': {'path_length_m': 21.064, 'unsafe_command_sec': 7.455, 'limiter_interventions': 189, 'collision_count': 0, 'collision_blocked_sec': 0.0, 'penalty_sec': 37.275, 'adjusted_time_sec': 284.159}, 'judge_metrics': {'target_lifted': True, 'target_held': True, 'release_commanded': False, 'delivery_distance_m': 0.021, 'delivery_supported': False, 'target_jaw_contact': True, 'delivery_actuation_settled': False, 'gripper_environment_monitor_ready': True, 'gripper_environment_contact_count': 0, 'delivery_radius_m': 0.5, 'delivery_required_stable_sec': 1.0, 'target_displaced_for_delivery': True, 'delivery_ready': False, 'delivery_stable_sec': 0.0, 'target_speed_mps': 0.053, 'target_angular_speed_radps': 0.157, 'target_displacement_m': 3.868, 'target_vertical_displacement_m': 0.166, 'target_max_vertical_displacement_m': 0.221, 'target_tilt_deg': 2.3, 'max_non_target_displacement_m': 0.0, 'max_non_target_tilt_deg': 0.0, 'narrow_contact_distance_m': -1.0, 'wide_contact_distance_m': -1.0, 'narrow_contact_offset_unity': [0.0, 0.0, 0.0], 'wide_contact_offset_unity': [0.0, 0.0, 0.0]}}
+[ros2-2] MEASURED_RELEASE_OPENINGS {"hand_opening": 0.3495820164680481, "stages": [[0.7191640329360962, 0.8]]}
+[ros2-2] RELEASE_OPENING 0.7191640329360962
+[ros2-2] RELEASE_WITHDRAWN   R =
+[ros2-2]  -0.203278  0.0442184   0.978122
+[ros2-2]   -0.02111  -0.998945  0.0407726
+[ros2-2]   0.978893 -0.0123599   0.203997
+[ros2-2]   p = 0.639891  1.74633  1.07445
+[ros2-2] 
+[ros2-2] {"phase": "judging", "wall": 10120.96782202, "sim": 627.5657750340763}
+[ros2-2] {"phase": "finished", "wall": 10121.048505915, "sim": 627.5657750340763}
+[ros2-2] [INFO] [1796389886.722572093] [eldercare_delivery]: Task result: /home/ubuntu-22/x02-sim/validation/delivery_20261204_205507_692967/20261204_210712_738549_medicinebox/result.json

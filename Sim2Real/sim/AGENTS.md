@@ -12,7 +12,7 @@ This repository runs a prebuilt Unity Player (`build/`) with ROS 2 Humble exampl
 - `x2_grasp/urdf/simulation/` owns optional geometry snapshots; `SIMULATION_SOURCE_SHA256.json` verifies them separately from the unchanged 105-file SDK baseline.
 - `example/ros2_ws/{build,install,log}`: standard colcon outputs. Build and load only this one workspace.
 - `example/setup.bash`, `example/build.bash`, `example/ros2_humble.bash`: the three repository-level environment/build entrypoints.
-- `docs/`: current manuals and interface contracts. `validation/` and `.diagnostics/` are local outputs, excluded from distribution; required source records belong with their owning modules.
+- `docs/`: current manuals and interface contracts. Do not leave runtime scratch directories such as `validation/` or `.diagnostics/` inside the repo; keep full runtime outputs outside the repo (default `E:\X02Run\` on Windows or WSL local validation dirs) and archive lightweight reports to `../../test-reports/runs/` per root `../../AGENTS.md`. Required source records belong with their owning modules.
 - Root `build/`, `release/`, and ROS `build/install/log`: generated or local files; exclude from commits.
 
 ## Build, Test, and Development Commands
@@ -27,7 +27,7 @@ ROS Python conventions and Ruff 0.11.13 configuration live in `example/ros2_ws/{
 
 ## Testing Guidelines
 
-Prefer ROS workspace tests under `example/ros2_ws` and end-to-end Player runs. For task changes, exercise all four targets through navigation, grasp, return, and release; also check repeated input and failure recovery. Report observed runtime results separately from unit checks.
+Prefer ROS workspace tests under `example/ros2_ws` and end-to-end Player runs. For task changes, exercise all four targets through navigation, grasp, return, and release; also check repeated input and failure recovery. Report observed runtime results separately from unit checks. Keep temporary builds, helper scripts, and raw `events.jsonl` outside the repository and archive only lightweight JSON reports/logs to `../../test-reports/runs/` (see root `../../AGENTS.md`).
 
 ### Linux Player screenshots
 

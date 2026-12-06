@@ -1,0 +1,62 @@
+{
+  "code_sha256": "612aed7a73826bbd8cf00f81133c5783511d4c8bcc54fe4261e4e6b7c518059b",
+  "seed": 42,
+  "passed_count": 2,
+  "runs": [
+    {
+      "episode": 5,
+      "target": "milk",
+      "seed": 42,
+      "elapsed_sec": 170.988,
+      "passed": false,
+      "error": "lower IK failed: IKResult(success=False, side=<ArmSide.RIGHT: 'right'>, arm_pos=[1.2731081247329712, 0.03369787335395813, -0.07655327022075653, -2.2695493698120117, 0.15460777282714844, -0.003671628888696432, -0.02815389260649681, -1.1796650763185046, -0.2540264375881069, 0.6956321620992034, -0.1374977321906605, -0.9782141389490314, -0.23893133222432839, 0.22775116907675172], active_arm=[-1.1796650763185046, -0.2540264375881069, 0.6956321620992034, -0.1374977321906605, -0.9782141389490314, -0.23893133222432839, 0.22775116907675172], target_xyz=[0.4266139509415141, -0.3022622528501566, 0.29525789501643607], final_xyz=[0.42547721994682125, -0.3019281879001628, 0.29559457031831887], error_norm=0.0012319032077569598, iterations=1000, ee_frame='R_omnipicker_base_link', message='max iterations reached', target_rpy=[-1.2563205487037763, -1.5707963267948966, -1.8852721048860168], final_rpy=[3.139992268277746, -1.5707808405403727, 0.0015849358720864588], position_error_norm=0.0012317089769939965, orientation_error_norm=2.1874854840417363e-05, target_axis=None, final_axis=None)",
+      "full_task_evaluated": true,
+      "cleanup_error": null,
+      "unity_delivery_completed": false,
+      "delivery_supported": false,
+      "target_held": true,
+      "target_jaw_contact": true,
+      "gripper_environment_contact_count": 0,
+      "result": "\\\\wsl.localhost\\Ubuntu-22.04\\home\\ubuntu-22\\x02-sim\\validation\\milk_raise_fix_20261205\\episodes\\20261205_200639_800759_milk\\result.json"
+    },
+    {
+      "episode": 6,
+      "target": "milk",
+      "seed": 42,
+      "elapsed_sec": 213.466,
+      "passed": true,
+      "error": null,
+      "full_task_evaluated": true,
+      "cleanup_error": null,
+      "unity_delivery_completed": true,
+      "delivery_supported": true,
+      "target_held": false,
+      "target_jaw_contact": false,
+      "gripper_environment_contact_count": 0,
+      "result": "\\\\wsl.localhost\\Ubuntu-22.04\\home\\ubuntu-22\\x02-sim\\validation\\milk_raise_fix_20261205\\episodes\\20261205_201013_938614_milk\\result.json"
+    },
+    {
+      "episode": 7,
+      "target": "milk",
+      "seed": 42,
+      "elapsed_sec": 206.228,
+      "passed": true,
+      "error": null,
+      "full_task_evaluated": true,
+      "cleanup_error": null,
+      "unity_delivery_completed": true,
+      "delivery_supported": true,
+      "target_held": false,
+      "target_jaw_contact": false,
+      "gripper_environment_contact_count": 0,
+      "result": "\\\\wsl.localhost\\Ubuntu-22.04\\home\\ubuntu-22\\x02-sim\\validation\\milk_raise_fix_20261205\\episodes\\20261205_201432_753740_milk\\result.json"
+    }
+  ],
+  "original_collision_diagnosis": "raise, inferred by replaying the original joint feedback and IK; no direct saved stage marker",
+  "diagnostic_limitation": "three unchanged-motion attempts failed in outbound navigation before placement",
+  "reconstruction": "/home/ubuntu-22/x02-sim/validation/milk_phase_diagnostic_20261205/reconstruction.txt",
+  "screenshots": [
+    "E:\\X02Run\\milk_raise_fix_20261205\\episode_6_completed.png",
+    "E:\\X02Run\\milk_raise_fix_20261205\\episode_7_completed.png"
+  ]
+}

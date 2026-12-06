@@ -210,4 +210,393 @@ public class BaseCommandTimingTests
             UnityEngine.Object.DestroyImmediate(host);
         }
     }
+
+    [TestCase(0.3f, 0f, 0f, 15, 0, 30)]
+    [TestCase(0f, 0f, 0.3f, 15, 0, 30)]
+    [TestCase(0f, -0.3f, 0f, 15, 30, 0)]
+    [TestCase(0f, 0.3f, 0f, 15, 0, 30)]
+    public void ExplicitStopClearsVelocityCacheAcrossEarlyReturnAndSourceExpiration(
+        float forward, float lateral, float angular,
+        int initialPhase, int expectedSupportPhase, int oppositeSupportPhase)
+    {
+        float initialStep = Time.fixedDeltaTime;
+        GameObject host = new GameObject("Explicit stop expiry regression test");
+        host.SetActive(false);
+        host.AddComponent<ArticulationBody>();
+        Type gaitType = Type.GetType("X02LocomotionAgent, Assembly-CSharp", true);
+        Type type = Type.GetType("NavigationSimulation.Ros2VelocityCommandSubscriber, Assembly-CSharp", true);
+        Component gait = host.AddComponent(gaitType);
+        Component receiver = host.AddComponent(type);
+        try
+        {
+            gaitType.GetField("competitionMode").SetValue(gait, true);
+            gaitType.GetField("halfCycleSteps", Private).SetValue(gait, 30);
+            gaitType.GetField("gaitPhaseStep", Private).SetValue(gait, initialPhase);
+            type.GetField("locomotionAgent").SetValue(receiver, gait);
+            type.GetField("sensorInitializationHoldSeconds").SetValue(receiver, 0f);
+            type.GetField("fullCycleNavigationStop").SetValue(receiver, true);
+            type.GetField("directionalLateralSupportStop").SetValue(receiver, true);
+
+            object control = type.GetField("control", Private).GetValue(receiver);
+            MethodInfo configure = control.GetType().GetMethod("Configure");
+            MethodInfo controlReceive = control.GetType().GetMethod("Receive");
+            MethodInfo hasActive = control.GetType().GetMethod("HasActiveCommand");
+            Assert.IsTrue((bool)configure.Invoke(control, new object[] { 1001, "test", 10, 1000 }));
+
+            MethodInfo receive = type.GetMethod("ReceiveVelocity", Private);
+            Type messageType = receive.GetParameters()[0].ParameterType;
+            Type clockType = Type.GetType("NavigationSimulation.RosTime, Assembly-CSharp", true);
+            object now = clockType.GetMethod("Now", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
+            double rosNow = Convert.ToDouble(now.GetType().GetField("sec").GetValue(now)) +
+                Convert.ToDouble(now.GetType().GetField("nanosec").GetValue(now)) * 1e-9;
+
+            object message = CreateVelocityMessage(messageType, "test", rosNow - 0.2, forward, lateral, angular);
+            double motionWallTime = Time.realtimeSinceStartupAsDouble - 0.5;
+            Assert.IsTrue((bool)controlReceive.Invoke(control, new object[] { message, motionWallTime, rosNow, 0.5d }));
+
+            MethodInfo tick = type.GetMethod("FixedUpdate", Private);
+            int rampSteps = Mathf.CeilToInt(0.15f / Time.fixedDeltaTime) + 1;
+            for (int i = 0; i < rampSteps; i++)
+                tick.Invoke(receiver, null);
+
+            Vector3 movingCache = (Vector3)type.GetProperty("RequestedMotion").GetValue(receiver);
+            Assert.That(movingCache.magnitude, Is.GreaterThan(0.02f));
+            Assert.That(
+                Mathf.Max(
+                    Mathf.Abs((float)gaitType.GetField("vr").GetValue(gait)),
+                    Mathf.Abs((float)gaitType.GetField("vd").GetValue(gait)),
+                    Mathf.Abs((float)gaitType.GetField("wr").GetValue(gait))),
+                Is.GreaterThan(0.02f));
+
+            // Send valid zero while the input source is still active; the phase
+            // is not yet at the required support boundary so FixedUpdate returns early.
+            object stopMessage = CreateVelocityMessage(messageType, "test", rosNow - 0.1, 0d, 0d, 0d);
+            Assert.IsTrue((bool)controlReceive.Invoke(control,
+                new object[] { stopMessage, Time.realtimeSinceStartupAsDouble, rosNow, 0.5d }));
+            Assert.IsTrue((bool)hasActive.Invoke(control,
+                new object[] { Time.realtimeSinceStartupAsDouble, double.PositiveInfinity }));
+
+            tick.Invoke(receiver, null);
+            Assert.IsFalse((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait));
+            AssertZeroCacheAndGaitInput(type, receiver, gaitType, gait);
+
+            // Expire the input source during the support-phase wait without refreshing it.
+            Assert.IsTrue((bool)configure.Invoke(control, new object[] { 1002, "test", 10, 100 }));
+            Assert.IsFalse((bool)hasActive.Invoke(control,
+                new object[] { Time.realtimeSinceStartupAsDouble, double.PositiveInfinity }));
+
+            int[] waitPhases = new[]
+            {
+                initialPhase,
+                (initialPhase + 5) % 60,
+                oppositeSupportPhase,
+                (expectedSupportPhase + 58) % 60
+            };
+            foreach (int phase in waitPhases)
+            {
+                gaitType.GetField("gaitPhaseStep", Private).SetValue(gait, phase);
+                for (int step = 0; step < 3; step++)
+                {
+                    tick.Invoke(receiver, null);
+                    Assert.IsFalse((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait),
+                        $"Should not settle early at phase {phase}.");
+                    AssertZeroCacheAndGaitInput(type, receiver, gaitType, gait);
+                }
+            }
+
+            // Reaching the recorded support phase settles the gait even after source expiry.
+            gaitType.GetField("gaitPhaseStep", Private).SetValue(gait, expectedSupportPhase);
+            tick.Invoke(receiver, null);
+            Assert.IsTrue((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait));
+            AssertZeroCacheAndGaitInput(type, receiver, gaitType, gait);
+
+            for (int step = 0; step < 3; step++)
+            {
+                tick.Invoke(receiver, null);
+                Assert.IsTrue((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait));
+                AssertZeroCacheAndGaitInput(type, receiver, gaitType, gait);
+            }
+
+            // A new valid non-zero command resumes motion normally.
+            Assert.IsTrue((bool)configure.Invoke(control, new object[] { 1002, "test", 10, 10000 }));
+            object resumeMessage = CreateVelocityMessage(messageType, "test", rosNow, 0.2d, 0d, 0d);
+            Assert.IsTrue((bool)controlReceive.Invoke(control,
+                new object[] { resumeMessage, Time.realtimeSinceStartupAsDouble, rosNow, 0.5d }));
+
+            int resumeSteps = Mathf.CeilToInt(0.1f / Time.fixedDeltaTime) + 1;
+            for (int i = 0; i < resumeSteps; i++)
+                tick.Invoke(receiver, null);
+
+            Vector3 resumedCache = (Vector3)type.GetProperty("RequestedMotion").GetValue(receiver);
+            Assert.That(resumedCache.x, Is.GreaterThan(0.01f));
+            Assert.That((float)gaitType.GetField("vr").GetValue(gait), Is.GreaterThan(0.01f));
+            Assert.IsFalse((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait));
+        }
+        finally
+        {
+            Time.fixedDeltaTime = initialStep;
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
+    public void ExplicitStopWaitingForPhysicalParkingKeepsZeroAfterSourceExpiration()
+    {
+        float initialStep = Time.fixedDeltaTime;
+        GameObject root = new GameObject("Physical stop root");
+        GameObject host = new GameObject("Physical stop expiry test");
+        host.SetActive(false);
+        ArticulationBody body = root.AddComponent<ArticulationBody>();
+        Type gaitType = Type.GetType("X02LocomotionAgent, Assembly-CSharp", true);
+        Type type = Type.GetType("NavigationSimulation.Ros2VelocityCommandSubscriber, Assembly-CSharp", true);
+        Component gait = host.AddComponent(gaitType);
+        Component receiver = host.AddComponent(type);
+        try
+        {
+            gaitType.GetField("body", Private).SetValue(gait, root.transform);
+            gaitType.GetField("articulationBodies", Private).SetValue(gait, new[] { body });
+            gaitType.GetField("competitionMode").SetValue(gait, true);
+            gaitType.GetField("freezeStationaryRoot").SetValue(gait, false);
+            gaitType.GetField("halfCycleSteps", Private).SetValue(gait, 30);
+            gaitType.GetField("gaitPhaseStep", Private).SetValue(gait, 0);
+            gaitType.GetField("gaitAmplitude", Private).SetValue(gait, 40f);
+            type.GetField("locomotionAgent").SetValue(receiver, gait);
+            type.GetField("sensorInitializationHoldSeconds").SetValue(receiver, 0f);
+            type.GetField("fullCycleNavigationStop").SetValue(receiver, true);
+
+            object control = type.GetField("control", Private).GetValue(receiver);
+            MethodInfo configure = control.GetType().GetMethod("Configure");
+            MethodInfo controlReceive = control.GetType().GetMethod("Receive");
+            MethodInfo hasActive = control.GetType().GetMethod("HasActiveCommand");
+            Assert.IsTrue((bool)configure.Invoke(control, new object[] { 1001, "test", 10, 1000 }));
+
+            MethodInfo receive = type.GetMethod("ReceiveVelocity", Private);
+            Type messageType = receive.GetParameters()[0].ParameterType;
+            Type clockType = Type.GetType("NavigationSimulation.RosTime, Assembly-CSharp", true);
+            object now = clockType.GetMethod("Now", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
+            double rosNow = Convert.ToDouble(now.GetType().GetField("sec").GetValue(now)) +
+                Convert.ToDouble(now.GetType().GetField("nanosec").GetValue(now)) * 1e-9;
+
+            object moveMessage = CreateVelocityMessage(messageType, "test", rosNow - 0.2, 0.3d, 0d, 0d);
+            Assert.IsTrue((bool)controlReceive.Invoke(control,
+                new object[] { moveMessage, Time.realtimeSinceStartupAsDouble - 0.5, rosNow, 0.5d }));
+
+            MethodInfo tick = type.GetMethod("FixedUpdate", Private);
+            int rampSteps = Mathf.CeilToInt(0.15f / Time.fixedDeltaTime) + 1;
+            for (int i = 0; i < rampSteps; i++)
+                tick.Invoke(receiver, null);
+
+            object stopMessage = CreateVelocityMessage(messageType, "test", rosNow - 0.1, 0d, 0d, 0d);
+            Assert.IsTrue((bool)controlReceive.Invoke(control,
+                new object[] { stopMessage, Time.realtimeSinceStartupAsDouble, rosNow, 0.5d }));
+
+            // At phase 0, SettleGaitAtSupportPhase still returns false while gaitAmplitude > 1.
+            tick.Invoke(receiver, null);
+            Assert.IsFalse((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait));
+            AssertZeroCacheAndGaitInput(type, receiver, gaitType, gait);
+
+            // Source expires before physical settling completes.
+            Assert.IsTrue((bool)configure.Invoke(control, new object[] { 1002, "test", 10, 100 }));
+            Assert.IsFalse((bool)hasActive.Invoke(control,
+                new object[] { Time.realtimeSinceStartupAsDouble, double.PositiveInfinity }));
+
+            for (int step = 0; step < 5; step++)
+            {
+                tick.Invoke(receiver, null);
+                Assert.IsFalse((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait));
+                AssertZeroCacheAndGaitInput(type, receiver, gaitType, gait);
+            }
+
+            // Once amplitude and physical velocity settle, parking completes cleanly.
+            gaitType.GetField("gaitAmplitude", Private).SetValue(gait, 0f);
+            body.velocity = Vector3.zero;
+            body.angularVelocity = Vector3.zero;
+            tick.Invoke(receiver, null);
+            Assert.IsTrue((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait));
+            AssertZeroCacheAndGaitInput(type, receiver, gaitType, gait);
+        }
+        finally
+        {
+            Time.fixedDeltaTime = initialStep;
+            UnityEngine.Object.DestroyImmediate(host);
+            UnityEngine.Object.DestroyImmediate(root);
+        }
+    }
+
+    [Test]
+    public void SourceExpirationWithoutExplicitStopPreservesDecelerationRamp()
+    {
+        float initialStep = Time.fixedDeltaTime;
+        GameObject host = new GameObject("Timeout deceleration preservation test");
+        host.SetActive(false);
+        host.AddComponent<ArticulationBody>();
+        Type gaitType = Type.GetType("X02LocomotionAgent, Assembly-CSharp", true);
+        Type type = Type.GetType("NavigationSimulation.Ros2VelocityCommandSubscriber, Assembly-CSharp", true);
+        Component gait = host.AddComponent(gaitType);
+        Component receiver = host.AddComponent(type);
+        try
+        {
+            gaitType.GetField("competitionMode").SetValue(gait, true);
+            gaitType.GetField("halfCycleSteps", Private).SetValue(gait, 30);
+            gaitType.GetField("gaitPhaseStep", Private).SetValue(gait, 15);
+            type.GetField("locomotionAgent").SetValue(receiver, gait);
+            type.GetField("sensorInitializationHoldSeconds").SetValue(receiver, 0f);
+
+            object control = type.GetField("control", Private).GetValue(receiver);
+            MethodInfo configure = control.GetType().GetMethod("Configure");
+            MethodInfo controlReceive = control.GetType().GetMethod("Receive");
+            MethodInfo hasActive = control.GetType().GetMethod("HasActiveCommand");
+            Assert.IsTrue((bool)configure.Invoke(control, new object[] { 1001, "test", 10, 1000 }));
+
+            MethodInfo receive = type.GetMethod("ReceiveVelocity", Private);
+            Type messageType = receive.GetParameters()[0].ParameterType;
+            Type clockType = Type.GetType("NavigationSimulation.RosTime, Assembly-CSharp", true);
+            object now = clockType.GetMethod("Now", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
+            double rosNow = Convert.ToDouble(now.GetType().GetField("sec").GetValue(now)) +
+                Convert.ToDouble(now.GetType().GetField("nanosec").GetValue(now)) * 1e-9;
+
+            object moveMessage = CreateVelocityMessage(messageType, "test", rosNow - 0.1, 0.4d, 0d, 0d);
+            Assert.IsTrue((bool)controlReceive.Invoke(control,
+                new object[] { moveMessage, Time.realtimeSinceStartupAsDouble - 0.5, rosNow, 0.5d }));
+
+            MethodInfo tick = type.GetMethod("FixedUpdate", Private);
+            int rampSteps = Mathf.CeilToInt(0.3f / Time.fixedDeltaTime) + 1;
+            for (int i = 0; i < rampSteps; i++)
+                tick.Invoke(receiver, null);
+
+            float speedBeforeTimeout = ((Vector3)type.GetProperty("RequestedMotion").GetValue(receiver)).x;
+            float maxForwardAcc = (float)type.GetField("maxForwardAcceleration").GetValue(receiver);
+            Assert.That(speedBeforeTimeout, Is.GreaterThan(0.1f));
+
+            // Lose the input source during normal walking without sending an explicit zero.
+            Assert.IsTrue((bool)configure.Invoke(control, new object[] { 1002, "test", 10, 100 }));
+            Assert.IsFalse((bool)hasActive.Invoke(control,
+                new object[] { Time.realtimeSinceStartupAsDouble, double.PositiveInfinity }));
+
+            tick.Invoke(receiver, null);
+            float expectedNext = Mathf.MoveTowards(
+                speedBeforeTimeout, 0f, maxForwardAcc * Time.fixedDeltaTime);
+            Assert.That(expectedNext, Is.GreaterThan(0.01f));
+            Assert.That(((Vector3)type.GetProperty("RequestedMotion").GetValue(receiver)).x,
+                Is.EqualTo(expectedNext).Within(1e-5f));
+            Assert.That((float)gaitType.GetField("vr").GetValue(gait),
+                Is.EqualTo(expectedNext).Within(1e-5f));
+            Assert.IsFalse((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait));
+
+            int stopSteps = Mathf.CeilToInt(speedBeforeTimeout / (maxForwardAcc * Time.fixedDeltaTime)) + 2;
+            for (int i = 0; i < stopSteps; i++)
+                tick.Invoke(receiver, null);
+
+            AssertZeroCacheAndGaitInput(type, receiver, gaitType, gait);
+        }
+        finally
+        {
+            Time.fixedDeltaTime = initialStep;
+            UnityEngine.Object.DestroyImmediate(host);
+        }
+    }
+
+    [Test]
+    public void ValidZeroAcceptedViaReceiveVelocityRightAfterExpiryStillStopsImmediately()
+    {
+        float initialStep = Time.fixedDeltaTime;
+        GameObject receiverHost = new GameObject("ReceiveVelocity stop receiver");
+        GameObject gaitHost = new GameObject("ReceiveVelocity stop gait");
+        gaitHost.SetActive(false);
+        gaitHost.AddComponent<ArticulationBody>();
+        Type gaitType = Type.GetType("X02LocomotionAgent, Assembly-CSharp", true);
+        Type type = Type.GetType("NavigationSimulation.Ros2VelocityCommandSubscriber, Assembly-CSharp", true);
+        Component gait = gaitHost.AddComponent(gaitType);
+        Component receiver = receiverHost.AddComponent(type);
+        try
+        {
+            gaitType.GetField("competitionMode").SetValue(gait, true);
+            gaitType.GetField("halfCycleSteps", Private).SetValue(gait, 30);
+            gaitType.GetField("gaitPhaseStep", Private).SetValue(gait, 15);
+            type.GetField("locomotionAgent").SetValue(receiver, gait);
+            type.GetField("sensorInitializationHoldSeconds").SetValue(receiver, 0f);
+            type.GetField("fullCycleNavigationStop").SetValue(receiver, true);
+
+            object control = type.GetField("control", Private).GetValue(receiver);
+            MethodInfo configure = control.GetType().GetMethod("Configure");
+            MethodInfo controlReceive = control.GetType().GetMethod("Receive");
+            MethodInfo hasActive = control.GetType().GetMethod("HasActiveCommand");
+            Assert.IsTrue((bool)configure.Invoke(control, new object[] { 1001, "test", 10, 1000 }));
+
+            MethodInfo receive = type.GetMethod("ReceiveVelocity", Private);
+            Type messageType = receive.GetParameters()[0].ParameterType;
+            Type clockType = Type.GetType("NavigationSimulation.RosTime, Assembly-CSharp", true);
+            object now = clockType.GetMethod("Now", BindingFlags.Static | BindingFlags.NonPublic).Invoke(null, null);
+            double rosNow = Convert.ToDouble(now.GetType().GetField("sec").GetValue(now)) +
+                Convert.ToDouble(now.GetType().GetField("nanosec").GetValue(now)) * 1e-9;
+
+            object moveMessage = CreateVelocityMessage(messageType, "test", rosNow - 0.1, 0.3d, 0d, 0d);
+            Assert.IsTrue((bool)controlReceive.Invoke(control,
+                new object[] { moveMessage, Time.realtimeSinceStartupAsDouble - 0.5, rosNow, 0.5d }));
+
+            MethodInfo tick = type.GetMethod("FixedUpdate", Private);
+            int rampSteps = Mathf.CeilToInt(0.15f / Time.fixedDeltaTime) + 1;
+            for (int i = 0; i < rampSteps; i++)
+                tick.Invoke(receiver, null);
+            Assert.That(((Vector3)type.GetProperty("RequestedMotion").GetValue(receiver)).x, Is.GreaterThan(0.02f));
+
+            // Source expires right before FixedUpdate, while ReceiveVelocity accepts a valid zero.
+            Assert.IsTrue((bool)configure.Invoke(control, new object[] { 1002, "test", 10, 100 }));
+            Assert.IsFalse((bool)hasActive.Invoke(control,
+                new object[] { Time.realtimeSinceStartupAsDouble, double.PositiveInfinity }));
+
+            object stopMessage = CreateVelocityMessage(messageType, "test", rosNow, 0d, 0d, 0d);
+            receive.Invoke(receiver, new[] { stopMessage });
+
+            tick.Invoke(receiver, null);
+            Assert.IsFalse((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait));
+            AssertZeroCacheAndGaitInput(type, receiver, gaitType, gait);
+
+            gaitType.GetField("gaitPhaseStep", Private).SetValue(gait, 0);
+            tick.Invoke(receiver, null);
+            Assert.IsTrue((bool)gaitType.GetField("stationaryHold", Private).GetValue(gait));
+            AssertZeroCacheAndGaitInput(type, receiver, gaitType, gait);
+        }
+        finally
+        {
+            Time.fixedDeltaTime = initialStep;
+            UnityEngine.Object.DestroyImmediate(receiverHost);
+            UnityEngine.Object.DestroyImmediate(gaitHost);
+        }
+    }
+
+    static object CreateVelocityMessage(
+        Type messageType, string source, double rosSeconds,
+        double forward, double lateral, double angular)
+    {
+        object message = Activator.CreateInstance(messageType);
+        messageType.GetField("source").SetValue(message, source);
+        messageType.GetField("forward_velocity").SetValue(message, forward);
+        messageType.GetField("lateral_velocity").SetValue(message, lateral);
+        messageType.GetField("angular_velocity").SetValue(message, angular);
+        object header = messageType.GetField("header").GetValue(message);
+        object stamp = header.GetType().GetField("stamp").GetValue(header);
+        int sec = (int)Math.Floor(rosSeconds);
+        uint nanosec = (uint)Math.Max(0d, Math.Round((rosSeconds - sec) * 1e9));
+        if (nanosec >= 1000000000u)
+        {
+            sec += 1;
+            nanosec -= 1000000000u;
+        }
+        stamp.GetType().GetField("sec").SetValue(stamp, sec);
+        stamp.GetType().GetField("nanosec").SetValue(stamp, nanosec);
+        return message;
+    }
+
+    static void AssertZeroCacheAndGaitInput(
+        Type receiverType, Component receiver, Type gaitType, Component gait)
+    {
+        Assert.AreEqual(Vector3.zero, (Vector3)receiverType.GetProperty("RequestedMotion").GetValue(receiver));
+        Assert.AreEqual(0f, (float)receiverType.GetField("rosLinearVelocity", Private).GetValue(receiver));
+        Assert.AreEqual(0f, (float)receiverType.GetField("rosLateralVelocity", Private).GetValue(receiver));
+        Assert.AreEqual(0f, (float)receiverType.GetField("rosAngularVelocity", Private).GetValue(receiver));
+        Assert.AreEqual(0f, (float)gaitType.GetField("vr").GetValue(gait));
+        Assert.AreEqual(0f, (float)gaitType.GetField("vd").GetValue(gait));
+        Assert.AreEqual(0f, (float)gaitType.GetField("wr").GetValue(gait));
+    }
 }

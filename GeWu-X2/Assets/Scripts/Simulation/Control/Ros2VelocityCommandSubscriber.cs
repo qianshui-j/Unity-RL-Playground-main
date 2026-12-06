@@ -72,6 +72,9 @@ namespace NavigationSimulation
         private Vector3 previousPhysicalPosition;
         private bool hasPreviousPhysicalPosition;
         private bool gaitStopPending;
+        private bool gaitStopExplicit;
+        private bool gaitStopUseRightLateralSupport;
+        private bool explicitStopReceived;
 
         public float UnsafeCommandSeconds { get; private set; }
         public float SafetyPenaltySeconds { get; private set; }
@@ -175,11 +178,19 @@ namespace NavigationSimulation
             if (!isActiveAndEnabled || (motion != null && !motion.BaseCommandsEnabled)) return;
             var stamp = RosTime.Now();
             double now = stamp.sec + stamp.nanosec * 1e-9;
-            if (now < previousRosTime) control.ClearCommands();
+            if (now < previousRosTime)
+            {
+                control.ClearCommands();
+                explicitStopReceived = false;
+            }
             previousRosTime = now;
             double wallNow = Time.realtimeSinceStartupAsDouble;
             if (!control.Receive(message, wallNow, now, commandTimeoutSeconds))
                 return;
+            explicitStopReceived =
+                message.forward_velocity == 0 &&
+                message.lateral_velocity == 0 &&
+                message.angular_velocity == 0;
             // Transport callbacks can deliver several smoothed commands in one Unity
             // frame. Measure acceleration between their validated source stamps,
             // not the identical reception time of that frame.
@@ -251,10 +262,12 @@ namespace NavigationSimulation
                 unsafeLastStep = false;
                 continuousHardUnsafeSeconds = 0f;
             }
-            bool explicitStop = commandActive &&
+            bool rawZero =
                 Mathf.Approximately(rawLinear, 0f) &&
                 Mathf.Approximately(rawLateral, 0f) &&
                 Mathf.Approximately(rawAngular, 0f);
+            bool explicitStop = rawZero && (commandActive || explicitStopReceived);
+            explicitStopReceived = false;
             if (explicitStop)
             {
                 requestedLinear = 0f;
@@ -281,30 +294,49 @@ namespace NavigationSimulation
             if (!kinematicBaseExecution && locomotionAgent != null &&
                 zeroVelocityRequested)
             {
-                gaitStopPending |=
+                bool locomotionActive =
                     !Mathf.Approximately(locomotionAgent.vr, 0f) ||
                     !Mathf.Approximately(locomotionAgent.vd, 0f) ||
                     !Mathf.Approximately(locomotionAgent.wr, 0f);
+                if (!gaitStopPending && locomotionActive)
+                {
+                    gaitStopPending = true;
+                    gaitStopExplicit = explicitStop;
+                    // Capture the support side before zeroing the ramp caches
+                    // so a rightward stop keeps waiting for the half-cycle
+                    // boundary across subsequent ticks and source expiry.
+                    gaitStopUseRightLateralSupport =
+                        directionalLateralSupportStop &&
+                        rosLateralVelocity < -0.01f &&
+                        Mathf.Abs(rosLateralVelocity) > Mathf.Abs(rosLinearVelocity);
+                }
+                else if (gaitStopPending && explicitStop)
+                {
+                    gaitStopExplicit = true;
+                }
+
                 if (gaitStopPending)
                 {
+                    rosLinearVelocity = 0f;
+                    rosLateralVelocity = 0f;
+                    rosAngularVelocity = 0f;
                     locomotionAgent.SetLocomotionCommand(0f, 0f, 0f);
                     // Match the support side of the lateral approach instead
                     // of undoing a rightward step by always settling at phase 0.
                     // Other commands retain the full-cycle support boundary.
                     int supportPhase = directionalLateralSupportStop &&
-                        rosLateralVelocity < -0.01f &&
-                        Mathf.Abs(rosLateralVelocity) > Mathf.Abs(rosLinearVelocity)
+                        gaitStopUseRightLateralSupport
                         ? locomotionAgent.CurrentGaitCycleSteps / 2 : 0;
-                    if (explicitStop && fullCycleNavigationStop &&
+                    if (gaitStopExplicit && fullCycleNavigationStop &&
                         locomotionAgent.CurrentGaitPhase != supportPhase)
                         return;
                     if (!locomotionAgent.SettleGaitAtSupportPhase(2))
                         return;
-                    gaitStopPending = false;
+                    ClearGaitStopState();
                 }
             }
             else if (!zeroVelocityRequested)
-                gaitStopPending = false;
+                ClearGaitStopState();
 
             rosLinearVelocity = requestedLinear;
             rosLateralVelocity = requestedLateral;
@@ -511,9 +543,17 @@ namespace NavigationSimulation
             return false;
         }
 
-        private void StopLocomotion()
+        private void ClearGaitStopState()
         {
             gaitStopPending = false;
+            gaitStopExplicit = false;
+            gaitStopUseRightLateralSupport = false;
+        }
+
+        private void StopLocomotion()
+        {
+            ClearGaitStopState();
+            explicitStopReceived = false;
             rosLinearVelocity = 0f;
             rosLateralVelocity = 0f;
             rosAngularVelocity = 0f;

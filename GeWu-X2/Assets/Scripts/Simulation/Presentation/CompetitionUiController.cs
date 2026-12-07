@@ -65,6 +65,7 @@ namespace NavigationSimulation
         Button pauseButton;
         Button resetButton;
         InputField seedInput;
+        uint presentedSeed = 42;
         RectTransform settingsPanel;
         InputField ipInput;
         InputField portInput;
@@ -192,6 +193,12 @@ namespace NavigationSimulation
 
         void RefreshPresentation()
         {
+            if (runtime != null && seedInput != null && !seedInput.isFocused &&
+                runtime.Seed != presentedSeed)
+            {
+                seedInput.SetTextWithoutNotify(runtime.Seed.ToString(CultureInfo.InvariantCulture));
+                presentedSeed = runtime.Seed;
+            }
             bool bridgeConnected = ros != null && ros.HasConnectionThread &&
                 !ros.HasConnectionError;
             SetStatus(bridgeStatusDot, bridgeStatusText, bridgeConnected,

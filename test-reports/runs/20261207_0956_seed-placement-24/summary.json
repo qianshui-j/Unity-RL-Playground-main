@@ -1,0 +1,265 @@
+{
+  "batch": "20261207_0956_seed-placement-24",
+  "test_window_local": {
+    "start": "2026-12-07T10:06:05.089+08:00",
+    "end": "2026-12-07T11:20:56.284+08:00"
+  },
+  "setup": {
+    "mode": "Windows Unity Player + WSL2 ROS 2 Humble + offline detector",
+    "seeds": [
+      7,
+      123
+    ],
+    "rounds_per_target_per_seed": 3,
+    "rgb": "640x360 @ 3 Hz",
+    "depth": "640x400 @ 3 Hz",
+    "sim_speed": 1,
+    "source_commit": "868068d9257f2dd051714799052007c33350bab9",
+    "player_assembly_sha256": "CF0CA56FA6D973D276383A84251E33DD34051F9814A3A52FDF3936B5182A6474",
+    "placement_policy": "Seed 42 retains calibrated placement; other seeds apply deterministic horizontal offsets up to 4 cm per axis, clamped to workstation support."
+  },
+  "pass_condition": "Unity state=stopped and delivery_completed=true; ROS passed=true and full_task_evaluated=true; target and seed match",
+  "time_basis": "Unity operator elapsed_sec from episode start to terminal state, wall-clock seconds",
+  "overall": {
+    "rounds": 24,
+    "passed": 24,
+    "pass_rate": 1,
+    "mean_elapsed_sec": 184.185
+  },
+  "by_seed": [
+    {
+      "seed": 7,
+      "rounds": 12,
+      "passed": 12,
+      "pass_rate": 1,
+      "mean_elapsed_sec": 185.998,
+      "min_elapsed_sec": 156.951,
+      "max_elapsed_sec": 257.293
+    },
+    {
+      "seed": 123,
+      "rounds": 12,
+      "passed": 12,
+      "pass_rate": 1,
+      "mean_elapsed_sec": 182.371,
+      "min_elapsed_sec": 153.368,
+      "max_elapsed_sec": 235.556
+    }
+  ],
+  "by_seed_target": [
+    {
+      "seed": 7,
+      "target": "milk",
+      "rounds": 3,
+      "passed": 3,
+      "elapsed_seconds": [
+        180.551,
+        175.702,
+        175.475
+      ],
+      "mean_elapsed_sec": 177.243,
+      "min_elapsed_sec": 175.475,
+      "max_elapsed_sec": 180.551
+    },
+    {
+      "seed": 7,
+      "target": "medicinebottle",
+      "rounds": 3,
+      "passed": 3,
+      "elapsed_seconds": [
+        165.415,
+        164.876,
+        164.373
+      ],
+      "mean_elapsed_sec": 164.888,
+      "min_elapsed_sec": 164.373,
+      "max_elapsed_sec": 165.415
+    },
+    {
+      "seed": 7,
+      "target": "medicinebox",
+      "rounds": 3,
+      "passed": 3,
+      "elapsed_seconds": [
+        248.674,
+        226.926,
+        257.293
+      ],
+      "mean_elapsed_sec": 244.298,
+      "min_elapsed_sec": 226.926,
+      "max_elapsed_sec": 257.293
+    },
+    {
+      "seed": 7,
+      "target": "cup",
+      "rounds": 3,
+      "passed": 3,
+      "elapsed_seconds": [
+        158.324,
+        157.417,
+        156.951
+      ],
+      "mean_elapsed_sec": 157.564,
+      "min_elapsed_sec": 156.951,
+      "max_elapsed_sec": 158.324
+    },
+    {
+      "seed": 123,
+      "target": "milk",
+      "rounds": 3,
+      "passed": 3,
+      "elapsed_seconds": [
+        174.934,
+        169.648,
+        176.463
+      ],
+      "mean_elapsed_sec": 173.682,
+      "min_elapsed_sec": 169.648,
+      "max_elapsed_sec": 176.463
+    },
+    {
+      "seed": 123,
+      "target": "medicinebottle",
+      "rounds": 3,
+      "passed": 3,
+      "elapsed_seconds": [
+        163.48,
+        167.23,
+        168.789
+      ],
+      "mean_elapsed_sec": 166.5,
+      "min_elapsed_sec": 163.48,
+      "max_elapsed_sec": 168.789
+    },
+    {
+      "seed": 123,
+      "target": "medicinebox",
+      "rounds": 3,
+      "passed": 3,
+      "elapsed_seconds": [
+        226.995,
+        231.983,
+        235.556
+      ],
+      "mean_elapsed_sec": 231.511,
+      "min_elapsed_sec": 226.995,
+      "max_elapsed_sec": 235.556
+    },
+    {
+      "seed": 123,
+      "target": "cup",
+      "rounds": 3,
+      "passed": 3,
+      "elapsed_seconds": [
+        162.801,
+        153.368,
+        157.207
+      ],
+      "mean_elapsed_sec": 157.792,
+      "min_elapsed_sec": 153.368,
+      "max_elapsed_sec": 162.801
+    }
+  ],
+  "placement_preflight": [
+    {
+      "target": "milk",
+      "target_index": 3,
+      "seed42_position_unity": [
+        1.76,
+        0.802,
+        1.334
+      ],
+      "seed7_position_unity": [
+        1.766,
+        0.802,
+        1.345
+      ],
+      "seed123_position_unity": [
+        1.724,
+        0.802,
+        1.349
+      ],
+      "seed42_to_7_cm": 1.24,
+      "seed42_to_123_cm": 3.9,
+      "seed7_to_123_cm": 4.22
+    },
+    {
+      "target": "medicinebottle",
+      "target_index": 1,
+      "seed42_position_unity": [
+        2.389,
+        0.721,
+        0.633
+      ],
+      "seed7_position_unity": [
+        2.387,
+        0.721,
+        0.654
+      ],
+      "seed123_position_unity": [
+        2.354,
+        0.721,
+        0.598
+      ],
+      "seed42_to_7_cm": 2.04,
+      "seed42_to_123_cm": 4.97,
+      "seed7_to_123_cm": 6.46
+    },
+    {
+      "target": "medicinebox",
+      "target_index": 2,
+      "seed42_position_unity": [
+        1.885,
+        0.777,
+        -0.423
+      ],
+      "seed7_position_unity": [
+        1.881,
+        0.777,
+        -0.444
+      ],
+      "seed123_position_unity": [
+        1.896,
+        0.777,
+        -0.409
+      ],
+      "seed42_to_7_cm": 2.17,
+      "seed42_to_123_cm": 1.77,
+      "seed7_to_123_cm": 3.82
+    },
+    {
+      "target": "cup",
+      "target_index": 0,
+      "seed42_position_unity": [
+        2.37,
+        0.77,
+        0.344
+      ],
+      "seed7_position_unity": [
+        2.373,
+        0.77,
+        0.313
+      ],
+      "seed123_position_unity": [
+        2.366,
+        0.77,
+        0.379
+      ],
+      "seed42_to_7_cm": 3.1,
+      "seed42_to_123_cm": 3.55,
+      "seed7_to_123_cm": 6.65
+    }
+  ],
+  "reference_seed42": {
+    "batch": "20261207_0846_four-scenes-12",
+    "rounds": 12,
+    "passed": 12,
+    "mean_elapsed_sec": 186.676
+  },
+  "observations": [
+    "All 24 Unity and ROS reports passed with no infrastructure error.",
+    "Every start position matched its seed preflight position within 1.5 cm horizontally.",
+    "Seed 7 and seed 123 differed from seed 42 and each other for all four targets; repeats retained the same horizontal positions.",
+    "Medicinebox remained the slowest target; the maximum complete round was 257.293 s, leaving 42.707 s before the 300 s limit."
+  ]
+}

@@ -17,6 +17,8 @@ Player 默认监听 `ws://127.0.0.1:8765/operator/`。通过
 
 响应包含 `id`、`success`、`message`、`episode_id`、`state`、
 `target_index`、`seed`、`pause_requested`、`delivery_completed` 和 `elapsed_sec`。
+选中目标时还包含 `target_position_unity`（Unity 世界坐标的 x、y、z），
+可用于核对种子对应的实际摆放。
 所有修改请求必须携带当前 `episode_id`，
 旧回合命令会被拒绝。请求按 Unity 主线程顺序执行。
 
@@ -41,6 +43,8 @@ Player 默认监听 `ws://127.0.0.1:8765/operator/`。通过
 目标顺序为水杯、药瓶、药盒、牛奶。无效 JSON、未知命令、非法参数、
 状态不允许或回合号不匹配时返回 `success:false`。
 `reset` 成功表示已接受复位；必须查询到新回合的 `ready` 后才能开始。
+种子 42 保留既有标定摆放；其他种子对各物品产生可复现的水平位移，
+每个轴最多 4 cm，并限制在工作台可支撑范围内。外部命令改变种子后，本地面板会同步显示当前种子。
 
 ROS 递送协调器通过新鲜、同一会话和回合的 Unity 状态启动算法，每个回合只执行一次。
 算法结果保存在 ROS 的结果文件中，不反向控制 Unity 的暂停、重置或界面。

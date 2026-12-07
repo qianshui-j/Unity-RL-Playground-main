@@ -41,6 +41,7 @@ namespace NavigationSimulation
             public bool pause_requested;
             public bool delivery_completed;
             public float elapsed_sec;
+            public float[] target_position_unity;
         }
 
         sealed class PendingCommand
@@ -333,6 +334,11 @@ namespace NavigationSimulation
             response.pause_requested = runtime.PauseRequested;
             response.delivery_completed = runtime.DeliveryCompleted;
             response.elapsed_sec = runtime.ElapsedTimeSeconds;
+            if (runtime.ActiveTarget != null)
+            {
+                Vector3 position = runtime.ActiveTarget.transform.position;
+                response.target_position_unity = new[] { position.x, position.y, position.z };
+            }
             return JsonUtility.ToJson(response);
         }
 

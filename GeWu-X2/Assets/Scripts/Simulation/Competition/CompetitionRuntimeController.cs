@@ -60,7 +60,7 @@ namespace NavigationSimulation
         public RuntimeState State { get; private set; } = RuntimeState.Resetting;
         public string Detail { get; private set; } = "preparing stable stance";
         public int ActiveTargetIndex { get; private set; } = -1;
-        public uint Seed { get; private set; } = 1;
+        public uint Seed { get; private set; } = 42;
         public bool PauseRequested { get; private set; }
         public bool DeliveryCompleted { get; private set; }
         public bool RequiresPassiveStop { get; private set; }
@@ -76,6 +76,9 @@ namespace NavigationSimulation
         {
             public ElderCareTargetItem Target;
             public Rigidbody Body;
+            public Vector3 BasePosition;
+            public Quaternion BaseRotation;
+            public Bounds BaseBounds;
             public Vector3 Position;
             public Quaternion Rotation;
             public Vector3 LocalUprightAxis;
@@ -459,6 +462,7 @@ namespace NavigationSimulation
             SetTimePaused(false);
             ClearExternalCommands();
             GetComponent<GripperContactTelemetry>()?.Clear();
+            ApplySeededPlacements();
 
             foreach (TargetSnapshot snapshot in targets)
             {
@@ -685,6 +689,9 @@ namespace NavigationSimulation
                 {
                     Target = target,
                     Body = body,
+                    BasePosition = target.transform.position,
+                    BaseRotation = target.transform.rotation,
+                    BaseBounds = bounds,
                     Position = target.transform.position,
                     Rotation = target.transform.rotation,
                     LocalUprightAxis = Quaternion.Inverse(target.transform.rotation) * Vector3.up,
@@ -1102,8 +1109,72 @@ namespace NavigationSimulation
             if (State == RuntimeState.Running || State == RuntimeState.Paused)
                 return;
             Seed = message.data;
+            if (State == RuntimeState.Ready)
+                ApplySeededPlacements();
             Detail = $"seed set to {Seed}";
             PublishState();
+        }
+
+        static Vector3 SeededPlacementOffset(uint seed, int targetIndex)
+        {
+            // Preserve the established seed-42 placement for comparisons with older runs.
+            if (seed == 42)
+                return Vector3.zero;
+            uint mixed = seed ^ (unchecked((uint)(targetIndex + 1)) * 0x9E3779B9u);
+            var random = new System.Random(unchecked((int)mixed));
+            return new Vector3(
+                ((float)random.NextDouble() * 2f - 1f) * .04f,
+                0f,
+                ((float)random.NextDouble() * 2f - 1f) * .04f);
+        }
+
+        static Vector3 FitOffsetToSupport(Vector3 offset, Bounds bounds)
+        {
+            foreach (UpstreamTestScene.Table table in UpstreamTestScene.Settings.tables)
+            {
+                float centerX = -table.center[1];
+                float centerZ = table.center[0];
+                float halfX = table.size[1] * .5f;
+                float halfZ = table.size[0] * .5f;
+                if (Mathf.Abs(bounds.center.x - centerX) > halfX ||
+                    Mathf.Abs(bounds.center.z - centerZ) > halfZ)
+                    continue;
+
+                const float margin = .005f;
+                float minX = centerX - halfX + margin - bounds.min.x;
+                float maxX = centerX + halfX - margin - bounds.max.x;
+                float minZ = centerZ - halfZ + margin - bounds.min.z;
+                float maxZ = centerZ + halfZ - margin - bounds.max.z;
+                // Zero stays allowed when the calibrated baseline already overhangs an edge.
+                return new Vector3(
+                    Mathf.Clamp(offset.x, Mathf.Min(0f, minX), Mathf.Max(0f, maxX)),
+                    0f,
+                    Mathf.Clamp(offset.z, Mathf.Min(0f, minZ), Mathf.Max(0f, maxZ)));
+            }
+            return Vector3.zero;
+        }
+
+        void ApplySeededPlacements()
+        {
+            for (int i = 0; i < targets.Count; i++)
+            {
+                TargetSnapshot snapshot = targets[i];
+                if (snapshot.Target == null)
+                    continue;
+                Vector3 offset = SeededPlacementOffset(Seed, i);
+                snapshot.Position = snapshot.BasePosition + FitOffsetToSupport(offset, snapshot.BaseBounds);
+                snapshot.Rotation = snapshot.BaseRotation;
+                snapshot.Target.ClearSupportContacts();
+                snapshot.Target.transform.SetPositionAndRotation(snapshot.Position, snapshot.Rotation);
+                if (snapshot.Body == null)
+                    continue;
+                snapshot.Body.position = snapshot.Position;
+                snapshot.Body.rotation = snapshot.Rotation;
+                snapshot.Body.velocity = Vector3.zero;
+                snapshot.Body.angularVelocity = Vector3.zero;
+                snapshot.Body.Sleep();
+            }
+            Physics.SyncTransforms();
         }
 
         public void Fail(string reason)

@@ -1,0 +1,88 @@
+{
+  "batch": "20261207_0846_four-scenes-12",
+  "test_window_local": {
+    "start": "2026-12-07T09:00:10+08:00",
+    "end": "2026-12-07T09:38:05+08:00"
+  },
+  "setup": {
+    "mode": "Windows Unity Player + WSL2 ROS 2 Humble + offline detector",
+    "seed": 42,
+    "rounds_per_target": 3,
+    "rgb": "640x360 @ 3 Hz",
+    "depth": "640x400 @ 3 Hz",
+    "sim_speed": 1,
+    "source_commit": "868068d9257f2dd051714799052007c33350bab9",
+    "player_assembly_sha256": "7F15CD90D28404C0EF951A954EC378435E0B6995940B44D570F126E78F8E3B47"
+  },
+  "pass_condition": "Unity state=stopped and delivery_completed=true; ROS passed=true and full_task_evaluated=true",
+  "time_basis": "Unity operator elapsed_sec from episode start to terminal state, wall-clock seconds; includes failed rounds when present",
+  "overall": {
+    "rounds": 12,
+    "passed": 12,
+    "pass_rate": 1,
+    "mean_elapsed_sec": 186.676
+  },
+  "by_target": [
+    {
+      "target": "milk",
+      "rounds": 3,
+      "passed": 3,
+      "pass_rate": 1,
+      "elapsed_seconds": [
+        181.636,
+        180.94,
+        172.124
+      ],
+      "mean_elapsed_sec": 178.234,
+      "min_elapsed_sec": 172.124,
+      "max_elapsed_sec": 181.636
+    },
+    {
+      "target": "medicinebottle",
+      "rounds": 3,
+      "passed": 3,
+      "pass_rate": 1,
+      "elapsed_seconds": [
+        165.973,
+        161.613,
+        167.068
+      ],
+      "mean_elapsed_sec": 164.885,
+      "min_elapsed_sec": 161.613,
+      "max_elapsed_sec": 167.068
+    },
+    {
+      "target": "medicinebox",
+      "rounds": 3,
+      "passed": 3,
+      "pass_rate": 1,
+      "elapsed_seconds": [
+        230.222,
+        270.546,
+        239.301
+      ],
+      "mean_elapsed_sec": 246.69,
+      "min_elapsed_sec": 230.222,
+      "max_elapsed_sec": 270.546
+    },
+    {
+      "target": "cup",
+      "rounds": 3,
+      "passed": 3,
+      "pass_rate": 1,
+      "elapsed_seconds": [
+        161.264,
+        154.265,
+        155.154
+      ],
+      "mean_elapsed_sec": 156.894,
+      "min_elapsed_sec": 154.265,
+      "max_elapsed_sec": 161.264
+    }
+  ],
+  "observations": [
+    "All 12 Unity and ROS reports passed; no round infrastructure error.",
+    "Medicinebox return-to-release wall time ranged from 119.8 to 155.4 s for about 51.3 to 53.9 s simulated; slowest complete round took 270.5 s, leaving 29.5 s before the 300 s limit.",
+    "All trials used seed 42, so this batch measures repeatability under the baseline placement rather than success across different seeds."
+  ]
+}

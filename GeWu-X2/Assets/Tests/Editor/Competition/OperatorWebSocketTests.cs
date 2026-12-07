@@ -112,6 +112,27 @@ public class OperatorWebSocketTests
     }
 
     [Test]
+    public void SeedChangesPlacementReproduciblyWhileFortyTwoKeepsTheBaseline()
+    {
+        MethodInfo offset = RuntimeType.GetMethod("SeededPlacementOffset",
+            BindingFlags.Static | BindingFlags.NonPublic);
+        bool changed = false;
+        for (int index = 0; index < 4; index++)
+        {
+            Vector3 baseline = (Vector3)offset.Invoke(null, new object[] { 42u, index });
+            Vector3 seven = (Vector3)offset.Invoke(null, new object[] { 7u, index });
+            Vector3 sevenAgain = (Vector3)offset.Invoke(null, new object[] { 7u, index });
+            Vector3 other = (Vector3)offset.Invoke(null, new object[] { 123u, index });
+            Assert.That(baseline, Is.EqualTo(Vector3.zero));
+            Assert.That(sevenAgain, Is.EqualTo(seven));
+            Assert.That(Mathf.Abs(seven.x), Is.LessThanOrEqualTo(.04f));
+            Assert.That(Mathf.Abs(seven.z), Is.LessThanOrEqualTo(.04f));
+            changed |= Vector3.Distance(seven, other) > .01f;
+        }
+        Assert.That(changed, Is.True);
+    }
+
+    [Test]
     public void PendingPauseCannotResumeAnEpisodeThatFailedWhileStopping()
     {
         SetState("Running");

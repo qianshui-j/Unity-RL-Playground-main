@@ -1,0 +1,107 @@
+{
+  "batch": "20261207_1502_phase2-replan-seed42",
+  "seeds": [
+    42
+  ],
+  "total_rounds": 4,
+  "passed_rounds": 4,
+  "mean_elapsed_sec": 191.34,
+  "max_elapsed_sec": 259.68,
+  "by_seed": {
+    "42": {
+      "seed": 42,
+      "total": 4,
+      "passed": 4,
+      "obstacle_positions_unity": {
+        "chair_0": [
+          -1.179,
+          0.470000267,
+          -0.367,
+          180
+        ],
+        "laundry_basket_0": [
+          0.331999958,
+          0.018,
+          -1.152,
+          230.531311
+        ],
+        "trashcan_0": [
+          -0.08700001,
+          0.006,
+          0.017,
+          122.59272
+        ],
+        "trashcan_1": [
+          1.286,
+          0.006,
+          -0.347,
+          122.59272
+        ]
+      },
+      "by_target": {
+        "milk": {
+          "passed": true,
+          "elapsed_sec": 181.30368,
+          "collision_count": 0,
+          "path_length_m": 18.986,
+          "replan_switches": 5,
+          "replan_counts": {
+            "requested:periodic:": 43,
+            "kept_current:periodic:hysteresis_kept_current": 36,
+            "switched:blocked:blocked_detour": 5,
+            "kept_current:periodic:candidate_blocked": 9
+          },
+          "detail": "delivery complete"
+        },
+        "medicinebottle": {
+          "passed": true,
+          "elapsed_sec": 165.52475,
+          "collision_count": 0,
+          "path_length_m": 19.996,
+          "replan_switches": 5,
+          "replan_counts": {
+            "kept_current:periodic:candidate_blocked": 8,
+            "requested:periodic:": 50,
+            "kept_current:periodic:hysteresis_kept_current": 37,
+            "switched:blocked:blocked_detour": 4,
+            "ignored_failure:periodic:": 4,
+            "blocked_failure:blocked:": 1,
+            "switched:periodic:lower_obstacle_cost": 1
+          },
+          "detail": "delivery complete"
+        },
+        "medicinebox": {
+          "passed": true,
+          "elapsed_sec": 259.682,
+          "collision_count": 0,
+          "path_length_m": 21.257,
+          "replan_switches": 4,
+          "replan_counts": {
+            "kept_current:periodic:hysteresis_kept_current": 82,
+            "requested:periodic:": 87,
+            "switched:blocked:blocked_detour": 4,
+            "kept_current:periodic:candidate_blocked": 9
+          },
+          "detail": "delivery complete"
+        },
+        "cup": {
+          "passed": true,
+          "elapsed_sec": 158.853455,
+          "collision_count": 0,
+          "path_length_m": 19.622,
+          "replan_switches": 3,
+          "replan_counts": {
+            "kept_current:periodic:hysteresis_kept_current": 35,
+            "requested:periodic:": 42,
+            "switched:blocked:blocked_detour": 3,
+            "kept_current:periodic:candidate_blocked": 8,
+            "ignored_failure:periodic:": 1
+          },
+          "detail": "delivery complete"
+        }
+      },
+      "mean_elapsed_sec": 191.34,
+      "max_elapsed_sec": 259.68
+    }
+  }
+}

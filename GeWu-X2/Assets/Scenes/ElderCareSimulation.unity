@@ -6263,6 +6263,11 @@ MonoBehaviour:
   driveStiffness: 80
   driveDamping: 4
   driveForceLimit: 33.5
+  enableClawContactHold: 1
+  contactPreloadDegrees: 4
+  contactTargetSpeedDegrees: 10
+  contactStiffness: 40
+  contactDamping: 6
   enableManualTest: 0
   openRightKey: 111
   closeRightKey: 112
@@ -7047,6 +7052,26 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.3634898, y: 0.3634898, z: 0.55197805}
   m_Center: {x: 0, y: -0.000000059604645, z: 0.27598903}
+--- !u!114 &584903178
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 584903171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b092da50f26c62344833ed4e9005b5c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  obstacleId: laundry_basket_0
+  allowedUnityXRange: {x: -2.25, y: 2.25}
+  allowedUnityZRange: {x: -1.3, y: 1.3}
+  allowYawRotation: 1
+  clearanceRadiusM: 0
+  linkedParts:
+  - {fileID: 1492698134}
+  - {fileID: 1492698133}
 --- !u!1 &585947169
 GameObject:
   m_ObjectHideFlags: 0
@@ -8512,6 +8537,25 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.19601998, y: 0.19601998, z: 0.2850341}
   m_Center: {x: 0, y: -0.000000037252903, z: 0.14251705}
+--- !u!114 &705796441
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 705796434}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b092da50f26c62344833ed4e9005b5c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  obstacleId: trashcan_0
+  allowedUnityXRange: {x: -2.25, y: 2.25}
+  allowedUnityZRange: {x: -1.3, y: 1.3}
+  allowYawRotation: 1
+  clearanceRadiusM: 0
+  linkedParts:
+  - {fileID: 1492698132}
 --- !u!1 &709560679
 GameObject:
   m_ObjectHideFlags: 0
@@ -17159,12 +17203,13 @@ GameObject:
   - component: {fileID: 1359173033}
   - component: {fileID: 1359173032}
   - component: {fileID: 1359173037}
+  - component: {fileID: 1359173038}
   m_Layer: 0
   m_Name: Chair
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
-  m_StaticEditorFlags: 4294967295
+  m_StaticEditorFlags: 0
   m_IsActive: 1
 --- !u!23 &1359173032
 MeshRenderer:
@@ -17253,6 +17298,24 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 0.45353895, y: 0.5, z: 0.5178295}
   m_Center: {x: 0, y: -0.25, z: 0}
+--- !u!114 &1359173038
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1359173031}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b092da50f26c62344833ed4e9005b5c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  obstacleId: chair_0
+  allowedUnityXRange: {x: -2.25, y: 2.25}
+  allowedUnityZRange: {x: -1.3, y: 1.3}
+  allowYawRotation: 1
+  clearanceRadiusM: 0
+  linkedParts: []
 --- !u!1 &1362318079
 GameObject:
   m_ObjectHideFlags: 0
@@ -18780,15 +18843,41 @@ PrefabInstance:
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 584903177}
+    - targetCorrespondingSourceObject: {fileID: 7852472939666434447, guid: 9cec49a2823588c26a08afca5f4f71f5,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 584903178}
     - targetCorrespondingSourceObject: {fileID: -4785869059372489366, guid: 9cec49a2823588c26a08afca5f4f71f5,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 705796440}
+    - targetCorrespondingSourceObject: {fileID: -4785869059372489366, guid: 9cec49a2823588c26a08afca5f4f71f5,
+        type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 705796441}
     - targetCorrespondingSourceObject: {fileID: 7847812095591827904, guid: 9cec49a2823588c26a08afca5f4f71f5,
         type: 3}
       insertIndex: -1
       addedObject: {fileID: 16094948}
   m_SourcePrefab: {fileID: 100100000, guid: 9cec49a2823588c26a08afca5f4f71f5, type: 3}
+--- !u!4 &1492698132 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8514307094175311639, guid: 9cec49a2823588c26a08afca5f4f71f5,
+    type: 3}
+  m_PrefabInstance: {fileID: 1492698131}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1492698133 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -7970449285274787448, guid: 9cec49a2823588c26a08afca5f4f71f5,
+    type: 3}
+  m_PrefabInstance: {fileID: 1492698131}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1492698134 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3421744843422047480, guid: 9cec49a2823588c26a08afca5f4f71f5,
+    type: 3}
+  m_PrefabInstance: {fileID: 1492698131}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1498884662
 GameObject:
   m_ObjectHideFlags: 0
@@ -18915,6 +19004,12 @@ MonoBehaviour:
   gaitStopBlendSeconds: 0.8
   standCommandDeadband: 0.01
   standingJointBlendDegreesPerSecond: 120
+  standingJointDamping: 80
+  parkingPhysicsStepSeconds: 0.005
+  walkingPhysicsStepSeconds: 0.005
+  parkingJointBlendSeconds: 0.6
+  parkingExitBlendSeconds: 0.3
+  parkingKneeBendDegrees: 32
   freezeStationaryRoot: 1
   stableVisualGait: 0
   enableNavigationUprightAssist: 1
@@ -18952,11 +19047,12 @@ MonoBehaviour:
   visualizationTopicName: /unity/obstacle_hits
   frameId: x2_measured/pelvis
   publishFrequency: 10
-  horizontalSamples: 180
+  horizontalSamples: 360
   minimumRange: 0.05
   obstacleRange: 3.5
   clearingRange: 4
   sampleHeightOffsets:
+  - -0.55
   - -0.45
   - 0
   - 0.55
@@ -19002,6 +19098,8 @@ MonoBehaviour:
   angularSpeedMultiplier: 1
   commandTimeoutSeconds: 0.5
   sensorInitializationHoldSeconds: 2
+  fullCycleNavigationStop: 1
+  directionalLateralSupportStop: 1
 --- !u!114 &1498884673
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -19049,9 +19147,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   armCommandTopic: /aima/hal/joint/arm/command
   armStateTopic: /aima/hal/joint/arm/state
+  headStateTopic: /aima/hal/joint/head/state
+  waistStateTopic: /aima/hal/joint/waist/state
+  legStateTopic: /aima/hal/joint/leg/state
   handCommandTopic: /aima/hal/joint/hand/command
   handStateTopic: /aima/hal/joint/hand/state
   publishFrequency: 50
+  headPublishFrequency: 50
   commandTimeoutSeconds: 0.25
   defaultStiffness: 20
   defaultDamping: 2
@@ -19168,6 +19270,7 @@ MonoBehaviour:
   publishCompressedRgb: 1
   publishBootstrapObservations: 1
   asynchronousReadback: 1
+  parallelEncoding: 1
   jpegQuality: 80
 --- !u!114 &1498884680
 MonoBehaviour:
@@ -22164,6 +22267,7 @@ GameObject:
   - component: {fileID: 1718522725}
   - component: {fileID: 1718522724}
   - component: {fileID: 1718522721}
+  - component: {fileID: 1718522726}
   m_Layer: 0
   m_Name: TrashCan (1)
   m_TagString: Untagged
@@ -22257,6 +22361,25 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1718522719}
   m_Mesh: {fileID: -3239436528877195979, guid: 9cec49a2823588c26a08afca5f4f71f5, type: 3}
+--- !u!114 &1718522726
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1718522719}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b092da50f26c62344833ed4e9005b5c8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  obstacleId: trashcan_1
+  allowedUnityXRange: {x: -2.25, y: 2.25}
+  allowedUnityZRange: {x: -1.3, y: 1.3}
+  allowYawRotation: 1
+  clearanceRadiusM: 0
+  linkedParts:
+  - {fileID: 1436983494}
 --- !u!1001 &1724520880
 PrefabInstance:
   m_ObjectHideFlags: 0

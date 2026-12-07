@@ -1,0 +1,140 @@
+{
+  "batch": "20261207_1710_manual-seeds-34-89",
+  "mode": "manual-demo",
+  "test_window_local": {
+    "start": "2026-12-07T17:10:39+08:00",
+    "end": "2026-12-07T17:27:24+08:00"
+  },
+  "seeds": [
+    34,
+    89
+  ],
+  "total_rounds": 3,
+  "passed_rounds": 2,
+  "collision_total": 0,
+  "mean_passed_elapsed_sec": 152.92,
+  "max_passed_elapsed_sec": 163.54,
+  "by_seed": {
+    "34": {
+      "seed": 34,
+      "total": 1,
+      "passed": 1,
+      "obstacle_layout_valid": true,
+      "obstacle_layout_attempts": 1,
+      "obstacle_positions_unity_xz_yaw": {
+        "chair_0": [
+          0.39,
+          -1.06,
+          240.0
+        ],
+        "laundry_basket_0": [
+          0.16,
+          0.99,
+          244.0
+        ],
+        "trashcan_0": [
+          -1.78,
+          -1.01,
+          267.0
+        ],
+        "trashcan_1": [
+          0.79,
+          0.83,
+          242.0
+        ]
+      },
+      "rounds": [
+        {
+          "round": 1,
+          "target": "cup",
+          "passed": true,
+          "elapsed_sec": 142.297,
+          "collision_count": 0,
+          "path_length_m": 16.845,
+          "replan_switches": 1,
+          "replan_counts": {
+            "requested:periodic:": 31,
+            "kept_current:periodic:hysteresis_kept_current": 33,
+            "switched:periodic:lower_obstacle_cost": 1,
+            "blocked_failure:blocked:": 1,
+            "kept_current:periodic:candidate_blocked": 2
+          },
+          "error": null,
+          "detail": "delivery complete"
+        }
+      ],
+      "mean_passed_elapsed_sec": 142.3
+    },
+    "89": {
+      "seed": 89,
+      "total": 2,
+      "passed": 1,
+      "obstacle_layout_valid": true,
+      "obstacle_layout_attempts": 1,
+      "obstacle_positions_unity_xz_yaw": {
+        "chair_0": [
+          0.33,
+          0.69,
+          238.0
+        ],
+        "laundry_basket_0": [
+          0.66,
+          -0.82,
+          56.0
+        ],
+        "trashcan_0": [
+          -1.89,
+          -1.07,
+          124.0
+        ],
+        "trashcan_1": [
+          -0.13,
+          1.16,
+          201.0
+        ]
+      },
+      "rounds": [
+        {
+          "round": 2,
+          "target": "milk",
+          "passed": false,
+          "elapsed_sec": 59.53,
+          "collision_count": 0,
+          "path_length_m": 8.76,
+          "replan_switches": 1,
+          "replan_counts": {
+            "kept_current:periodic:hysteresis_kept_current": 13,
+            "requested:periodic:": 10,
+            "switched:blocked:blocked_detour": 1
+          },
+          "error": "Bounded arrival heading recovery exceeded its time, drift or rotation budget.",
+          "detail": "running"
+        },
+        {
+          "round": 3,
+          "target": "milk",
+          "passed": true,
+          "elapsed_sec": 163.537,
+          "collision_count": 0,
+          "path_length_m": 16.285,
+          "replan_switches": 1,
+          "replan_counts": {
+            "kept_current:periodic:hysteresis_kept_current": 43,
+            "requested:periodic:": 43,
+            "switched:blocked:blocked_detour": 1,
+            "kept_current:periodic:candidate_blocked": 1
+          },
+          "error": null,
+          "detail": "delivery complete"
+        }
+      ],
+      "mean_passed_elapsed_sec": 163.54
+    }
+  },
+  "observations": [
+    "Manual verification batch under the phase2 pure-skeleton static map v2 + dual-trigger dynamic replanning stack; both seed=34 and seed=89 passed the 0.45 m inflated BFS layout check on attempt 1 with 0 collisions across all 3 rounds.",
+    "Round 1 (seed=34, cup) passed in 142.30 s with 1 periodic lower_obstacle_cost replan switch and 1 blocked_failure auto-recovered via ClearEntireCostmap.",
+    "Round 2 (seed=89, milk) failed on outbound table arrival (59.53 s): normal braking tail left a -6.26 deg (-0.1093 rad) yaw recoil (gait_amplitude remained 0.0 after braking, confirming this is not the legacy Unity stop-velocity-cache rebound defect); the triggered bounded arrival heading recovery drifted 12.53 cm (> 12 cm drift budget) and aborted cleanly.",
+    "Round 3 (seed=89, milk retry) passed in 163.54 s with 1 blocked_detour replan switch, single physical stop confirmed at table (-2.95 deg yaw) and bench (+1.08 deg yaw), and 0.4 cm final placement error."
+  ]
+}

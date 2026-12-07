@@ -133,6 +133,34 @@ public class OperatorWebSocketTests
     }
 
     [Test]
+    public void StatusReportsObstacleLayoutValidityAndPositionsWhenCaptured()
+    {
+        var chair = new GameObject("TestChair");
+        try
+        {
+            chair.transform.SetPositionAndRotation(new Vector3(-1.2f, 0.47f, -0.35f), Quaternion.Euler(0f, 180f, 0f));
+            BoxCollider collider = chair.AddComponent<BoxCollider>();
+            collider.size = new Vector3(0.45f, 0.50f, 0.52f);
+            Type movableType = Type.GetType("NavigationSimulation.MovableObstacleItem, Assembly-CSharp", true);
+            Component item = chair.AddComponent(movableType);
+            movableType.GetField("obstacleId").SetValue(item, "chair_test");
+
+            Physics.SyncTransforms();
+            RuntimeType.GetMethod("CaptureMovableObstacles", Private).Invoke(runtime, null);
+            string rawJson = (string)ServerType.GetMethod("HandleCommand")
+                .Invoke(server, new object[] { "{\"command\":\"status\"}" });
+            StringAssert.Contains("\"obstacle_layout_valid\":true", rawJson);
+            StringAssert.Contains("\"obstacle_layout_attempts\":0", rawJson);
+            StringAssert.Contains("\"obstacle_positions_unity\":{", rawJson);
+            StringAssert.Contains("\"chair_test\":[", rawJson);
+        }
+        finally
+        {
+            UnityEngine.Object.DestroyImmediate(chair);
+        }
+    }
+
+    [Test]
     public void PendingPauseCannotResumeAnEpisodeThatFailedWhileStopping()
     {
         SetState("Running");

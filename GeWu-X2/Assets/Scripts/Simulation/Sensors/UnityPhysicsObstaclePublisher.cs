@@ -42,7 +42,7 @@ namespace NavigationSimulation
         [Min(1f)] public float publishFrequency = 10f;
 
         [Header("Planar Proximity Field")]
-        [Range(36, 720)] public int horizontalSamples = 180;
+        [Range(36, 720)] public int horizontalSamples = 360;
         [Min(0.05f)] public float minimumRange = 0.05f;
         [Min(0.1f)] public float obstacleRange = 3.5f;
         [Tooltip(
@@ -52,7 +52,7 @@ namespace NavigationSimulation
         [Tooltip(
             "Ray heights relative to the tracked pelvis. A direction is occupied "
             + "when any height hits a collider.")]
-        public float[] sampleHeightOffsets = { -0.45f, 0f, 0.55f };
+        public float[] sampleHeightOffsets = { -0.55f, -0.45f, 0f, 0.55f };
 
         [Header("Unity Physics")]
         public Transform trackedTransform;

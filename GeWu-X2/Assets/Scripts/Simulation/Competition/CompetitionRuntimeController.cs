@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.IO;
 using System.Text;
 using UnityEngine;
 using X02.Robotics.ROS2ZenohConnector;
@@ -64,6 +65,10 @@ namespace NavigationSimulation
         public bool PauseRequested { get; private set; }
         public bool DeliveryCompleted { get; private set; }
         public bool RequiresPassiveStop { get; private set; }
+        public bool ObstacleLayoutValid { get; private set; } = true;
+        public int ObstacleLayoutAttempts { get; private set; }
+        public IReadOnlyDictionary<string, float[]> ObstaclePositionsUnity =>
+            CopyObstaclePositionsUnity();
         public ElderCareTargetItem ActiveTarget =>
             ActiveTargetIndex >= 0 && ActiveTargetIndex < targets.Count
                 ? targets[ActiveTargetIndex].Target
@@ -102,9 +107,33 @@ namespace NavigationSimulation
             public float MaximumTiltDegrees;
         }
 
+        sealed class LinkedPartSnapshot
+        {
+            public Transform Transform;
+            public Vector3 BaseWorldOffset;
+            public Quaternion BaseRotation;
+        }
+
+        sealed class MovableObstacleSnapshot
+        {
+            public MovableObstacleItem Item;
+            public string Id;
+            public Vector3 BasePosition;
+            public Quaternion BaseRotation;
+            public float BaseYawDegrees;
+            public ObstacleLayoutPlanner.ObstacleSpec Spec;
+            public LinkedPartSnapshot[] LinkedParts;
+            public Vector3 Position;
+            public float YawDegrees;
+        }
+
         readonly List<TargetSnapshot> targets = new List<TargetSnapshot>();
+        readonly List<MovableObstacleSnapshot> movableObstacles = new List<MovableObstacleSnapshot>();
+        ObstacleLayoutPlanner.GridMap? cachedSkeletonGrid;
+        bool skeletonGridLoadAttempted;
         ROSConnection ros;
         AimdkLocalizationPublisher localization;
+        AimdkMapServer mapServer;
         X02LocomotionAgent agent;
         OmniHandGripperController grippers;
         Ros2VelocityCommandSubscriber velocityController;
@@ -176,6 +205,7 @@ namespace NavigationSimulation
         void Awake()
         {
             localization = GetComponent<AimdkLocalizationPublisher>();
+            mapServer = GetComponent<AimdkMapServer>();
             DisableManualGripperInput();
             agent = GetComponentInChildren<X02LocomotionAgent>(true);
             grippers = FindFirstObjectByType<OmniHandGripperController>();
@@ -225,6 +255,7 @@ namespace NavigationSimulation
             UpstreamTestScene.InstallSupports();
             EnsureDeliverySupportThickness();
             CaptureTargets();
+            CaptureMovableObstacles();
             if (armHandController == null)
                 armHandController = GetComponent<AimdkArmHandController>();
             foreach (ElderCareZoneMarker marker in FindObjectsByType<ElderCareZoneMarker>(
@@ -698,6 +729,253 @@ namespace NavigationSimulation
                     InitialBottom = bounds.min.y
                 });
             }
+        }
+
+        void CaptureMovableObstacles()
+        {
+            movableObstacles.Clear();
+            MovableObstacleItem[] found = FindObjectsByType<MovableObstacleItem>(
+                FindObjectsInactive.Exclude, FindObjectsSortMode.None);
+            Array.Sort(found, (left, right) =>
+                string.CompareOrdinal(left.EffectiveId, right.EffectiveId));
+
+            var usedIds = new HashSet<string>(StringComparer.Ordinal);
+            foreach (MovableObstacleItem obstacle in found)
+            {
+                if (obstacle == null)
+                    continue;
+                string id = obstacle.EffectiveId;
+                if (!usedIds.Add(id))
+                {
+                    int suffix = 1;
+                    while (!usedIds.Add($"{id}_{suffix}"))
+                        suffix++;
+                    id = $"{id}_{suffix}";
+                }
+
+                Vector3 basePosition = obstacle.transform.position;
+                Quaternion baseRotation = obstacle.transform.rotation;
+                float baseYawDegrees = Mathf.Repeat(obstacle.transform.eulerAngles.y, 360f);
+                obstacle.ComputeFootprint(
+                    out Vector2 centerOffset,
+                    out Vector2 halfExtents,
+                    out float baseBoxYawRad,
+                    out float clearanceRadius);
+
+                List<Transform> linkedRoots = obstacle.CollectRigidLinkedRoots();
+                var linkedSnapshots = new LinkedPartSnapshot[linkedRoots.Count];
+                for (int i = 0; i < linkedRoots.Count; i++)
+                {
+                    Transform part = linkedRoots[i];
+                    linkedSnapshots[i] = new LinkedPartSnapshot
+                    {
+                        Transform = part,
+                        BaseWorldOffset = part.position - basePosition,
+                        BaseRotation = part.rotation
+                    };
+                }
+
+                movableObstacles.Add(new MovableObstacleSnapshot
+                {
+                    Item = obstacle,
+                    Id = id,
+                    BasePosition = basePosition,
+                    BaseRotation = baseRotation,
+                    BaseYawDegrees = baseYawDegrees,
+                    Spec = new ObstacleLayoutPlanner.ObstacleSpec(
+                        id,
+                        basePosition,
+                        halfExtents,
+                        obstacle.allowedUnityXRange,
+                        obstacle.allowedUnityZRange,
+                        obstacle.allowYawRotation,
+                        clearanceRadius,
+                        centerOffset,
+                        baseBoxYawRad),
+                    LinkedParts = linkedSnapshots,
+                    Position = basePosition,
+                    YawDegrees = baseYawDegrees
+                });
+            }
+            ObstacleLayoutValid = true;
+            ObstacleLayoutAttempts = 0;
+        }
+
+        public Dictionary<string, float[]> CopyObstaclePositionsUnity()
+        {
+            var result = new Dictionary<string, float[]>(movableObstacles.Count, StringComparer.Ordinal);
+            for (int i = 0; i < movableObstacles.Count; i++)
+            {
+                MovableObstacleSnapshot snapshot = movableObstacles[i];
+                if (snapshot.Item == null)
+                    continue;
+                Vector3 position = snapshot.Item.transform.position;
+                result[snapshot.Id] = new[]
+                {
+                    position.x,
+                    position.y,
+                    position.z,
+                    snapshot.YawDegrees
+                };
+            }
+            return result;
+        }
+
+        bool TryResolveStaticSkeletonGrid(out ObstacleLayoutPlanner.GridMap grid)
+        {
+            if (cachedSkeletonGrid.HasValue)
+            {
+                grid = cachedSkeletonGrid.Value;
+                return true;
+            }
+
+            StoredMap map = localization?.ActiveMap;
+            if (map == null)
+            {
+                if (mapServer == null)
+                    mapServer = GetComponent<AimdkMapServer>();
+                map = mapServer?.Catalog?.FindByName("eldercare");
+            }
+            if (map == null && !skeletonGridLoadAttempted)
+            {
+                skeletonGridLoadAttempted = true;
+                string directory = Path.Combine(Application.streamingAssetsPath, "AimdkMaps");
+                if (Directory.Exists(directory))
+                {
+                    try
+                    {
+                        map = new StoredMapCatalog(directory).FindByName("eldercare");
+                    }
+                    catch (Exception error) when (error is InvalidDataException ||
+                        error is IOException || error is ArgumentException ||
+                        error is UnauthorizedAccessException ||
+                        error is System.Security.SecurityException)
+                    {
+                        Debug.LogWarning(
+                            $"[ObstacleLayout] Failed to load static map catalog: {error.Message}",
+                            this);
+                    }
+                }
+            }
+
+            if (map == null)
+            {
+                grid = default;
+                return false;
+            }
+
+            cachedSkeletonGrid = ObstacleLayoutPlanner.GridMap.FromStoredMap(map);
+            grid = cachedSkeletonGrid.Value;
+            return true;
+        }
+
+        void ApplySeededObstacleLayout()
+        {
+            if (movableObstacles.Count == 0)
+            {
+                ObstacleLayoutValid = true;
+                ObstacleLayoutAttempts = 0;
+                return;
+            }
+
+            if (Seed == 42u)
+            {
+                RestoreBaselineObstacles();
+                ObstacleLayoutValid = true;
+                ObstacleLayoutAttempts = 0;
+                Debug.Log(
+                    $"[ObstacleLayout] seed=42 baseline restored ({movableObstacles.Count} movable obstacles).",
+                    this);
+                return;
+            }
+
+            if (!TryResolveStaticSkeletonGrid(out ObstacleLayoutPlanner.GridMap skeletonGrid))
+            {
+                RestoreBaselineObstacles();
+                ObstacleLayoutValid = false;
+                ObstacleLayoutAttempts = 0;
+                Debug.LogWarning(
+                    $"[ObstacleLayout] seed={Seed} kept baseline: static skeleton map is unavailable.",
+                    this);
+                return;
+            }
+
+            var specs = new ObstacleLayoutPlanner.ObstacleSpec[movableObstacles.Count];
+            for (int i = 0; i < movableObstacles.Count; i++)
+                specs[i] = movableObstacles[i].Spec;
+
+            Vector3 startUnity = agent != null ? agent.StandingResetPosition : initialAgentPosition;
+            ObstacleLayoutPlanner.KeyPoint[] keyPoints =
+                ObstacleLayoutPlanner.DefaultElderCareKeyPoints(startUnity);
+            ObstacleLayoutPlanner.LayoutResult layout =
+                ObstacleLayoutPlanner.Plan(skeletonGrid, specs, keyPoints, Seed);
+
+            ObstacleLayoutValid = layout.Valid;
+            ObstacleLayoutAttempts = layout.AttemptCount;
+            if (!layout.Valid)
+            {
+                RestoreBaselineObstacles();
+                Debug.LogWarning(
+                    $"[ObstacleLayout] seed={Seed} rejected after {layout.AttemptCount} attempts " +
+                    $"({layout.FailureReason}); reverted to baseline.",
+                    this);
+                return;
+            }
+
+            StringBuilder summary = new StringBuilder();
+            summary.Append(
+                $"[ObstacleLayout] seed={Seed} valid=True attempts={layout.AttemptCount} ");
+            for (int i = 0; i < movableObstacles.Count; i++)
+            {
+                MovableObstacleSnapshot snapshot = movableObstacles[i];
+                ObstacleLayoutPlanner.ObstaclePlacement placement = layout.Placements[i];
+                ApplyObstaclePose(snapshot, placement.PositionUnity, placement.DeltaYawDegrees);
+                if (i > 0) summary.Append(", ");
+                summary.Append(string.Format(
+                    CultureInfo.InvariantCulture,
+                    "{0}=({1:F2},{2:F2},yaw={3:F0}deg,d={4:F2}m)",
+                    snapshot.Id,
+                    snapshot.Position.x,
+                    snapshot.Position.z,
+                    snapshot.YawDegrees,
+                    placement.MovedDistanceM));
+            }
+            Debug.Log(summary.ToString(), this);
+        }
+
+        void RestoreBaselineObstacles()
+        {
+            for (int i = 0; i < movableObstacles.Count; i++)
+            {
+                MovableObstacleSnapshot snapshot = movableObstacles[i];
+                ApplyObstaclePose(snapshot, snapshot.BasePosition, 0f);
+            }
+        }
+
+        static void ApplyObstaclePose(
+            MovableObstacleSnapshot snapshot,
+            Vector3 targetPosition,
+            float deltaYawDegrees)
+        {
+            if (snapshot.Item == null)
+                return;
+            Quaternion deltaRotation = Quaternion.AngleAxis(deltaYawDegrees, Vector3.up);
+            snapshot.Item.transform.SetPositionAndRotation(
+                targetPosition, deltaRotation * snapshot.BaseRotation);
+            if (snapshot.LinkedParts != null)
+            {
+                for (int i = 0; i < snapshot.LinkedParts.Length; i++)
+                {
+                    LinkedPartSnapshot part = snapshot.LinkedParts[i];
+                    if (part.Transform == null)
+                        continue;
+                    part.Transform.SetPositionAndRotation(
+                        targetPosition + deltaRotation * part.BaseWorldOffset,
+                        deltaRotation * part.BaseRotation);
+                }
+            }
+            snapshot.Position = targetPosition;
+            snapshot.YawDegrees = Mathf.Repeat(snapshot.BaseYawDegrees + deltaYawDegrees, 360f);
         }
 
         void EvaluateJudge()
@@ -1174,6 +1452,7 @@ namespace NavigationSimulation
                 snapshot.Body.angularVelocity = Vector3.zero;
                 snapshot.Body.Sleep();
             }
+            ApplySeededObstacleLayout();
             Physics.SyncTransforms();
         }
 

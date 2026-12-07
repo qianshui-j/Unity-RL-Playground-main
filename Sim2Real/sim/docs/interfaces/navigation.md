@@ -124,6 +124,8 @@ Nav2 允许在目标 0.50 m 范围内寻找路径终点；连续末段可接纳�
 路径跟随保持正常通道。停止后仍核验实际位姿和物理停稳，不放宽停车容差。
 该参数在通用执行器中默认关闭，位于递送包 `config/navigation/override.yaml`。
 
+巡航段（`TARGET`/`TRANSIT`）支持双触发异步路径重规划（`path_replan_enabled`，默认 `true`），订阅 `/global_costmap/costmap`（`nav2.yaml` 已将 `global_costmap` 更新与发布频率设为 5 Hz）：周期触发默认 `path_replan_interval_sec=1.5`（后台异步不停车），前方阻挡触发前视 `path_replan_obstacle_lookahead=1.8` m、致命阈值 `path_replan_lethal_cost=253`（忽略目标 0.45 m 内桌沿射线抖动；触发时先发零速制动再异步绕行）。起步转身、连续桌前到达、精停区、倒车起步及剩余距离小于 `path_replan_min_remaining_distance=0.75` m 时门控禁止切路径；切换采用滞回规则（`path_replan_improvement_margin=0.15`）防振荡，阻挡重规划失败触发一次 `ClearEntireCostmap` 恢复，连续失败 `path_replan_max_consecutive_failures=3` 次返回 `NavigationStatus.FAILED`。`diagnostics.path_replan` 实时输出 `phase`、`trigger`、`reason`、`blocked_distance_m` 与 `waypoint_count`。
+
 ## 地图重生成
 
 修改固定场景碰撞体后，通过 Unity 菜单 `Robotics > Navigation 2 > Export static Nav2 map`，或执行：
@@ -134,4 +136,4 @@ Nav2 允许在目标 0.50 m 范围内寻找路径终点；连续末段可接纳�
   -logFile /tmp/x02-map-export.log
 ```
 
-地图导出到 `example/ros2_ws/src/eldercare_delivery/maps/eldercare_static/`，构建后随ROS包安装，分辨率为 0.05 m/cell；可移动任务物体通过 `/unity/obstacles` 进入运行时 costmap。当前工作区已包含导出地图，也可重新导出后构建或通过`map:=...`指定地图。
+地图导出到 `example/ros2_ws/src/eldercare_delivery/maps/eldercare_static/`，构建后随ROS包安装，分辨率为 0.05 m/cell；默认排除挂载 `MovableObstacleItem` 的可移动家具及其联动部件（批处理可传 `-nav2IncludeMovableObstacles` 临时包含），可移动家具与任务物体通过 `/unity/obstacles` 进入运行时 costmap。当前工作区已包含导出地图，也可重新导出后构建或通过`map:=...`指定地图。

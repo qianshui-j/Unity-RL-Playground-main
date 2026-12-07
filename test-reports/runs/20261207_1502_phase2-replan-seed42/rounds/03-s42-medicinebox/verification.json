@@ -1,0 +1,96 @@
+{
+  "round": 3,
+  "target": "medicinebox",
+  "target_index": 2,
+  "episode": 3,
+  "seed": 42,
+  "obstacle_layout_valid": true,
+  "obstacle_layout_attempts": 0,
+  "obstacle_positions_unity": {
+    "chair_0": [
+      -1.179,
+      0.470000267,
+      -0.367,
+      180
+    ],
+    "laundry_basket_0": [
+      0.331999958,
+      0.018,
+      -1.152,
+      230.531311
+    ],
+    "trashcan_0": [
+      -0.08700001,
+      0.006,
+      0.017,
+      122.59272
+    ],
+    "trashcan_1": [
+      1.286,
+      0.006,
+      -0.347,
+      122.59272
+    ]
+  },
+  "target_position_unity": [
+    1.884925,
+    0.7782999,
+    -0.423
+  ],
+  "passed": true,
+  "elapsed_sec": 259.682,
+  "wall_seconds": 260.65,
+  "unity_state": "stopped",
+  "unity_delivery_completed": true,
+  "ros_passed": true,
+  "full_task_evaluated": true,
+  "collision_count": 0,
+  "path_length_m": 21.257,
+  "replan_stats": {
+    "counts": {
+      "kept_current:periodic:hysteresis_kept_current": 82,
+      "requested:periodic:": 87,
+      "switched:blocked:blocked_detour": 4,
+      "kept_current:periodic:candidate_blocked": 9
+    },
+    "switch_count": 4,
+    "switches": [
+      {
+        "req": 627099,
+        "t": 23575.5,
+        "trigger": "blocked",
+        "reason": "blocked_detour",
+        "blocked_dist": 0.5951385560867936,
+        "waypoints": 170
+      },
+      {
+        "req": 627099,
+        "t": 23575.7,
+        "trigger": "blocked",
+        "reason": "blocked_detour",
+        "blocked_dist": 0,
+        "waypoints": 172
+      },
+      {
+        "req": 627101,
+        "t": 23728.69,
+        "trigger": "blocked",
+        "reason": "blocked_detour",
+        "blocked_dist": 0.9566766103640016,
+        "waypoints": 106
+      },
+      {
+        "req": 627101,
+        "t": 23732.7,
+        "trigger": "blocked",
+        "reason": "blocked_detour",
+        "blocked_dist": 0.8948765294120494,
+        "waypoints": 86
+      }
+    ],
+    "blocked_failures": []
+  },
+  "report_path": "/home/ubuntu-22/x02-sim/validation/20261207_1502_phase2-replan-seed42/20261207_151054_776539_medicinebox/result.json",
+  "error": null,
+  "detail": "delivery complete"
+}

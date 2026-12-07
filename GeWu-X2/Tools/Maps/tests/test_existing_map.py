@@ -11,8 +11,8 @@ import zlib
 
 TOOLS = Path(__file__).resolve().parents[1]
 REPOSITORY = TOOLS.parents[2]
-SOURCE = REPOSITORY / "example/ros2_ws/src/eldercare_delivery/maps/eldercare_static"
-PACKAGED = REPOSITORY / "unity/Assets/StreamingAssets/AimdkMaps"
+SOURCE = REPOSITORY / "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/maps/eldercare_static"
+PACKAGED = REPOSITORY / "GeWu-X2/Assets/StreamingAssets/AimdkMaps"
 spec = importlib.util.spec_from_file_location("existing_map_importer", TOOLS / "import_existing_map.py")
 importer = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(importer)
@@ -55,7 +55,7 @@ class ExistingMapTests(unittest.TestCase):
     def test_import_is_reproducible_and_preserves_metadata(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             output = Path(directory)
-            importer.import_map(SOURCE, output, 1, 1)
+            importer.import_map(SOURCE, output, 1, 2)
             for name in ("eldercare.json", "eldercare.png", "grid_map_info.txt"):
                 self.assertEqual((output / name).read_bytes(), (PACKAGED / name).read_bytes())
         definition = json.loads((PACKAGED / "eldercare.json").read_text(encoding="utf-8"))

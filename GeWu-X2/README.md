@@ -1,6 +1,6 @@
 # Unity仿真工程
 
-Unity 2022.3.62f3（`96770f904ca7`）负责场景、物理、传感器、步态与夹爪执行、操作界面和练习评分。导航、抓取规划和递送完成由外部 ROS 2 Humble 负责。在 Unity Hub 中添加本目录。首次构建地图、ROS 工作空间和 Player 见仓库根目录的 [运行指南](../docs/getting-started.md)。
+Unity 2022.3.62f3（`96770f904ca7`，中国版对应 `2022.3.62f3c1`）负责场景、物理、传感器、步态与夹爪执行、可移动家具随机布局（BFS 可达性预检）、操作界面和练习评分。导航、抓取规划和递送完成由外部 ROS 2 Humble 负责。在 Unity Hub 中添加本目录。Linux 首次构建与运行见 [运行指南](../Sim2Real/sim/docs/getting-started.md)，Windows + WSL2 完整配置与独立构建见根目录 [环境配置指南.md](../环境配置指南.md)。
 
 ## 使用流程
 
@@ -36,7 +36,7 @@ PYTHONPATH="$PWD/example/ros2_ws/src/eldercare_delivery${PYTHONPATH:+:$PYTHONPAT
 bash example/ros2_humble.bash exec ros2 launch eldercare_delivery delivery.launch.py
 ```
 
-然后在 Unity 界面选择物品和种子，点击 **开始任务**。任务只能从界面或默认端口 **8765** 的 WebSocket 提交。正式回合时限为 **300 秒**。递送完成后显示 **递送完成**；下一轮先点 **终止并重置**，回到 Ready 再开始。
+然后在 Unity 界面选择物品和种子，点击 **开始任务**。种子 `42` 保持标定目标摆放与家具原位基线；其他种子按确定性哈希同时微调目标位置（每轴 ≤ 4 cm）并重排可行走区 4 组可移动家具（`MovableObstacleItem` + `ObstacleLayoutPlanner`，内置 0.45 m 膨胀全图 BFS 可达性预检，在 Ready 态修改种子并回车即可实时预览）。任务只能从界面或默认端口 **8765** 的 WebSocket 提交（Windows 独立 Player 推荐使用 `--operator-port 18765`）。正式回合时限为 **300 秒**。递送完成后显示 **递送完成**；下一轮先点 **终止并重置**，回到 Ready 再开始。
 
 常用快捷键：F1 连接设置，F2 侧栏，F3 事件记录，F5–F8 四种视角。F7 为俯视全场，再按一次重置手动旋转、平移和缩放。Esc 关闭设置。
 
@@ -128,6 +128,6 @@ Player 以轻量 `Assets/Scenes/SimulationStartup.unity` 作为首场景，
 操作图标统一来自Lucide，离线图集为`Assets/Resources/OperatorUi/LucideAtlas.png`；
 原始SVG、版本清单及生成说明见`Tools/Presentation/README.md`。
 
-地图导出方法为 `NavigationSimulation.UnityNav2MapExporter.ExportElderCareBatch`，输出到 `../example/ros2_ws/src/eldercare_delivery/maps/eldercare_static/`。消息生成读取 `../example/ros2_ws/src/aimdk_msgs/`；几何导出写入当前工作空间的机器人模型配置包，并读取唯一正式SDK的URDF。
+地图导出方法为 `NavigationSimulation.UnityNav2MapExporter.ExportElderCareBatch`，默认排除挂载 `MovableObstacleItem` 的可移动家具，导出纯骨架静态图（version 2）至 `../Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/maps/eldercare_static/`（并同步更新 `Assets/StreamingAssets/AimdkMaps/`；可移动家具运行时通过 `/unity/obstacles` 注入 5 Hz 动态 costmap）。消息生成读取 `../Sim2Real/sim/example/ros2_ws/src/aimdk_msgs/`；几何导出写入当前工作空间的机器人模型配置包，并读取唯一正式SDK的URDF。
 
 构建和运行Unity本身不需要源码位置中的ROS包；编辑器的消息、几何、地图协作工具需要同级ROS源码。完整护理任务需要外部ROS服务。

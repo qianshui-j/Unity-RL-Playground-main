@@ -15,9 +15,15 @@ namespace NavigationSimulation
         public void OnProcessScene(Scene scene, BuildReport report)
         {
             foreach (GameObject root in scene.GetRootGameObjects())
-            foreach (ElderCareTargetItem target in root.GetComponentsInChildren<ElderCareTargetItem>(true))
-            foreach (Transform part in target.GetComponentsInChildren<Transform>(true))
-                GameObjectUtility.SetStaticEditorFlags(part.gameObject, 0);
+            {
+                foreach (ElderCareTargetItem target in root.GetComponentsInChildren<ElderCareTargetItem>(true))
+                foreach (Transform part in target.GetComponentsInChildren<Transform>(true))
+                    GameObjectUtility.SetStaticEditorFlags(part.gameObject, 0);
+
+                foreach (MovableObstacleItem obstacle in root.GetComponentsInChildren<MovableObstacleItem>(true))
+                foreach (Transform part in obstacle.CollectHierarchyTransforms())
+                    GameObjectUtility.SetStaticEditorFlags(part.gameObject, 0);
+            }
         }
     }
 }

@@ -16,9 +16,11 @@ Player 默认监听 `ws://127.0.0.1:8765/operator/`。通过
 ```
 
 响应包含 `id`、`success`、`message`、`episode_id`、`state`、
-`target_index`、`seed`、`pause_requested`、`delivery_completed` 和 `elapsed_sec`。
+`target_index`、`seed`、`pause_requested`、`delivery_completed`、`elapsed_sec`、
+`obstacle_layout_valid` 和 `obstacle_layout_attempts`。
 选中目标时还包含 `target_position_unity`（Unity 世界坐标的 x、y、z），
-可用于核对种子对应的实际摆放。
+存在可移动家具时还包含 `obstacle_positions_unity`（按家具 `obstacleId` 映射当前 `[x, y, z, yaw_deg]`），
+可用于在开跑前核对种子对应的实际摆放与全图可达性预检结果。
 所有修改请求必须携带当前 `episode_id`，
 旧回合命令会被拒绝。请求按 Unity 主线程顺序执行。
 
@@ -43,8 +45,12 @@ Player 默认监听 `ws://127.0.0.1:8765/operator/`。通过
 目标顺序为水杯、药瓶、药盒、牛奶。无效 JSON、未知命令、非法参数、
 状态不允许或回合号不匹配时返回 `success:false`。
 `reset` 成功表示已接受复位；必须查询到新回合的 `ready` 后才能开始。
-种子 42 保留既有标定摆放；其他种子对各物品产生可复现的水平位移，
-每个轴最多 4 cm，并限制在工作台可支撑范围内。外部命令改变种子后，本地面板会同步显示当前种子。
+种子 42 保留既有标定摆放与家具基线位置；其他种子对各物品产生可复现的水平位移，
+每个轴最多 4 cm 并限制在工作台可支撑范围内，同时按确定性哈希重排可行走区的可移动家具
+（`chair_0`、`trashcan_0`、`trashcan_1`、`laundry_basket_0`），并在静态骨架栅格上以
+0.45 m 保守膨胀半径完成全图 BFS 可达性预检（最多 64 次重采样，全部失败时回退基线并将
+`obstacle_layout_valid` 置为 `false`）。外部命令改变种子后，本地面板会同步显示当前种子；
+在本地面板 `Ready` 状态下修改种子并回车也会立即触发 `set_seed` 预览布局。
 
 ROS 递送协调器通过新鲜、同一会话和回合的 Unity 状态启动算法，每个回合只执行一次。
 算法结果保存在 ROS 的结果文件中，不反向控制 Unity 的暂停、重置或界面。

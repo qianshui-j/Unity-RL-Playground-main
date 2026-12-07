@@ -99,10 +99,175 @@ namespace NavigationSimulation
             Debug.Log("Installed solver-free ElderCare competition runtime.");
         }
 
+        static string ResolveRobotUrdfPath()
+        {
+            string[] candidates =
+            {
+                Path.GetFullPath(Path.Combine(Application.dataPath,
+                    "../../example/ros2_ws/src/x2_grasp/urdf/x2_ultra_plus_omnipicker_omnipicker.urdf")),
+                Path.GetFullPath(Path.Combine(Application.dataPath,
+                    "../../Sim2Real/sim/example/ros2_ws/src/x2_grasp/urdf/x2_ultra_plus_omnipicker_omnipicker.urdf")),
+            };
+            foreach (string candidate in candidates)
+            {
+                if (File.Exists(candidate))
+                    return candidate;
+            }
+            return candidates[0];
+        }
+
+        [MenuItem("Robotics/Competition/Configure movable obstacles")]
+        public static void ConfigureMovableObstacles()
+        {
+            var scene = EditorSceneManager.OpenScene(ScenePath, OpenSceneMode.Single);
+            GameObject chair = FindSceneObjectByName(scene, "Chair");
+            GameObject canRoot = FindSceneObjectByName(scene, "can");
+            if (chair == null)
+                throw new InvalidOperationException("Scene is missing Chair.");
+            if (canRoot == null)
+                throw new InvalidOperationException("Scene is missing can (LaundryBin.fbx).");
+
+            Debug.Log($"[ConfigureMovableObstacles] Inspecting children of 'can' at {canRoot.transform.position}:");
+            for (int i = 0; i < canRoot.transform.childCount; i++)
+            {
+                Transform child = canRoot.transform.GetChild(i);
+                Collider[] cols = child.GetComponentsInChildren<Collider>(true);
+                Renderer[] rends = child.GetComponentsInChildren<Renderer>(true);
+                StaticEditorFlags flags = GameObjectUtility.GetStaticEditorFlags(child.gameObject);
+                Debug.Log(
+                    $"  can[{i}] name='{child.name}' active={child.gameObject.activeInHierarchy} " +
+                    $"worldPos={child.position} localPos={child.localPosition} " +
+                    $"staticFlags={flags} colliders={cols.Length} renderers={rends.Length}");
+            }
+
+            GameObject chair1 = FindSceneObjectByName(scene, "Chair (1)");
+            if (chair1 != null)
+            {
+                MovableObstacleItem stray = chair1.GetComponent<MovableObstacleItem>();
+                if (stray != null)
+                    UnityEngine.Object.DestroyImmediate(stray);
+                Debug.Log(
+                    $"[ConfigureMovableObstacles] Kept 'Chair (1)' fixed beneath santa at {chair1.transform.position}.");
+            }
+
+            ConfigureObstacleAssembly(
+                chair,
+                "chair_0",
+                new Vector2(-2.25f, 2.25f),
+                new Vector2(-1.30f, 1.30f),
+                true);
+
+            Transform trashCan = FindDirectChild(canRoot.transform, "TrashCan");
+            Transform trashCanLid = FindDirectChild(canRoot.transform, "3");
+            ConfigureObstacleAssembly(
+                trashCan.gameObject,
+                "trashcan_0",
+                new Vector2(-2.25f, 2.25f),
+                new Vector2(-1.30f, 1.30f),
+                true,
+                trashCanLid);
+
+            Transform trashCan1 = FindDirectChild(canRoot.transform, "TrashCan (1)");
+            Transform trashCan1Lid = FindDirectChild(canRoot.transform, "3 (1)");
+            ConfigureObstacleAssembly(
+                trashCan1.gameObject,
+                "trashcan_1",
+                new Vector2(-2.25f, 2.25f),
+                new Vector2(-1.30f, 1.30f),
+                true,
+                trashCan1Lid);
+
+            Transform laundryBasket = FindDirectChild(canRoot.transform, "LaundryBasket");
+            Transform basketPart0 = FindDirectChild(canRoot.transform, "0");
+            Transform basketPart1 = FindDirectChild(canRoot.transform, "1");
+            ConfigureObstacleAssembly(
+                laundryBasket.gameObject,
+                "laundry_basket_0",
+                new Vector2(-2.25f, 2.25f),
+                new Vector2(-1.30f, 1.30f),
+                true,
+                basketPart0,
+                basketPart1);
+
+            UnityPhysicsObstaclePublisher obstaclePublisher =
+                UnityEngine.Object.FindObjectOfType<UnityPhysicsObstaclePublisher>(true);
+            if (obstaclePublisher == null)
+                throw new InvalidOperationException("Scene is missing UnityPhysicsObstaclePublisher.");
+            obstaclePublisher.horizontalSamples = 360;
+            obstaclePublisher.sampleHeightOffsets = new[] { -0.55f, -0.45f, 0f, 0.55f };
+            EditorUtility.SetDirty(obstaclePublisher);
+
+            EditorSceneManager.MarkSceneDirty(scene);
+            if (!EditorSceneManager.SaveScene(scene))
+                throw new InvalidOperationException("Could not save ElderCareSimulation.unity.");
+            Debug.Log("[ConfigureMovableObstacles] Configured 4 movable obstacle assemblies and upgraded raycast publisher.");
+        }
+
+        static void ConfigureObstacleAssembly(
+            GameObject root,
+            string id,
+            Vector2 xRange,
+            Vector2 zRange,
+            bool allowYaw,
+            params Transform[] linkedParts)
+        {
+            MovableObstacleItem item = GetOrAdd<MovableObstacleItem>(root);
+            item.obstacleId = id;
+            item.allowedUnityXRange = xRange;
+            item.allowedUnityZRange = zRange;
+            item.allowYawRotation = allowYaw;
+            item.clearanceRadiusM = 0f;
+            item.linkedParts = linkedParts ?? Array.Empty<Transform>();
+
+            foreach (Transform part in item.CollectHierarchyTransforms())
+            {
+                GameObjectUtility.SetStaticEditorFlags(part.gameObject, 0);
+                EditorUtility.SetDirty(part.gameObject);
+            }
+            EditorUtility.SetDirty(item);
+
+            Physics.SyncTransforms();
+            item.ComputeFootprint(
+                out Vector2 centerOffset,
+                out Vector2 halfExtents,
+                out float baseBoxYawRad,
+                out float clearanceRadius);
+            Debug.Log(
+                $"[ConfigureMovableObstacles] {id} ({root.name}): pos={root.transform.position}, " +
+                $"linked=[{string.Join(", ", Array.ConvertAll(item.linkedParts, p => p != null ? p.name : "null"))}], " +
+                $"centerOffset={centerOffset}, halfExtents={halfExtents}, " +
+                $"baseBoxYawDeg={baseBoxYawRad * Mathf.Rad2Deg:F1}, clearanceRadius={clearanceRadius:F3} m");
+        }
+
+        static GameObject FindSceneObjectByName(UnityEngine.SceneManagement.Scene scene, string name)
+        {
+            foreach (GameObject root in scene.GetRootGameObjects())
+            {
+                if (string.Equals(root.name, name, StringComparison.Ordinal))
+                    return root;
+                foreach (Transform child in root.GetComponentsInChildren<Transform>(true))
+                {
+                    if (string.Equals(child.name, name, StringComparison.Ordinal))
+                        return child.gameObject;
+                }
+            }
+            return null;
+        }
+
+        static Transform FindDirectChild(Transform parent, string name)
+        {
+            for (int i = 0; i < parent.childCount; i++)
+            {
+                Transform child = parent.GetChild(i);
+                if (string.Equals(child.name, name, StringComparison.Ordinal))
+                    return child;
+            }
+            throw new InvalidOperationException($"Parent '{parent.name}' has no direct child named '{name}'.");
+        }
+
         static void RemoveMasslessHeadFrameBodies(GameObject root)
         {
-            string source = Path.GetFullPath(Path.Combine(Application.dataPath,
-                "../../example/ros2_ws/src/x2_grasp/urdf/x2_ultra_plus_omnipicker_omnipicker.urdf"));
+            string source = ResolveRobotUrdfPath();
             XDocument description = XDocument.Load(source);
             int removed = 0;
             foreach (string name in new[]
@@ -184,6 +349,16 @@ namespace NavigationSimulation
             CompetitionRuntimeController runtime = RequireSingle<CompetitionRuntimeController>();
             if (runtime.deliveryCenter == null)
                 throw new InvalidOperationException("Competition delivery plane is not configured.");
+            foreach (MovableObstacleItem obstacle in UnityEngine.Object.FindObjectsOfType<MovableObstacleItem>(true))
+            {
+                foreach (Transform part in obstacle.CollectHierarchyTransforms())
+                {
+                    StaticEditorFlags flags = GameObjectUtility.GetStaticEditorFlags(part.gameObject);
+                    if ((flags & StaticEditorFlags.BatchingStatic) != 0)
+                        throw new InvalidOperationException(
+                            $"Movable obstacle part '{GetHierarchyPath(part)}' still has BatchingStatic enabled.");
+                }
+            }
             Debug.Log("Validated solver-free ElderCare competition runtime.");
         }
 
@@ -257,8 +432,7 @@ namespace NavigationSimulation
 
         static void ValidateBaseLinkJoint()
         {
-            string source = Path.GetFullPath(Path.Combine(Application.dataPath,
-                "../../example/ros2_ws/src/x2_grasp/urdf/x2_ultra_plus_omnipicker_omnipicker.urdf"));
+            string source = ResolveRobotUrdfPath();
             XElement joint = XDocument.Load(source).Root.Elements("joint").Single(
                 element => (string)element.Attribute("name") == "base_link_joint");
             bool Zero(string text) => text != null && text.Split(

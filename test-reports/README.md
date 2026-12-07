@@ -14,10 +14,11 @@
 |---|---|---|---|
 | 2026-12-06 | [Unity 停步速度缓存缺陷修复前后分析](reports/20261206_stop-velocity-cache-fix.md) | 停步修复前 51 轮 vs 修复后 8 轮 | 通过率从 **62.0%（31/50；含额外 1 轮为 31/51，60.8%）** 提升至 **87.5%（7/8）**，16/16 次主停靠零回弹；剩余关注点为 10g 药瓶抓取对中容差与药盒搬运耗时 |
 | 2026-12-07 | [种子摆放修复与四场景 24 轮回归](reports/20261207_seed-placement-regression.md) | 种子 42 基线 12 轮；种子 7、123 各 12 轮 | 修复种子显示与目标摆放未生效的问题；两个新增种子四场景各 3 轮，**24/24** 通过，实际摆放坐标逐轮核对 |
+| 2026-12-07 | [可移动家具布局泛化与双触发动态重规划回归](reports/20261207_dynamic-obstacles-and-replanning.md) | 种子 42 去烘焙基线 4 轮；种子 7、123、2026 新布局 12 轮 | 移除 313 个静态幽灵障碍格，接入全图 0.45 m 膨胀 BFS 布局预检与 ROS 双触发异步重规划；合计 **15/16（93.75%）** 通过、**16/16 零碰撞到桌**，唯一失败（`seed=7, cup`）定位为离线 RGB Grounding 误框 `medicinebottle` |
 
 ---
 
-## 二、全部测试批次时间线（`runs/`，共 15 批次 / 95 轮）
+## 二、全部测试批次时间线（`runs/`，共 18 批次 / 114 轮）
 
 | 时间 | 批次目录 | 里程碑 / 阶段标签 | 通过率 | 测试物品分布 | 批次说明与日志 |
 |---|---|---|---:|---|---|
@@ -36,12 +37,18 @@
 | 12/06 15:13 | [20261206_1513_stop-fix-8rounds](runs/20261206_1513_stop-fix-8rounds/) | `stop-velocity-fix` | **7/8** | cup×2, medicinebottle×2, medicinebox×2, milk×2 | 修复 Unity 停步速度缓存缺陷后 8 轮回归；含 `results.json`、`gait-report.json`、`baseline-gait.json`、`progress.jsonl`、8 回合明细与 `stack-1/` 日志 |
 | 12/07 09:00–09:38 | [20261207_0846_four-scenes-12](runs/20261207_0846_four-scenes-12/) | `seed42-12rounds` | **12/12** | milk×3, medicinebottle×3, medicinebox×3, cup×3 | 当前源码构建 Player，四物品各 3 轮全部通过；整轮平均 186.7 秒，药盒最慢 270.5 秒；含 `summary.json`、12 回合明细与 `stack-1/` 日志 |
 | 12/07 10:06–11:20 | [20261207_0956_seed-placement-24](runs/20261207_0956_seed-placement-24/) | `seed-placement-fix` | **24/24** | milk×6, medicinebottle×6, medicinebox×6, cup×6 | 种子 7、123 各 12 轮，各场景 3 轮；实际摆放逐轮核对，平均 184.2 秒；含 `summary.json`、24 回合明细及拆分的 `player.log` |
+| 12/07 15:03–15:18 | [20261207_1502_phase2-replan-seed42](runs/20261207_1502_phase2-replan-seed42/) | `dynamic-obstacle-replan` | **4/4** | milk×1, medicinebottle×1, medicinebox×1, cup×1 | 纯骨架静态图 v2 + ROS 双触发重规划下种子 42 原位基线；0 碰撞，平均 191.3 秒，共 17 次切路径（含 1 次 `ClearEntireCostmap` 自愈） |
+| 12/07 15:19–15:59 | [20261207_1519_phase2-replan-seeds-7-123-2026](runs/20261207_1519_phase2-replan-seeds-7-123-2026/) | `dynamic-obstacle-replan` | **11/12** | milk×3, medicinebottle×3, medicinebox×3, cup×3 | 种子 7、123、2026 新家具布局回归（均 1 次通过 0.45 m BFS 预检）；12/12 零碰撞到桌，通过轮均 180.8 秒；`seed=7, cup` 因离线 Grounding 误框邻近药瓶被 SDK 拒抓 |
+| 12/07 17:10–17:27 | [20261207_1710_manual-seeds-34-89](runs/20261207_1710_manual-seeds-34-89/) | `dynamic-obstacle-replan` | **2/3** | cup×1, milk×2 | 手动 3 轮验证（新种子 34、89，均 1 次通过 BFS 预检、0 碰撞）：`seed=34, cup`（142.3 s）与 `seed=89, milk` 复跑（163.5 s）通过；`seed=89, milk` 首轮去程桌前刹停尾段航向回摆至 -6.26°（`gait_amplitude` 保持 0，非旧版停步缓存反弹），原地有界航向修正漂移 12.5 cm 超出 12 cm 预算；含 `summary.json`、`results.json`、3 回合 `result.json`、`player_ready`、`player.log`、`delivery.log` |
 
 ---
 
 ## 三、当前状态速览
 
-- **最新回归（[20261207_0956_seed-placement-24](runs/20261207_0956_seed-placement-24/)）**：种子 7、123 各 12 轮，四物品各 3 轮，Unity 与 ROS 均确认成功，合计 **24/24（100%）**；整轮平均用时 184.2 秒。此前 [种子 42 的 12 轮](runs/20261207_0846_four-scenes-12/)亦为 12/12。
+- **最新回归（[20261207_1502_phase2-replan-seed42](runs/20261207_1502_phase2-replan-seed42/) + [20261207_1519_phase2-replan-seeds-7-123-2026](runs/20261207_1519_phase2-replan-seeds-7-123-2026/) + 手动 [20261207_1710_manual-seeds-34-89](runs/20261207_1710_manual-seeds-34-89/)）**：纯骨架静态图（去除 4 组可移动家具 313 个烘焙占用格）+ 0.45 m 膨胀 BFS 布局预检 + ROS 双触发异步重规划，自动化 16 轮 **15/16（93.75%）**（详情见 [动态障碍与重规划分析](reports/20261207_dynamic-obstacles-and-replanning.md)），叠加手动新种子 `34/89` **2/3**（`seed=34, cup` 142.3 s、`seed=89, milk` 复跑 163.5 s），合计 **17/19（89.47%）**、**19/19 零碰撞**。
+- **停步修复后累计（[20261206_1513_stop-fix-8rounds](runs/20261206_1513_stop-fix-8rounds/) 起共 6 批次 / 63 轮）**：通过 **60/63（95.24%）**，累计 3 次失败：1 次超轻药瓶抓取碰歪致放置掉落（`20261206_1513` 第 2 轮）、1 次离线 Grounding 误将药瓶框选为水杯被 SDK 拒抓（`20261207_1519` 第 4 轮）、1 次牛奶去程桌前刹停尾段航向回摆触发原地修正时漂移超限（`20261207_1710` 第 2 轮）。
 - **待跟进项**：
-  1. 药盒新增两种子均为 3/3，但本批最慢一轮耗时 257.3 秒，距 300 秒上限 42.7 秒；搬运耗时仍有波动。
-  2. 药瓶在两种新增摆放下各为 3/3；此前 [停步修复分析](reports/20261206_stop-velocity-cache-fix.md) 记录过超轻瓶抓取碰歪、放置掉落，后续扩大摆放范围时仍需观察。
+  1. `seed=7, cup` 在桌前停靠精确（与历史通过轮次仅差 1.1 cm / 0.08°）的情况下，离线 RGB Grounding 单次检测误框邻近 `medicinebottle`（33.7 cm 偏移），后续可评估 `cup` 偏右摆放时的视觉 prompt 或单次重检策略。
+  2. `seed=89, milk` 首轮去程桌前正常刹停尾段航向回摆至 `-6.26°`（`gait_amplitude` 归零后无反弹），触发原地有界航向修正时脚下漂移 `12.5 cm` 略超 `12 cm` 上限；同种子复跑一次停稳通过，后续可关注有界航向修正的漂移余量或入停角速度收敛。
+  3. `seed=42` 药盒最慢 259.7 s（新布局三轮 221.2–226.0 s），距 300 s 上限余 40.3 s；搬运耗时仍有波动。
+  4. 药瓶近几批全过；此前 [停步修复分析](reports/20261206_stop-velocity-cache-fix.md) 记录过超轻瓶抓取碰歪、放置掉落，后续扩大摆放范围时仍需观察。

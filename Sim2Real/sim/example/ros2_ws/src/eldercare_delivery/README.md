@@ -50,8 +50,13 @@ Python 运行模块和生成接口安装到同一包，源码执行通过标准 
 | `aimdk_interface.launch.py` | 仅启动 AimDK 速度桥 |
 
 参考组合设置 `reference_navigation:=false` 后，需要另行启动提供基座里程计的
-执行器或替代实现；正式服务由自身导航入口提供。地图位于 `maps/eldercare_static/`，
-Nav2 参数位于 `config/navigation/nav2.yaml`，相关测试位于 `test/navigation/`。
+执行器或替代实现；正式服务由自身导航入口提供。静态纯骨架地图（version 2，排除可行走区
+4 组可移动家具）位于 `maps/eldercare_static/`，Nav2 参数位于 `config/navigation/nav2.yaml`
+（`global_costmap` 更新与发布频率为 5 Hz），巡航段双触发异步动态重规划参数（`path_replan_*`，
+支持周期重规划、1.8 m 前方阻挡即刻绕行、滞回防振荡与 `ClearEntireCostmap` 自愈）位于
+`config/navigation/override.yaml`，相关测试位于 `test/navigation/`（含 `test_path_replan.py`）。
+可视化与实时诊断可使用 `rviz/navigation.rviz` 以及实时重规划监控脚本
+`scripts/watch_replan.py`（订阅 `/eldercare/navigation_executor/diagnostics` 的 `path_replan` 字段）。
 详细协议与参数边界见仓库 `docs/interfaces/navigation.md`。
 
 ## 构建和测试

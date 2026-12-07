@@ -25,8 +25,8 @@ from eldercare_delivery.navigation.tf_clock import ClockAwareBuffer
 
 import rclpy
 from action_msgs.msg import GoalStatus
-from geometry_msgs.msg import Twist
-from nav_msgs.msg import Odometry
+from geometry_msgs.msg import PoseStamped, Twist
+from nav_msgs.msg import OccupancyGrid, Odometry
 from nav2_msgs.action import ComputePathToPose
 from nav2_msgs.srv import ClearEntireCostmap
 from lifecycle_msgs.msg import State
@@ -712,6 +712,262 @@ def path_follow_command(
     return values, index, False
 
 
+def _occupancy_grid_value_to_nav2_cost(value):
+    if value < 0:
+        return None
+    if value == 0:
+        return 0
+    if value >= 100:
+        return 254
+    if value == 99:
+        return 253
+    return int(round(1.0 + (value - 1) * 251.0 / 97.0))
+
+
+def costmap_cell_cost(costmap, x, y):
+    """Sample a map point from OccupancyGrid or nav2_msgs/Costmap on Nav2's 0..254 scale."""
+    if costmap is None or not (math.isfinite(x) and math.isfinite(y)):
+        return None
+    data = getattr(costmap, 'data', None)
+    if not data:
+        return None
+    if hasattr(costmap, 'info'):
+        info = costmap.info
+        width = int(info.width)
+        height = int(info.height)
+        resolution = float(info.resolution)
+        origin = info.origin
+        is_occupancy_grid = True
+    elif hasattr(costmap, 'metadata'):
+        meta = costmap.metadata
+        width = int(meta.size_x)
+        height = int(meta.size_y)
+        resolution = float(meta.resolution)
+        origin = meta.origin
+        is_occupancy_grid = False
+    else:
+        return None
+    if width <= 0 or height <= 0 or not math.isfinite(resolution) or resolution <= 0.0:
+        return None
+    if len(data) < width * height:
+        return None
+    dx = x - float(origin.position.x)
+    dy = y - float(origin.position.y)
+    orientation = getattr(origin, 'orientation', None)
+    if orientation is not None and (
+        abs(float(orientation.x)) > 1e-9
+        or abs(float(orientation.y)) > 1e-9
+        or abs(float(orientation.z)) > 1e-9
+    ):
+        origin_yaw = yaw_from_quaternion(orientation)
+        cos_y = math.cos(origin_yaw)
+        sin_y = math.sin(origin_yaw)
+        local_x = cos_y * dx + sin_y * dy
+        local_y = -sin_y * dx + cos_y * dy
+    else:
+        local_x, local_y = dx, dy
+    col = math.floor(local_x / resolution)
+    row = math.floor(local_y / resolution)
+    if col < 0 or col >= width or row < 0 or row >= height:
+        return None
+    raw = int(data[row * width + col])
+    if is_occupancy_grid:
+        return _occupancy_grid_value_to_nav2_cost(raw)
+    if raw < 0 or raw >= 255:
+        return None
+    return raw
+
+
+def _costmap_resolution(costmap):
+    if hasattr(costmap, 'info'):
+        resolution = float(costmap.info.resolution)
+    elif hasattr(costmap, 'metadata'):
+        resolution = float(costmap.metadata.resolution)
+    else:
+        return 0.05
+    return resolution if math.isfinite(resolution) and resolution > 0.0 else 0.05
+
+
+def _iter_path_samples(path_poses, path_index, lookahead_m, step_m):
+    if not path_poses or lookahead_m <= 0.0:
+        return
+    start = max(0, min(path_index, len(path_poses) - 1))
+    prev = path_poses[start].pose.position
+    yield prev.x, prev.y, 0.0
+    traveled = 0.0
+    step = max(step_m, 0.01)
+    for idx in range(start + 1, len(path_poses)):
+        curr = path_poses[idx].pose.position
+        seg = math.hypot(curr.x - prev.x, curr.y - prev.y)
+        if seg <= 1e-9:
+            prev = curr
+            continue
+        remaining_budget = lookahead_m - traveled
+        if remaining_budget <= 0.0:
+            break
+        clipped = min(seg, remaining_budget)
+        subdivisions = max(1, math.ceil(clipped / step))
+        for sub in range(1, subdivisions + 1):
+            frac = (clipped * (sub / subdivisions)) / seg
+            px = prev.x + (curr.x - prev.x) * frac
+            py = prev.y + (curr.y - prev.y) * frac
+            yield px, py, traveled + seg * frac
+        traveled += seg
+        prev = curr
+        if traveled >= lookahead_m:
+            break
+
+
+def path_is_blocked_ahead(
+    costmap,
+    path_poses,
+    path_index,
+    lookahead_m,
+    lethal_cost,
+    goal_pose=None,
+    goal_ignore_radius_m=0.0,
+):
+    """Check whether the upcoming path segment intersects a lethal/inscribed costmap cell."""
+    if costmap is None or not path_poses or lookahead_m <= 0.0:
+        return False, None
+    step = max(_costmap_resolution(costmap) * 0.5, 0.025)
+    for px, py, dist in _iter_path_samples(path_poses, path_index, lookahead_m, step):
+        if (
+            goal_pose is not None
+            and goal_ignore_radius_m > 0.0
+            and math.hypot(px - goal_pose.position.x, py - goal_pose.position.y)
+            <= goal_ignore_radius_m
+        ):
+            continue
+        cost = costmap_cell_cost(costmap, px, py)
+        if cost is not None and cost >= lethal_cost:
+            return True, dist
+    return False, None
+
+
+def path_peak_cost(
+    costmap,
+    path_poses,
+    path_index,
+    lookahead_m,
+    goal_pose=None,
+    goal_ignore_radius_m=0.0,
+):
+    """Return the maximum known cost (0..254) along the upcoming path segment."""
+    if costmap is None or not path_poses or lookahead_m <= 0.0:
+        return 0
+    step = max(_costmap_resolution(costmap) * 0.5, 0.025)
+    peak = 0
+    for px, py, _ in _iter_path_samples(path_poses, path_index, lookahead_m, step):
+        if (
+            goal_pose is not None
+            and goal_ignore_radius_m > 0.0
+            and math.hypot(px - goal_pose.position.x, py - goal_pose.position.y)
+            <= goal_ignore_radius_m
+        ):
+            continue
+        cost = costmap_cell_cost(costmap, px, py)
+        if cost is not None and cost > peak:
+            peak = cost
+    return peak
+
+
+def nearest_forward_path_index(current_pose, path_poses):
+    """Find the closest waypoint index along path_poses to current_pose."""
+    if not path_poses or current_pose is None:
+        return 0
+    cx = current_pose.position.x
+    cy = current_pose.position.y
+    return min(
+        range(len(path_poses)),
+        key=lambda candidate: math.hypot(
+            path_poses[candidate].pose.position.x - cx,
+            path_poses[candidate].pose.position.y - cy,
+        ),
+    )
+
+
+def remaining_path_length(path_poses, start_index, current_pose=None):
+    """Return the remaining polyline length from current_pose through path_poses[start_index:]."""
+    if not path_poses:
+        return 0.0
+    index = max(0, min(start_index, len(path_poses) - 1))
+    total = 0.0
+    if current_pose is not None:
+        first = path_poses[index].pose.position
+        total += math.hypot(first.x - current_pose.position.x, first.y - current_pose.position.y)
+    for idx in range(index + 1, len(path_poses)):
+        a = path_poses[idx - 1].pose.position
+        b = path_poses[idx].pose.position
+        total += math.hypot(b.x - a.x, b.y - a.y)
+    return total
+
+
+def should_accept_replan(
+    current_blocked,
+    old_poses,
+    old_index,
+    new_poses,
+    current_pose,
+    costmap,
+    lookahead_m,
+    improvement_margin_m,
+    lethal_cost,
+    goal_pose=None,
+    goal_ignore_radius_m=0.0,
+    high_cost_threshold=180,
+    cost_drop_margin=40,
+):
+    """Decide whether to switch from old_poses to new_poses with anti-oscillation hysteresis."""
+    if not new_poses:
+        return False, 'empty_path'
+    new_index = nearest_forward_path_index(current_pose, new_poses)
+    new_blocked, _ = path_is_blocked_ahead(
+        costmap,
+        new_poses,
+        new_index,
+        lookahead_m,
+        lethal_cost,
+        goal_pose=goal_pose,
+        goal_ignore_radius_m=goal_ignore_radius_m,
+    )
+    if current_blocked:
+        if new_blocked:
+            return False, 'candidate_also_blocked'
+        return True, 'blocked_detour'
+    if new_blocked:
+        return False, 'candidate_blocked'
+    old_length = remaining_path_length(old_poses, old_index, current_pose)
+    new_length = remaining_path_length(new_poses, new_index, current_pose)
+    old_peak = path_peak_cost(
+        costmap,
+        old_poses,
+        old_index,
+        lookahead_m,
+        goal_pose=goal_pose,
+        goal_ignore_radius_m=goal_ignore_radius_m,
+    )
+    new_peak = path_peak_cost(
+        costmap,
+        new_poses,
+        new_index,
+        lookahead_m,
+        goal_pose=goal_pose,
+        goal_ignore_radius_m=goal_ignore_radius_m,
+    )
+    if (
+        old_peak >= high_cost_threshold
+        and old_peak - new_peak >= cost_drop_margin
+        and new_length <= old_length + 0.60
+    ):
+        return True, 'lower_obstacle_cost'
+    if new_length + improvement_margin_m < old_length and new_peak <= max(
+        old_peak + 15, high_cost_threshold - 1
+    ):
+        return True, 'shorter_path'
+    return False, 'hysteresis_kept_current'
+
+
 class ElderCareNavigationExecutor(Node):
     def __init__(self):
         super().__init__('eldercare_navigation_executor')
@@ -793,6 +1049,14 @@ class ElderCareNavigationExecutor(Node):
         self.declare_parameter('path_docking_distance', 0.10)
         self.declare_parameter('settling_recovery_use_goal_direction', False)
         self.declare_parameter('path_heading_tolerance', 0.5)
+        self.declare_parameter('path_replan_enabled', True)
+        self.declare_parameter('path_replan_interval_sec', 1.5)
+        self.declare_parameter('path_replan_min_remaining_distance', 0.75)
+        self.declare_parameter('path_replan_obstacle_lookahead', 1.8)
+        self.declare_parameter('path_replan_lethal_cost', 253)
+        self.declare_parameter('path_replan_improvement_margin', 0.15)
+        self.declare_parameter('path_replan_max_consecutive_failures', 3)
+        self.declare_parameter('path_replan_costmap_topic', '/global_costmap/costmap')
         self.declare_parameter('departure_turn_hold', False)
         for name, value in vars(TurnHoldConfig()).items():
             self.declare_parameter('departure_turn_' + name, value)
@@ -900,6 +1164,17 @@ class ElderCareNavigationExecutor(Node):
             parameter('settling_recovery_use_goal_direction')
         )
         self.path_heading_tolerance = float(parameter('path_heading_tolerance'))
+        self.path_replan_enabled = bool(parameter('path_replan_enabled'))
+        self.path_replan_interval_sec = float(parameter('path_replan_interval_sec'))
+        self.path_replan_min_remaining_distance = float(
+            parameter('path_replan_min_remaining_distance')
+        )
+        self.path_replan_obstacle_lookahead = float(parameter('path_replan_obstacle_lookahead'))
+        self.path_replan_lethal_cost = int(parameter('path_replan_lethal_cost'))
+        self.path_replan_improvement_margin = float(parameter('path_replan_improvement_margin'))
+        self.path_replan_max_consecutive_failures = int(
+            parameter('path_replan_max_consecutive_failures')
+        )
         self.departure_turn_enabled = bool(parameter('departure_turn_hold'))
         self.departure_turn_config = TurnHoldConfig(
             **{name: float(parameter('departure_turn_' + name)) for name in vars(TurnHoldConfig())}
@@ -953,6 +1228,16 @@ class ElderCareNavigationExecutor(Node):
             or self.path_waypoint_tolerance <= 0
             or not 0 < self.path_docking_distance <= 0.40
             or not 0 < self.path_heading_tolerance < math.pi
+            or not math.isfinite(self.path_replan_interval_sec)
+            or self.path_replan_interval_sec <= 0.0
+            or not math.isfinite(self.path_replan_min_remaining_distance)
+            or self.path_replan_min_remaining_distance < 0.0
+            or not math.isfinite(self.path_replan_obstacle_lookahead)
+            or self.path_replan_obstacle_lookahead <= 0.0
+            or not 1 <= self.path_replan_lethal_cost <= 254
+            or not math.isfinite(self.path_replan_improvement_margin)
+            or self.path_replan_improvement_margin < 0.0
+            or self.path_replan_max_consecutive_failures < 1
         ):
             raise ValueError('docking parameters must be positive')
 
@@ -1022,6 +1307,26 @@ class ElderCareNavigationExecutor(Node):
         )
         self.planner_recovery_attempted = False
         self.planner_recovery_future = None
+        self.latest_global_costmap = None
+        self.latest_global_costmap_at = 0.0
+        self.create_subscription(
+            OccupancyGrid,
+            str(parameter('path_replan_costmap_topic')),
+            self.receive_global_costmap,
+            QoSProfile(depth=1, reliability=ReliabilityPolicy.RELIABLE),
+        )
+        self.replan_in_flight = False
+        self.replan_request_id = 0
+        self.replan_token = 0
+        self.replan_handle = None
+        self.replan_triggered_by_block = False
+        self.replan_started_at = 0.0
+        self.last_replan_at = 0.0
+        self.next_replan_retry_at = 0.0
+        self.consecutive_replan_failures = 0
+        self.replan_clear_attempted = False
+        self.replan_clear_future = None
+        self.replan_diagnostic = None
 
         self.current_request_id = 0
         self.current_handle = None
@@ -1119,6 +1424,7 @@ class ElderCareNavigationExecutor(Node):
         self.pending_since = self.execution_clock.now()
         self.planner_recovery_attempted = False
         self.planner_recovery_future = None
+        ElderCareNavigationExecutor.reset_replan_state(self)
         self.docking_capture_pose = None
         self.docking_drive_bias = None
         self.docking_transition_pose = None
@@ -1178,6 +1484,7 @@ class ElderCareNavigationExecutor(Node):
         if request_id == 0 or request_id != self.current_request_id:
             return
         self.cancel_requested.add(request_id)
+        ElderCareNavigationExecutor.reset_replan_state(self)
         if self.docking_goal is not None:
             self.publish_command((0.0, 0.0, 0.0))
             self.finish(request_id, NavigationStatus.CANCELED, 'Canceled final docking.')
@@ -1197,6 +1504,7 @@ class ElderCareNavigationExecutor(Node):
         if previous_id == 0 or previous_id == replacement_id:
             return
         self.cancel_requested.add(previous_id)
+        ElderCareNavigationExecutor.reset_replan_state(self)
         if self.docking_goal is not None:
             self.publish_command((0.0, 0.0, 0.0))
             self.docking_goal = None
@@ -1373,6 +1681,8 @@ class ElderCareNavigationExecutor(Node):
             self.path_index = 0
             self.path_started_at = self.execution_clock.now()
             self.path_original = original
+            ElderCareNavigationExecutor.reset_replan_state(self)
+            self.last_replan_at = self.path_started_at
             self.path_reverse_start = None
             distance = getattr(self, 'path_initial_reverse_distance', 0.0)
             odometry = getattr(self, 'latest_odometry', None)
@@ -1463,6 +1773,420 @@ class ElderCareNavigationExecutor(Node):
             )
             return
         self.next_send_at = self.execution_clock.now() + 2.0
+
+    def receive_global_costmap(self, message):
+        self.latest_global_costmap = message
+        self.latest_global_costmap_at = time.monotonic()
+
+    def reset_replan_state(self, cancel_handle=True):
+        handle = getattr(self, 'replan_handle', None)
+        if cancel_handle and handle is not None:
+            try:
+                handle.cancel_goal_async()
+            except Exception:
+                pass
+        self.replan_token = getattr(self, 'replan_token', 0) + 1
+        self.replan_in_flight = False
+        self.replan_request_id = 0
+        self.replan_handle = None
+        self.replan_triggered_by_block = False
+        self.replan_started_at = 0.0
+        self.next_replan_retry_at = 0.0
+        self.consecutive_replan_failures = 0
+        self.replan_clear_attempted = False
+        self.replan_clear_future = None
+
+    def check_path_blocked_ahead(self, original):
+        costmap = getattr(self, 'latest_global_costmap', None)
+        if costmap is None or not getattr(self, 'path_poses', None):
+            return False, None
+        costmap_at = getattr(self, 'latest_global_costmap_at', 0.0)
+        if costmap_at > 0.0 and time.monotonic() - costmap_at > 3.0:
+            return False, None
+        return path_is_blocked_ahead(
+            costmap,
+            self.path_poses,
+            getattr(self, 'path_index', 0),
+            getattr(self, 'path_replan_obstacle_lookahead', 1.8),
+            getattr(self, 'path_replan_lethal_cost', 253),
+            goal_pose=original.pose.pose if original is not None else None,
+            goal_ignore_radius_m=0.45,
+        )
+
+    def _record_replan_diagnostic(self, phase, **fields):
+        self.replan_diagnostic = dict(
+            phase=phase,
+            execution_time=self.execution_clock.now(),
+            request_id=self.current_request_id,
+            **fields,
+        )
+
+    def _replan_gates_open(self, original):
+        if not getattr(self, 'path_replan_enabled', False):
+            return False
+        if original is None or original.mode not in (NavigationGoal.TARGET, NavigationGoal.TRANSIT):
+            return False
+        if getattr(self, 'transit_arrival_active', False):
+            return False
+        if getattr(self, 'departure_turn', None) is not None:
+            return False
+        if getattr(self, 'parking_region', None) is not None:
+            return False
+        if getattr(self, 'path_reverse_start', None) is not None:
+            return False
+        odometry = getattr(self, 'latest_odometry', None)
+        if odometry is None or not getattr(self, 'path_poses', None):
+            return False
+        pose = odometry.pose.pose
+        final = original.pose.pose.position
+        remaining = math.hypot(final.x - pose.position.x, final.y - pose.position.y)
+        if remaining < getattr(self, 'path_replan_min_remaining_distance', 0.75):
+            return False
+        if (
+            getattr(self, 'departure_turn_enabled', False)
+            and original.mode == NavigationGoal.TRANSIT
+            and not getattr(self, 'departure_turn_used', False)
+        ):
+            idx = max(0, min(getattr(self, 'path_index', 0), len(self.path_poses) - 1))
+            look = getattr(self, 'path_lookahead', 0.20)
+            while idx < len(self.path_poses) - 1:
+                pt = self.path_poses[idx].pose.position
+                if math.hypot(pt.x - pose.position.x, pt.y - pose.position.y) >= look:
+                    break
+                idx += 1
+            target = self.path_poses[idx].pose.position
+            dx = target.x - pose.position.x
+            dy = target.y - pose.position.y
+            if math.hypot(dx, dy) > 1e-6:
+                desired_yaw = math.atan2(dy, dx)
+                yaw_err = angle_difference(desired_yaw, yaw_from_quaternion(pose.orientation))
+                if abs(yaw_err) > getattr(self, 'path_heading_tolerance', 0.5):
+                    return False
+        return True
+
+    def update_path_replan(self, now, original):
+        """Manage periodic and obstacle-blocked async replanning; return True to hold stop."""
+        if not ElderCareNavigationExecutor._replan_gates_open(self, original):
+            return False
+
+        if (
+            getattr(self, 'replan_in_flight', False)
+            and now - getattr(self, 'replan_started_at', now) >= 5.0
+        ):
+            request_id = self.current_request_id
+            was_blocked = getattr(self, 'replan_triggered_by_block', False)
+            handle = getattr(self, 'replan_handle', None)
+            if handle is not None:
+                try:
+                    handle.cancel_goal_async()
+                except Exception:
+                    pass
+            self.replan_token = getattr(self, 'replan_token', 0) + 1
+            self.replan_in_flight = False
+            self.replan_handle = None
+            ElderCareNavigationExecutor.handle_replan_failure(
+                self, request_id, was_blocked, 'Nav2 replan request timed out.'
+            )
+            if self.current_request_id == 0 or not self.path_poses:
+                return True
+
+        if getattr(self, 'replan_clear_future', None) is not None:
+            self.publish_command((0.0, 0.0, 0.0))
+            return True
+
+        blocked, blocked_dist = ElderCareNavigationExecutor.check_path_blocked_ahead(self, original)
+        if blocked:
+            self.publish_command((0.0, 0.0, 0.0))
+            if not getattr(self, 'replan_in_flight', False) and now >= getattr(
+                self, 'next_replan_retry_at', 0.0
+            ):
+                ElderCareNavigationExecutor.start_path_replan(
+                    self, now, original, triggered_by_block=True, blocked_dist=blocked_dist
+                )
+            return True
+
+        if not getattr(self, 'replan_in_flight', False):
+            self.consecutive_replan_failures = 0
+            self.replan_clear_attempted = False
+            interval = getattr(self, 'path_replan_interval_sec', 1.5)
+            last_at = getattr(self, 'last_replan_at', 0.0)
+            if now - last_at >= interval:
+                ElderCareNavigationExecutor.start_path_replan(
+                    self, now, original, triggered_by_block=False, blocked_dist=None
+                )
+        return False
+
+    def start_path_replan(self, now, original, triggered_by_block, blocked_dist=None):
+        client = getattr(self, 'action_client', None)
+        if client is None or not client.server_is_ready():
+            return False
+        request_id = self.current_request_id
+        token = getattr(self, 'replan_token', 0) + 1
+        self.replan_token = token
+        self.replan_in_flight = True
+        self.replan_request_id = request_id
+        self.replan_handle = None
+        self.replan_triggered_by_block = bool(triggered_by_block)
+        self.replan_started_at = now
+        self.last_replan_at = now
+
+        goal = ComputePathToPose.Goal()
+        goal.goal = (
+            staging_pose(original.pose, self.docking_lead_distance)
+            if original.mode == NavigationGoal.TARGET
+            else original.pose
+        )
+        odometry = getattr(self, 'latest_odometry', None)
+        if odometry is not None:
+            start = PoseStamped()
+            start.header.frame_id = getattr(self, 'goal_frame', 'map')
+            start.header.stamp = odometry.header.stamp
+            start.pose = copy.deepcopy(odometry.pose.pose)
+            goal.start = start
+            goal.use_start = True
+        else:
+            goal.use_start = False
+
+        ElderCareNavigationExecutor._record_replan_diagnostic(
+            self,
+            'requested',
+            trigger='blocked' if triggered_by_block else 'periodic',
+            blocked_distance_m=blocked_dist,
+        )
+        future = client.send_goal_async(goal)
+        future.add_done_callback(
+            lambda done, rid=request_id, tok=token, blk=bool(triggered_by_block): (
+                ElderCareNavigationExecutor.replan_response(self, rid, tok, blk, done)
+            )
+        )
+        return True
+
+    def _replan_callback_is_current(self, request_id, token):
+        return (
+            token == getattr(self, 'replan_token', 0)
+            and request_id == self.current_request_id
+            and request_id != 0
+            and request_id not in getattr(self, 'cancel_requested', set())
+            and request_id not in getattr(self, 'finalized', set())
+            and bool(getattr(self, 'path_poses', None))
+            and not getattr(self, 'transit_arrival_active', False)
+            and getattr(self, 'departure_turn', None) is None
+            and getattr(self, 'parking_region', None) is None
+        )
+
+    def replan_response(self, request_id, token, triggered_by_block, future):
+        try:
+            handle = future.result()
+        except Exception as error:
+            if token == getattr(self, 'replan_token', 0):
+                self.replan_in_flight = False
+                self.replan_handle = None
+            if ElderCareNavigationExecutor._replan_callback_is_current(self, request_id, token):
+                ElderCareNavigationExecutor.handle_replan_failure(
+                    self, request_id, triggered_by_block, f'Replan request raised: {error}'
+                )
+            return
+
+        if not ElderCareNavigationExecutor._replan_callback_is_current(self, request_id, token):
+            if getattr(handle, 'accepted', False):
+                try:
+                    handle.cancel_goal_async()
+                except Exception:
+                    pass
+            if token == getattr(self, 'replan_token', 0):
+                self.replan_in_flight = False
+                self.replan_handle = None
+            return
+
+        if not handle.accepted:
+            self.replan_in_flight = False
+            self.replan_handle = None
+            ElderCareNavigationExecutor.handle_replan_failure(
+                self, request_id, triggered_by_block, 'Nav2 rejected the replan request.'
+            )
+            return
+
+        self.replan_handle = handle
+        result_future = handle.get_result_async()
+        result_future.add_done_callback(
+            lambda done, rid=request_id, tok=token, blk=triggered_by_block: (
+                ElderCareNavigationExecutor.replan_result(self, rid, tok, blk, done)
+            )
+        )
+
+    def replan_result(self, request_id, token, triggered_by_block, future):
+        if not ElderCareNavigationExecutor._replan_callback_is_current(self, request_id, token):
+            if token == getattr(self, 'replan_token', 0):
+                self.replan_in_flight = False
+                self.replan_handle = None
+            return
+
+        self.replan_in_flight = False
+        self.replan_handle = None
+        try:
+            wrapped_result = future.result()
+            status = wrapped_result.status
+            poses = (
+                list(wrapped_result.result.path.poses)
+                if status == GoalStatus.STATUS_SUCCEEDED
+                else []
+            )
+        except Exception as error:
+            ElderCareNavigationExecutor.handle_replan_failure(
+                self, request_id, triggered_by_block, f'Replan result raised: {error}'
+            )
+            return
+
+        if status != GoalStatus.STATUS_SUCCEEDED or not poses:
+            detail = (
+                'Nav2 replan returned an empty path.'
+                if status == GoalStatus.STATUS_SUCCEEDED
+                else f'Nav2 replan finished with status {status}.'
+            )
+            ElderCareNavigationExecutor.handle_replan_failure(
+                self, request_id, triggered_by_block, detail
+            )
+            return
+
+        original = self.path_original
+        odometry = getattr(self, 'latest_odometry', None)
+        current_pose = odometry.pose.pose if odometry is not None else None
+        currently_blocked, blocked_dist = ElderCareNavigationExecutor.check_path_blocked_ahead(
+            self, original
+        )
+        accept, reason = should_accept_replan(
+            currently_blocked,
+            self.path_poses,
+            self.path_index,
+            poses,
+            current_pose,
+            getattr(self, 'latest_global_costmap', None),
+            getattr(self, 'path_replan_obstacle_lookahead', 1.8),
+            getattr(self, 'path_replan_improvement_margin', 0.15),
+            getattr(self, 'path_replan_lethal_cost', 253),
+            goal_pose=original.pose.pose if original is not None else None,
+            goal_ignore_radius_m=0.45,
+        )
+        if accept:
+            new_index = nearest_forward_path_index(current_pose, poses)
+            self.path_poses = poses
+            self.path_index = new_index
+            # Keep self.path_started_at and self.departure_turn_used untouched.
+            self.consecutive_replan_failures = 0
+            self.replan_clear_attempted = False
+            self.next_replan_retry_at = 0.0
+            ElderCareNavigationExecutor._record_replan_diagnostic(
+                self,
+                'switched',
+                trigger='blocked' if triggered_by_block or currently_blocked else 'periodic',
+                reason=reason,
+                blocked_distance_m=blocked_dist,
+                waypoint_count=len(poses),
+                path_index=new_index,
+            )
+            ElderCareNavigationExecutor.publish_diagnostic(
+                self,
+                (0.0, 0.0, 0.0),
+                getattr(self, 'last_motion_command', (0.0, 0.0, 0.0)),
+                f'replan_{reason}',
+            )
+            return
+
+        if currently_blocked:
+            ElderCareNavigationExecutor.handle_replan_failure(
+                self,
+                request_id,
+                True,
+                f'Replan candidate rejected while blocked ({reason}).',
+            )
+            return
+
+        self.consecutive_replan_failures = 0
+        ElderCareNavigationExecutor._record_replan_diagnostic(
+            self,
+            'kept_current',
+            trigger='periodic',
+            reason=reason,
+            waypoint_count=len(poses),
+        )
+
+    def handle_replan_failure(self, request_id, triggered_by_block, detail):
+        if (
+            request_id != self.current_request_id
+            or request_id in getattr(self, 'cancel_requested', set())
+            or request_id in getattr(self, 'finalized', set())
+            or not getattr(self, 'path_poses', None)
+        ):
+            return
+        currently_blocked, blocked_dist = ElderCareNavigationExecutor.check_path_blocked_ahead(
+            self, self.path_original
+        )
+        if not currently_blocked:
+            ElderCareNavigationExecutor._record_replan_diagnostic(
+                self,
+                'ignored_failure',
+                trigger='blocked' if triggered_by_block else 'periodic',
+                detail=detail,
+            )
+            return
+
+        self.publish_command((0.0, 0.0, 0.0))
+        failures = getattr(self, 'consecutive_replan_failures', 0) + 1
+        self.consecutive_replan_failures = failures
+        limit = getattr(self, 'path_replan_max_consecutive_failures', 3)
+        ElderCareNavigationExecutor._record_replan_diagnostic(
+            self,
+            'blocked_failure',
+            trigger='blocked',
+            blocked_distance_m=blocked_dist,
+            consecutive_failures=failures,
+            detail=detail,
+        )
+        if failures >= limit:
+            self.finish(
+                request_id,
+                NavigationStatus.FAILED,
+                f'Dynamic path replanning failed {failures} consecutive times '
+                f'while blocked: {detail}',
+            )
+            return
+
+        clear_client = getattr(self, 'costmap_clear_client', None)
+        if (
+            not getattr(self, 'replan_clear_attempted', False)
+            and clear_client is not None
+            and clear_client.service_is_ready()
+        ):
+            self.replan_clear_attempted = True
+            token = getattr(self, 'replan_token', 0)
+            future = clear_client.call_async(ClearEntireCostmap.Request())
+            self.replan_clear_future = future
+            future.add_done_callback(
+                lambda done, rid=request_id, tok=token: (
+                    ElderCareNavigationExecutor.replan_clear_done(self, rid, tok, done)
+                )
+            )
+            ElderCareNavigationExecutor.publish_diagnostic(
+                self, (0.0, 0.0, 0.0), (0.0, 0.0, 0.0), 'replan_clearing_costmap'
+            )
+            return
+
+        self.next_replan_retry_at = self.execution_clock.now() + 0.4
+
+    def replan_clear_done(self, request_id, token, future):
+        if future is not getattr(self, 'replan_clear_future', None):
+            return
+        self.replan_clear_future = None
+        if not ElderCareNavigationExecutor._replan_callback_is_current(self, request_id, token):
+            return
+        try:
+            future.result()
+        except Exception as error:
+            ElderCareNavigationExecutor._record_replan_diagnostic(
+                self, 'costmap_clear_failed', detail=str(error)
+            )
+        # Allow live 10 Hz /unity/obstacles and 5 Hz global_costmap to repopulate before retry.
+        self.next_replan_retry_at = self.execution_clock.now() + 0.5
 
     def receive_localization(self, message):
         try:
@@ -1631,15 +2355,26 @@ class ElderCareNavigationExecutor(Node):
                 <= 0.10 * max(0.10, math.hypot(final.x - p.x, final.y - p.y))
                 for q in remaining
             )
+            dist_to_final = math.hypot(final.x - p.x, final.y - p.y)
+            blocked_before_arrival = (
+                not getattr(self, 'transit_arrival_active', False)
+                and getattr(self, 'path_replan_enabled', False)
+                and dist_to_final >= getattr(self, 'path_replan_min_remaining_distance', 0.75)
+                and ElderCareNavigationExecutor.check_path_blocked_ahead(self, original)[0]
+            )
             if getattr(self, 'transit_arrival_active', False) or (
                 near_endpoint
                 and (straight or self.path_index == len(self.path_poses) - 1)
-                and math.hypot(final.x - p.x, final.y - p.y)
-                <= (0.55 if original.mode == NavigationGoal.TARGET else 1.25)
+                and dist_to_final <= (0.55 if original.mode == NavigationGoal.TARGET else 1.25)
+                and not blocked_before_arrival
             ):
+                ElderCareNavigationExecutor.reset_replan_state(self)
                 ElderCareNavigationExecutor.update_transit_arrival(self, now, original)
                 self.departure_turn = None
                 return
+
+        if ElderCareNavigationExecutor.update_path_replan(self, now, original):
+            return
 
         reverse_start = getattr(self, 'path_reverse_start', None)
         if reverse_start is not None:
@@ -1770,6 +2505,7 @@ class ElderCareNavigationExecutor(Node):
 
         original = self.path_original
         request_id = self.current_request_id
+        ElderCareNavigationExecutor.reset_replan_state(self)
         self.path_poses = []
         self.path_original = None
         self.publish_command((0.0, 0.0, 0.0))
@@ -3360,6 +4096,7 @@ class ElderCareNavigationExecutor(Node):
                         arrival_yaw_tail_rad=getattr(self, 'arrival_yaw_tail_rad', 0.0),
                         arrival_heading_recovery=getattr(self, 'arrival_heading_recovery', None),
                         departure_turn=getattr(self, 'departure_turn_diagnostic', None),
+                        path_replan=getattr(self, 'replan_diagnostic', None),
                         path_index=getattr(self, 'path_index', None),
                     ),
                     allow_nan=False,
@@ -3457,6 +4194,7 @@ class ElderCareNavigationExecutor(Node):
             self.current_handle = None
             self.pending_goal = None
             self.planner_recovery_future = None
+            ElderCareNavigationExecutor.reset_replan_state(self)
             self.docking_goal = None
             self.docking_drive_bias = None
             self.docking_transition_pose = None

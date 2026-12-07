@@ -1,0 +1,30 @@
+2026-12-07 15:04:53 CST　当前终端以本机指南配置探测。
+[通过] 诊断进程 ROS 环境　{"ROS_DISTRO": "humble", "ROS_DOMAIN_ID": "70", "RMW_IMPLEMENTATION": "rmw_cyclonedds_cpp", "ROS_LOCALHOST_ONLY": "0", "CYCLONEDDS_URI": "/home/ubuntu-22/x02-sim/example/dds/cyclonedds-windows.xml"}
+[通过] WSL → 检测器 /health　127.0.0.1:18766，期望协议 2、revision a2bb814dd30d、配置 e92e5ed9bec1
+[通过] 协调器数量　1
+  控制器 {"state": "ready", "episode_id": 1, "hardware_ready": true, "owner": ""}
+  裁判 {"state": "ready", "episode_id": 1, "seed": 42, "target_index": -1, "pause_requested": false, "delivery_completed": false, "detail": "ready"}
+[通过] competition 心跳　0.09s
+[通过] control 心跳　0.00s
+[通过] bench 心跳　0.05s
+[通过] odom 心跳　0.08s
+  控制心跳间隔（诊断端相邻有效回调）　117 个间隔，最大 120.65 ms，≥300 ms 共 0 次。
+  上述间隔在此诊断进程测得，受本进程调度影响；实际控制端独立计时。只统计相邻样本，不含采样窗口两端的空档。
+[通过] 同一回合的新鲜控制与裁判状态　control=ready, competition=ready, episode=1
+[通过] Unity 启动 Ready 条件　空闲、hardware_ready、无占用者
+[通过] 定位　located / eldercare，0.14s
+[通过] 步行控制注册　registered=True source=nav2，0.12s
+[通过] 四个 Nav2 生命周期　{"map_server": "active", "planner_server": "active", "controller_server": "active", "bt_navigator": "active"}
+[通过] 导航目标订阅端　1
+[通过] /x2_grasp/grasp 动作服务　正式节点 /x2_grasp_action_server，数量 1，是否提供动作 True（未计桥接记录）
+[通过] /x2_grasp/execute_command 动作服务　正式节点 /x2_command_publisher，数量 1，是否提供动作 True（未计桥接记录）
+[通过] /map 发布端　1
+[通过] /aima/hal/sensor/rgbd_head_front/rgb_image 发布端　1
+[通过] /aima/hal/sensor/rgbd_head_front/depth_image 发布端　1
+[通过] /aima/hal/joint/head/state 发布端　1
+[通过] /aima/hal/joint/arm/state 发布端　1
+[通过] /aima/hal/joint/waist/state 发布端　1
+[通过] /aima/hal/joint/leg/state 发布端　1
+
+诊断范围：7 秒抽样。未订阅地图、大图或关节组，未验证同帧 RGB-D、TF、关节同步、旧动作清理、抓取物理或递送完成。
+所列条件通过。点击开始前仍请核对 Unity 状态和协调器日志中的 Delivery observer ready。

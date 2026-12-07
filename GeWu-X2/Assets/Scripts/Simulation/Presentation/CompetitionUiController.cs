@@ -340,6 +340,37 @@ namespace NavigationSimulation
             RefreshPresentation();
         }
 
+        void HandleSeedInputCommitted(string raw)
+        {
+            if (runtime == null || runtime.State != CompetitionRuntimeController.RuntimeState.Ready)
+                return;
+            if (!uint.TryParse(raw, NumberStyles.Integer, CultureInfo.InvariantCulture, out uint seed))
+            {
+                seedInput.SetTextWithoutNotify(runtime.Seed.ToString(CultureInfo.InvariantCulture));
+                presentedSeed = runtime.Seed;
+                return;
+            }
+            if (seed == runtime.Seed)
+                return;
+            TriggerResponse result = runtime.ExecuteOperatorCommand("set_seed", selectedTarget, seed);
+            presentedSeed = runtime.Seed;
+            if (result.success)
+            {
+                lastEventKey = runtime.State + runtime.Detail;
+                string layoutNote = runtime.Seed == 42u
+                    ? "默认基线布局"
+                    : runtime.ObstacleLayoutValid
+                        ? $"家具布局可达（第 {runtime.ObstacleLayoutAttempts} 次预检通过）"
+                        : "家具布局预检未通过，已回退基线";
+                AddEvent($"种子 {runtime.Seed} 已应用 · {layoutNote}");
+            }
+            else
+            {
+                AddEvent(result.message);
+            }
+            RefreshPresentation();
+        }
+
         void SelectTarget(int index)
         {
             selectedTarget = Mathf.Clamp(index, 0, targetButtons.Length - 1);
@@ -528,8 +559,9 @@ namespace NavigationSimulation
             seedInput = CreateInput("SeedInput", left, "42");
             seedInput.contentType = InputField.ContentType.IntegerNumber;
             seedInput.characterLimit = 10;
+            seedInput.onEndEdit.AddListener(HandleSeedInputCommitted);
             PlaceTop(seedInput.GetComponent<RectTransform>(), 338, 40, 128, 12);
-            CreateText("SeedHelp", left, "相同种子可复现物品摆放", 11, FontStyle.Normal,
+            CreateText("SeedHelp", left, "回车即时应用，42 为基线布局", 11, FontStyle.Normal,
                 TextAnchor.MiddleLeft, new Vector2(12, -386), new Vector2(-12, 22), true, TextMuted);
             CreateDivider(actions, 0, 12);
             selectionText = CreateText("SelectedTarget", actions, "当前目标  /  水杯", 13,
@@ -1239,6 +1271,7 @@ namespace NavigationSimulation
                 case "pause": return "已请求暂停";
                 case "resume": return "已请求继续";
                 case "reset": return "已请求终止并重置";
+                case "set_seed": return "已更新随机种子";
                 default: return command;
             }
         }
@@ -1266,6 +1299,10 @@ namespace NavigationSimulation
             foreach (string wrapper in wrappers)
                 if (detail.StartsWith(wrapper, StringComparison.OrdinalIgnoreCase))
                     return TranslateDetail(detail.Substring(wrapper.Length));
+            if (detail.StartsWith("seed set to ", StringComparison.OrdinalIgnoreCase))
+                return "随机种子已设为 " + detail.Substring("seed set to ".Length).Trim();
+            if (detail.StartsWith("selected ", StringComparison.OrdinalIgnoreCase))
+                return "已选择目标 " + detail.Substring("selected ".Length).Trim();
             if (detail.StartsWith("delivered ", StringComparison.OrdinalIgnoreCase))
                 return "目标物品已送达";
             if (detail.StartsWith("aligning visual target at ", StringComparison.OrdinalIgnoreCase))

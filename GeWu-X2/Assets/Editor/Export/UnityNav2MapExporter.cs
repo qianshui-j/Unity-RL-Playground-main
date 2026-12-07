@@ -17,7 +17,7 @@ namespace NavigationSimulation
     public sealed class UnityNav2MapExporter : EditorWindow
     {
         private const string DefaultScenePath = "Assets/Scenes/ElderCareSimulation.unity";
-        private const string DefaultOutputDirectory = "../example/ros2_ws/src/eldercare_delivery/maps/eldercare_static";
+        private const string DefaultOutputDirectory = "../Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/maps/eldercare_static";
         private const string DefaultMapName = "eldercare";
         private const int HitBufferCapacity = 64;
         private const long MaximumCellCount = 64L * 1024L * 1024L;
@@ -32,6 +32,7 @@ namespace NavigationSimulation
         [SerializeField] private float bakedSafetyMargin = 0.02f;
         [SerializeField] private LayerMask obstacleLayers = ~0;
         [SerializeField] private Transform excludedRobotRoot;
+        [SerializeField] private bool excludeMovableObstacles = true;
         [SerializeField] private Vector2 unityXBounds = new Vector2(-10f, 10f);
         [SerializeField] private Vector2 unityZBounds = new Vector2(-10f, 10f);
         [SerializeField] private bool boundsReady;
@@ -76,6 +77,11 @@ namespace NavigationSimulation
             obstacleLayers = LayerMaskField("Obstacle layers", obstacleLayers);
             excludedRobotRoot = (Transform)EditorGUILayout.ObjectField(
                 "Excluded robot root", excludedRobotRoot, typeof(Transform), true);
+            excludeMovableObstacles = EditorGUILayout.Toggle(
+                new GUIContent(
+                    "Exclude movable obstacles",
+                    "Skip colliders owned by MovableObstacleItem so dynamic furniture is perceived live instead of baked."),
+                excludeMovableObstacles);
 
             EditorGUILayout.Space(8f);
             EditorGUILayout.LabelField("World bounds", EditorStyles.boldLabel);
@@ -132,8 +138,10 @@ namespace NavigationSimulation
         private void AutoFitBounds()
         {
             TryDetectRobot();
+            MovableObstacleItem[] movableObstacles = CollectMovableObstacles(excludeMovableObstacles);
             if (!TryCalculateSceneBounds(
                     excludedRobotRoot,
+                    movableObstacles,
                     obstacleLayers,
                     groundHeight,
                     obstacleMaxHeight,
@@ -174,6 +182,7 @@ namespace NavigationSimulation
                     BakedSafetyMargin = bakedSafetyMargin,
                     ObstacleLayerMask = obstacleLayers.value,
                     ExcludedRoot = excludedRobotRoot,
+                    ExcludeMovableObstacles = excludeMovableObstacles,
                     MinUnityX = unityXBounds.x,
                     MaxUnityX = unityXBounds.y,
                     MinUnityZ = unityZBounds.x,
@@ -231,7 +240,8 @@ namespace NavigationSimulation
                 2f,
                 0.5f,
                 0.02f,
-                ~0);
+                ~0,
+                true);
         }
 
         /// <summary>
@@ -259,7 +269,8 @@ namespace NavigationSimulation
                 ReadBatchFloat("-nav2ObstacleMaxHeight", 2f),
                 ReadBatchFloat("-nav2Padding", 0.5f),
                 ReadBatchFloat("-nav2SafetyMargin", 0.02f),
-                ReadBatchInt("-nav2LayerMask", ~0));
+                ReadBatchInt("-nav2LayerMask", ~0),
+                !HasBatchFlag("-nav2IncludeMovableObstacles"));
         }
 
         private static void ExportBatch(
@@ -272,7 +283,8 @@ namespace NavigationSimulation
             float obstacleMaxHeightValue,
             float padding,
             float safetyMargin,
-            int layerMask)
+            int layerMask,
+            bool excludeMovable)
         {
             if (string.IsNullOrWhiteSpace(scenePath))
             {
@@ -297,9 +309,10 @@ namespace NavigationSimulation
                 padding);
 
             Transform robotRoot = FindRobotRoot();
+            MovableObstacleItem[] movableObstacles = CollectMovableObstacles(excludeMovable);
 
             if (!TryCalculateSceneBounds(
-                    robotRoot, layerMask, groundHeightValue, obstacleMaxHeightValue,
+                    robotRoot, movableObstacles, layerMask, groundHeightValue, obstacleMaxHeightValue,
                     out Bounds bounds, out int colliderCount))
             {
                 throw new InvalidOperationException(
@@ -318,6 +331,7 @@ namespace NavigationSimulation
                 BakedSafetyMargin = safetyMargin,
                 ObstacleLayerMask = layerMask,
                 ExcludedRoot = robotRoot,
+                ExcludeMovableObstacles = excludeMovable,
                 MinUnityX = bounds.min.x - padding,
                 MaxUnityX = bounds.max.x + padding,
                 MinUnityZ = bounds.min.z - padding,
@@ -438,9 +452,24 @@ namespace NavigationSimulation
             return null;
         }
 
+        private static bool HasBatchFlag(string flagName)
+        {
+            string[] arguments = Environment.GetCommandLineArgs();
+            for (int index = 0; index < arguments.Length; index++)
+            {
+                if (string.Equals(arguments[index], flagName, StringComparison.Ordinal))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private static void ExportMap(ExportSettings settings)
         {
             Physics.SyncTransforms();
+            MovableObstacleItem[] movableObstacles =
+                CollectMovableObstacles(settings.ExcludeMovableObstacles);
             float resolutionValue = settings.Resolution;
             float minUnityX = Mathf.Floor(settings.MinUnityX / resolutionValue)
                 * resolutionValue;
@@ -504,6 +533,7 @@ namespace NavigationSimulation
                             hitBuffer,
                             hitCount,
                             settings.ExcludedRoot,
+                            movableObstacles,
                             minY,
                             maxY);
                     }
@@ -519,6 +549,7 @@ namespace NavigationSimulation
                             allHits,
                             allHits.Length,
                             settings.ExcludedRoot,
+                            movableObstacles,
                             minY,
                             maxY);
                     }
@@ -655,13 +686,14 @@ namespace NavigationSimulation
             Collider[] colliders,
             int count,
             Transform excludedRoot,
+            MovableObstacleItem[] movableObstacles,
             float minY,
             float maxY)
         {
             for (int index = 0; index < count; index++)
             {
                 Collider candidate = colliders[index];
-                if (IsObstacle(candidate, excludedRoot, minY, maxY))
+                if (IsObstacle(candidate, excludedRoot, movableObstacles, minY, maxY))
                 {
                     return true;
                 }
@@ -672,6 +704,7 @@ namespace NavigationSimulation
         private static bool IsObstacle(
             Collider candidate,
             Transform excludedRoot,
+            MovableObstacleItem[] movableObstacles,
             float minY,
             float maxY)
         {
@@ -688,6 +721,10 @@ namespace NavigationSimulation
             {
                 return false;
             }
+            if (IsOwnedByMovableObstacle(candidate, movableObstacles))
+            {
+                return false;
+            }
 
             Bounds bounds = candidate.bounds;
             // Strict comparisons keep a floor ending at ground Y out of the
@@ -696,8 +733,40 @@ namespace NavigationSimulation
                 && bounds.min.y < maxY - 1.0e-4f;
         }
 
+        private static MovableObstacleItem[] CollectMovableObstacles(bool excludeMovable)
+        {
+            return excludeMovable
+                ? UnityEngine.Object.FindObjectsOfType<MovableObstacleItem>(true)
+                : Array.Empty<MovableObstacleItem>();
+        }
+
+        private static bool IsOwnedByMovableObstacle(
+            Collider candidate,
+            MovableObstacleItem[] movableObstacles)
+        {
+            if (movableObstacles == null || movableObstacles.Length == 0 || candidate == null)
+            {
+                return false;
+            }
+            if (candidate.GetComponentInParent<MovableObstacleItem>() != null)
+            {
+                return true;
+            }
+            Transform candidateTransform = candidate.transform;
+            for (int index = 0; index < movableObstacles.Length; index++)
+            {
+                MovableObstacleItem obstacle = movableObstacles[index];
+                if (obstacle != null && obstacle.OwnsTransform(candidateTransform))
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
         private static bool TryCalculateSceneBounds(
             Transform excludedRoot,
+            MovableObstacleItem[] movableObstacles,
             int layerMask,
             float groundY,
             float obstacleMaxHeightValue,
@@ -718,7 +787,8 @@ namespace NavigationSimulation
                     || (layerMask & (1 << candidate.gameObject.layer)) == 0
                     || (excludedRoot != null
                         && candidate.transform.IsChildOf(excludedRoot))
-                    || candidate.GetComponentInParent<ElderCareTargetItem>() != null)
+                    || candidate.GetComponentInParent<ElderCareTargetItem>() != null
+                    || IsOwnedByMovableObstacle(candidate, movableObstacles))
                 {
                     continue;
                 }
@@ -811,6 +881,7 @@ namespace NavigationSimulation
             public float BakedSafetyMargin;
             public int ObstacleLayerMask;
             public Transform ExcludedRoot;
+            public bool ExcludeMovableObstacles;
             public float MinUnityX;
             public float MaxUnityX;
             public float MinUnityZ;

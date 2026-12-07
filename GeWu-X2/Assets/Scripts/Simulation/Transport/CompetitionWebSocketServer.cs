@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Concurrent;
+using System.Collections.Generic;
 using System.Net;
 using System.Net.Sockets;
 using System.Net.WebSockets;
@@ -31,17 +32,22 @@ namespace NavigationSimulation
         [Serializable]
         public sealed class Response
         {
-            public string id;
+            public string id = string.Empty;
             public bool success;
-            public string message;
+            public string message = string.Empty;
             public uint episode_id;
-            public string state;
+            public string state = string.Empty;
             public int target_index;
             public uint seed;
             public bool pause_requested;
             public bool delivery_completed;
             public float elapsed_sec;
+            [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
             public float[] target_position_unity;
+            public bool obstacle_layout_valid;
+            public int obstacle_layout_attempts;
+            [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+            public Dictionary<string, float[]> obstacle_positions_unity;
         }
 
         sealed class PendingCommand
@@ -339,7 +345,16 @@ namespace NavigationSimulation
                 Vector3 position = runtime.ActiveTarget.transform.position;
                 response.target_position_unity = new[] { position.x, position.y, position.z };
             }
-            return JsonUtility.ToJson(response);
+            response.obstacle_layout_valid = runtime.ObstacleLayoutValid;
+            response.obstacle_layout_attempts = runtime.ObstacleLayoutAttempts;
+            Dictionary<string, float[]> obstaclePositions = runtime.CopyObstaclePositionsUnity();
+            if (obstaclePositions.Count > 0)
+            {
+                response.obstacle_positions_unity = obstaclePositions;
+            }
+            response.id = response.id ?? string.Empty;
+            response.message = response.message ?? string.Empty;
+            return JsonConvert.SerializeObject(response, Formatting.None);
         }
 
         static uint ReadUnsigned(JObject payload, string field)

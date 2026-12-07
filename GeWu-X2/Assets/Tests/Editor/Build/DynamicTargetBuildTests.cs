@@ -34,4 +34,40 @@ public class DynamicTargetBuildTests
             EditorSceneManager.ClosePreviewScene(scene);
         }
     }
+
+    [Test]
+    public void BuildProcessingClearsStaticFlagsOnMovableObstaclesAndLinkedPartsOnly()
+    {
+        var scene = EditorSceneManager.NewPreviewScene();
+        try
+        {
+            var obstacle = new GameObject("TrashCan");
+            var childVisual = new GameObject("Rim");
+            var siblingLid = new GameObject("Lid");
+            var fixedChair = new GameObject("Chair (1)");
+            SceneManager.MoveGameObjectToScene(obstacle, scene);
+            SceneManager.MoveGameObjectToScene(siblingLid, scene);
+            SceneManager.MoveGameObjectToScene(fixedChair, scene);
+            childVisual.transform.SetParent(obstacle.transform);
+
+            Type movableType = Type.GetType("NavigationSimulation.MovableObstacleItem, Assembly-CSharp", true);
+            Component item = obstacle.AddComponent(movableType);
+            movableType.GetField("linkedParts").SetValue(item, new[] { siblingLid.transform });
+
+            obstacle.isStatic = childVisual.isStatic = siblingLid.isStatic = fixedChair.isStatic = true;
+            Type processorType = Type.GetType(
+                "NavigationSimulation.CompetitionDynamicTargetBuildProcessor, Assembly-CSharp-Editor", true);
+            processorType.GetMethod("OnProcessScene").Invoke(
+                Activator.CreateInstance(processorType), new object[] { scene, null });
+
+            Assert.IsFalse(obstacle.isStatic);
+            Assert.IsFalse(childVisual.isStatic);
+            Assert.IsFalse(siblingLid.isStatic);
+            Assert.IsTrue(fixedChair.isStatic);
+        }
+        finally
+        {
+            EditorSceneManager.ClosePreviewScene(scene);
+        }
+    }
 }

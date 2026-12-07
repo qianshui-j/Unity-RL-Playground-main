@@ -1,0 +1,114 @@
+{
+  "round": 2,
+  "target": "medicinebottle",
+  "target_index": 1,
+  "episode": 2,
+  "seed": 42,
+  "obstacle_layout_valid": true,
+  "obstacle_layout_attempts": 0,
+  "obstacle_positions_unity": {
+    "chair_0": [
+      -1.179,
+      0.470000267,
+      -0.367,
+      180
+    ],
+    "laundry_basket_0": [
+      0.331999958,
+      0.018,
+      -1.152,
+      230.531311
+    ],
+    "trashcan_0": [
+      -0.08700001,
+      0.006,
+      0.017,
+      122.59272
+    ],
+    "trashcan_1": [
+      1.286,
+      0.006,
+      -0.347,
+      122.59272
+    ]
+  },
+  "target_position_unity": [
+    2.3892,
+    0.7229,
+    0.6332
+  ],
+  "passed": true,
+  "elapsed_sec": 165.52475,
+  "wall_seconds": 167.52,
+  "unity_state": "stopped",
+  "unity_delivery_completed": true,
+  "ros_passed": true,
+  "full_task_evaluated": true,
+  "collision_count": 0,
+  "path_length_m": 19.996,
+  "replan_stats": {
+    "counts": {
+      "kept_current:periodic:candidate_blocked": 8,
+      "requested:periodic:": 50,
+      "kept_current:periodic:hysteresis_kept_current": 37,
+      "switched:blocked:blocked_detour": 4,
+      "ignored_failure:periodic:": 4,
+      "blocked_failure:blocked:": 1,
+      "switched:periodic:lower_obstacle_cost": 1
+    },
+    "switch_count": 5,
+    "switches": [
+      {
+        "req": 627095,
+        "t": 23406.3,
+        "trigger": "blocked",
+        "reason": "blocked_detour",
+        "blocked_dist": 0.5951385560867936,
+        "waypoints": 166
+      },
+      {
+        "req": 627097,
+        "t": 23484.7,
+        "trigger": "periodic",
+        "reason": "lower_obstacle_cost",
+        "blocked_dist": null,
+        "waypoints": 197
+      },
+      {
+        "req": 627097,
+        "t": 23488.91,
+        "trigger": "blocked",
+        "reason": "blocked_detour",
+        "blocked_dist": 1.8,
+        "waypoints": 160
+      },
+      {
+        "req": 627097,
+        "t": 23499.1,
+        "trigger": "blocked",
+        "reason": "blocked_detour",
+        "blocked_dist": 1.0441674260961777,
+        "waypoints": 103
+      },
+      {
+        "req": 627097,
+        "t": 23500.3,
+        "trigger": "blocked",
+        "reason": "blocked_detour",
+        "blocked_dist": 0.9726907526584913,
+        "waypoints": 93
+      }
+    ],
+    "blocked_failures": [
+      {
+        "req": 627097,
+        "t": 23481.49,
+        "n": 1,
+        "detail": "Nav2 replan finished with status 6."
+      }
+    ]
+  },
+  "report_path": "/home/ubuntu-22/x02-sim/validation/20261207_1502_phase2-replan-seed42/20261207_150805_572971_medicinebottle/result.json",
+  "error": null,
+  "detail": "delivery complete"
+}

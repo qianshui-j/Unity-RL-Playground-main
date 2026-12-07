@@ -18,10 +18,10 @@ Unity-RL-Playground/
 
 | 目录 / 文档 | 用途 | 是否需要 Unity Editor | 是否需要 ROS 2 |
 | --- | --- | --- | --- |
-| [环境配置指南.md](环境配置指南.md) | Windows + WSL2 仿真从零搭建、独立 Player 构建与日常 A→B→C→D 运行排查 | 按需（仅源码构建 Player 时） | 是（WSL2 Humble） |
+| [环境配置指南.md](环境配置指南.md) | Windows + WSL2 仿真从零搭建、独立 Player 构建、日常 A→B→C→D 运行与 RViz / 重规划实时监控 | 按需（仅源码构建 Player 时） | 是（WSL2 Humble） |
 | [AGENTS.md](AGENTS.md) | 仓库纯净度、仓库外运行目录、测试报告归档与清理安全红线 | 否 | 否 |
-| [GeWu-X2](GeWu-X2/) | 场景内完整演示：语音唤醒、定位、NavMesh 导航、抓取 | 是（2022.3） | 否 |
-| [Sim2Real/sim](Sim2Real/sim/) | 预构建 Player 负责物理/执行；ROS 负责视觉、导航、抓取与递送协调 | 否（用预构建 Player） | 是（Humble） |
+| [GeWu-X2](GeWu-X2/) | Unity 仿真场景工程：物理/步态/夹爪执行、可移动家具随机布局（BFS 预检）与操作界面 | 是（2022.3） | 否（完整递送需配合 ROS） |
+| [Sim2Real/sim](Sim2Real/sim/) | 预构建 Player 负责物理/执行；ROS 负责视觉、纯骨架静态图 + 双触发动态重规划导航、抓取与递送协调 | 否（用预构建 Player） | 是（Humble） |
 | [Sim2Real/real](Sim2Real/real/) | 真机视觉抓取与官方导航取水流程 | 否 | 是（Humble + AimDK） |
 | [test-reports](test-reports/) | 受 Git 追踪的轻量化仿真回归批次数据（`runs/`）与里程碑分析报告（`reports/`） | 否 | 否 |
 
@@ -29,14 +29,13 @@ Unity-RL-Playground/
 
 ## 快速入口
 
-### 1. GeWu-X2：Unity 编辑器演示
+### 1. GeWu-X2：Unity 仿真工程
 
-适合在本机直接打开场景、用语音或按键触发取药瓶 / 药盒 / 水杯 / 牛奶。
+适合在 Unity Editor 中查看或修改场景、导出纯骨架静态 Nav2 地图，或构建独立仿真 Player。
 
-1. Unity Hub 添加并打开 `GeWu-X2/`（推荐 `2022.3.62f3`）。
-2. 打开 `Assets/X02ElderCare/Scenes/demo.unity`，点击 Play。
-3. 语音：说「灵犀」唤醒后说目标词；或按住 `V` 使用百度 ASR。
-4. 快捷键：`1`–`4` 直接选择四个目标物品。
+1. Unity Hub 添加并打开 `GeWu-X2/`（推荐 `2022.3.62f3` / `2022.3.62f3c1`）。
+2. 打开 `Assets/Scenes/ElderCareSimulation.unity`，点击 Play（仅查看场地与操作界面；完整递送需联动外部 ROS 2 服务）。
+3. 种子 `42` 保留标定摆放与家具原位；非 `42` 种子确定性随机化目标摆放与 4 组可移动家具布局（内置 0.45 m 膨胀 BFS 全图可达性预检）。
 
 完整说明见 [GeWu-X2/README.md](GeWu-X2/README.md)。
 

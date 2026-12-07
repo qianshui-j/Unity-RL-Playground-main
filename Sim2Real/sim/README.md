@@ -56,6 +56,8 @@ bash example/ros2_humble.bash exec ros2 launch eldercare_delivery delivery.launc
 
 - [系统结构与运行职责](docs/architecture.md)
 - [ROS包分组与构建](example/README.md)
-- [递送运行包](example/ros2_ws/src/eldercare_delivery/README.md)
-- [比赛接口](docs/interfaces/competition.md)
+- [递送运行包（含双触发动态重规划与 RViz/监控脚本）](example/ros2_ws/src/eldercare_delivery/README.md)
+- [比赛接口](docs/interfaces/competition.md) / [导航接口](docs/interfaces/navigation.md) / [WebSocket 操作接口](docs/interfaces/operator.md)
 - [文档索引](docs/README.md)
+- [Windows + WSL2 环境配置、RViz 与重规划实时监控指南](../../环境配置指南.md)
+- [轻量化测试报告归档](../../test-reports/README.md)

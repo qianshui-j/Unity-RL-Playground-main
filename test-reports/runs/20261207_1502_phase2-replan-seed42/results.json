@@ -1,0 +1,405 @@
+[
+  {
+    "round": 1,
+    "target": "milk",
+    "target_index": 3,
+    "episode": 1,
+    "seed": 42,
+    "obstacle_layout_valid": true,
+    "obstacle_layout_attempts": 0,
+    "obstacle_positions_unity": {
+      "chair_0": [
+        -1.179,
+        0.470000267,
+        -0.367,
+        180
+      ],
+      "laundry_basket_0": [
+        0.331999958,
+        0.018,
+        -1.152,
+        230.531311
+      ],
+      "trashcan_0": [
+        -0.08700001,
+        0.006,
+        0.017,
+        122.59272
+      ],
+      "trashcan_1": [
+        1.286,
+        0.006,
+        -0.347,
+        122.59272
+      ]
+    },
+    "target_position_unity": [
+      1.7601,
+      0.8039,
+      1.334
+    ],
+    "passed": true,
+    "elapsed_sec": 181.30368,
+    "wall_seconds": 183.05,
+    "unity_state": "stopped",
+    "unity_delivery_completed": true,
+    "ros_passed": true,
+    "full_task_evaluated": true,
+    "collision_count": 0,
+    "path_length_m": 18.986,
+    "replan_stats": {
+      "counts": {
+        "requested:periodic:": 43,
+        "kept_current:periodic:hysteresis_kept_current": 36,
+        "switched:blocked:blocked_detour": 5,
+        "kept_current:periodic:candidate_blocked": 9
+      },
+      "switch_count": 5,
+      "switches": [
+        {
+          "req": 627091,
+          "t": 23221.9,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 0.6104374672556735,
+          "waypoints": 153
+        },
+        {
+          "req": 627093,
+          "t": 23308.9,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 1.7763029330526998,
+          "waypoints": 150
+        },
+        {
+          "req": 627093,
+          "t": 23310.3,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 0.4078427206108236,
+          "waypoints": 143
+        },
+        {
+          "req": 627093,
+          "t": 23318.9,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 1.0566563484627596,
+          "waypoints": 104
+        },
+        {
+          "req": 627093,
+          "t": 23319.9,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 1.1888552614511376,
+          "waypoints": 98
+        }
+      ],
+      "blocked_failures": []
+    },
+    "report_path": "/home/ubuntu-22/x02-sim/validation/20261207_1502_phase2-replan-seed42/20261207_150500_797492_milk/result.json",
+    "error": null,
+    "detail": "delivery complete"
+  },
+  {
+    "round": 2,
+    "target": "medicinebottle",
+    "target_index": 1,
+    "episode": 2,
+    "seed": 42,
+    "obstacle_layout_valid": true,
+    "obstacle_layout_attempts": 0,
+    "obstacle_positions_unity": {
+      "chair_0": [
+        -1.179,
+        0.470000267,
+        -0.367,
+        180
+      ],
+      "laundry_basket_0": [
+        0.331999958,
+        0.018,
+        -1.152,
+        230.531311
+      ],
+      "trashcan_0": [
+        -0.08700001,
+        0.006,
+        0.017,
+        122.59272
+      ],
+      "trashcan_1": [
+        1.286,
+        0.006,
+        -0.347,
+        122.59272
+      ]
+    },
+    "target_position_unity": [
+      2.3892,
+      0.7229,
+      0.6332
+    ],
+    "passed": true,
+    "elapsed_sec": 165.52475,
+    "wall_seconds": 167.52,
+    "unity_state": "stopped",
+    "unity_delivery_completed": true,
+    "ros_passed": true,
+    "full_task_evaluated": true,
+    "collision_count": 0,
+    "path_length_m": 19.996,
+    "replan_stats": {
+      "counts": {
+        "kept_current:periodic:candidate_blocked": 8,
+        "requested:periodic:": 50,
+        "kept_current:periodic:hysteresis_kept_current": 37,
+        "switched:blocked:blocked_detour": 4,
+        "ignored_failure:periodic:": 4,
+        "blocked_failure:blocked:": 1,
+        "switched:periodic:lower_obstacle_cost": 1
+      },
+      "switch_count": 5,
+      "switches": [
+        {
+          "req": 627095,
+          "t": 23406.3,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 0.5951385560867936,
+          "waypoints": 166
+        },
+        {
+          "req": 627097,
+          "t": 23484.7,
+          "trigger": "periodic",
+          "reason": "lower_obstacle_cost",
+          "blocked_dist": null,
+          "waypoints": 197
+        },
+        {
+          "req": 627097,
+          "t": 23488.91,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 1.8,
+          "waypoints": 160
+        },
+        {
+          "req": 627097,
+          "t": 23499.1,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 1.0441674260961777,
+          "waypoints": 103
+        },
+        {
+          "req": 627097,
+          "t": 23500.3,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 0.9726907526584913,
+          "waypoints": 93
+        }
+      ],
+      "blocked_failures": [
+        {
+          "req": 627097,
+          "t": 23481.49,
+          "n": 1,
+          "detail": "Nav2 replan finished with status 6."
+        }
+      ]
+    },
+    "report_path": "/home/ubuntu-22/x02-sim/validation/20261207_1502_phase2-replan-seed42/20261207_150805_572971_medicinebottle/result.json",
+    "error": null,
+    "detail": "delivery complete"
+  },
+  {
+    "round": 3,
+    "target": "medicinebox",
+    "target_index": 2,
+    "episode": 3,
+    "seed": 42,
+    "obstacle_layout_valid": true,
+    "obstacle_layout_attempts": 0,
+    "obstacle_positions_unity": {
+      "chair_0": [
+        -1.179,
+        0.470000267,
+        -0.367,
+        180
+      ],
+      "laundry_basket_0": [
+        0.331999958,
+        0.018,
+        -1.152,
+        230.531311
+      ],
+      "trashcan_0": [
+        -0.08700001,
+        0.006,
+        0.017,
+        122.59272
+      ],
+      "trashcan_1": [
+        1.286,
+        0.006,
+        -0.347,
+        122.59272
+      ]
+    },
+    "target_position_unity": [
+      1.884925,
+      0.7782999,
+      -0.423
+    ],
+    "passed": true,
+    "elapsed_sec": 259.682,
+    "wall_seconds": 260.65,
+    "unity_state": "stopped",
+    "unity_delivery_completed": true,
+    "ros_passed": true,
+    "full_task_evaluated": true,
+    "collision_count": 0,
+    "path_length_m": 21.257,
+    "replan_stats": {
+      "counts": {
+        "kept_current:periodic:hysteresis_kept_current": 82,
+        "requested:periodic:": 87,
+        "switched:blocked:blocked_detour": 4,
+        "kept_current:periodic:candidate_blocked": 9
+      },
+      "switch_count": 4,
+      "switches": [
+        {
+          "req": 627099,
+          "t": 23575.5,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 0.5951385560867936,
+          "waypoints": 170
+        },
+        {
+          "req": 627099,
+          "t": 23575.7,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 0,
+          "waypoints": 172
+        },
+        {
+          "req": 627101,
+          "t": 23728.69,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 0.9566766103640016,
+          "waypoints": 106
+        },
+        {
+          "req": 627101,
+          "t": 23732.7,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 0.8948765294120494,
+          "waypoints": 86
+        }
+      ],
+      "blocked_failures": []
+    },
+    "report_path": "/home/ubuntu-22/x02-sim/validation/20261207_1502_phase2-replan-seed42/20261207_151054_776539_medicinebox/result.json",
+    "error": null,
+    "detail": "delivery complete"
+  },
+  {
+    "round": 4,
+    "target": "cup",
+    "target_index": 0,
+    "episode": 4,
+    "seed": 42,
+    "obstacle_layout_valid": true,
+    "obstacle_layout_attempts": 0,
+    "obstacle_positions_unity": {
+      "chair_0": [
+        -1.179,
+        0.470000267,
+        -0.367,
+        180
+      ],
+      "laundry_basket_0": [
+        0.331999958,
+        0.018,
+        -1.152,
+        230.531311
+      ],
+      "trashcan_0": [
+        -0.08700001,
+        0.006,
+        0.017,
+        122.59272
+      ],
+      "trashcan_1": [
+        1.286,
+        0.006,
+        -0.347,
+        122.59272
+      ]
+    },
+    "target_position_unity": [
+      2.3698,
+      0.773,
+      0.3441
+    ],
+    "passed": true,
+    "elapsed_sec": 158.853455,
+    "wall_seconds": 160.34,
+    "unity_state": "stopped",
+    "unity_delivery_completed": true,
+    "ros_passed": true,
+    "full_task_evaluated": true,
+    "collision_count": 0,
+    "path_length_m": 19.622,
+    "replan_stats": {
+      "counts": {
+        "kept_current:periodic:hysteresis_kept_current": 35,
+        "requested:periodic:": 42,
+        "switched:blocked:blocked_detour": 3,
+        "kept_current:periodic:candidate_blocked": 8,
+        "ignored_failure:periodic:": 1
+      },
+      "switch_count": 3,
+      "switches": [
+        {
+          "req": 627103,
+          "t": 23840.8,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 0.5460084043307909,
+          "waypoints": 164
+        },
+        {
+          "req": 627105,
+          "t": 23904.8,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 1.182842792886685,
+          "waypoints": 179
+        },
+        {
+          "req": 627105,
+          "t": 23924.6,
+          "trigger": "blocked",
+          "reason": "blocked_detour",
+          "blocked_dist": 0.8301906196111899,
+          "waypoints": 96
+        }
+      ],
+      "blocked_failures": []
+    },
+    "report_path": "/home/ubuntu-22/x02-sim/validation/20261207_1502_phase2-replan-seed42/20261207_151519_042304_cup/result.json",
+    "error": null,
+    "detail": "delivery complete"
+  }
+]

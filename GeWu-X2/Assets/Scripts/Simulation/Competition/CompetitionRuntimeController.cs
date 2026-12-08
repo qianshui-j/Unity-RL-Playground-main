@@ -69,6 +69,9 @@ namespace NavigationSimulation
         public int ObstacleLayoutAttempts { get; private set; }
         public IReadOnlyDictionary<string, float[]> ObstaclePositionsUnity =>
             CopyObstaclePositionsUnity();
+        public bool TabletopDistractorsEnabled { get; private set; }
+        public IReadOnlyDictionary<string, float[]> DistractorPositionsUnity =>
+            CopyDistractorPositionsUnity();
         public ElderCareTargetItem ActiveTarget =>
             ActiveTargetIndex >= 0 && ActiveTargetIndex < targets.Count
                 ? targets[ActiveTargetIndex].Target
@@ -129,6 +132,12 @@ namespace NavigationSimulation
 
         readonly List<TargetSnapshot> targets = new List<TargetSnapshot>();
         readonly List<MovableObstacleSnapshot> movableObstacles = new List<MovableObstacleSnapshot>();
+        readonly Dictionary<string, GameObject> tabletopDistractors =
+            new Dictionary<string, GameObject>(StringComparer.Ordinal);
+        readonly Dictionary<string, float[]> activeDistractorPoses =
+            new Dictionary<string, float[]>(StringComparer.Ordinal);
+        GameObject tabletopDistractorRoot;
+        float targetOffsetRangeMeters = 0.04f;
         ObstacleLayoutPlanner.GridMap? cachedSkeletonGrid;
         bool skeletonGridLoadAttempted;
         ROSConnection ros;
@@ -204,6 +213,7 @@ namespace NavigationSimulation
 
         void Awake()
         {
+            ConfigureSceneOptionsFromCommandLine();
             localization = GetComponent<AimdkLocalizationPublisher>();
             mapServer = GetComponent<AimdkMapServer>();
             DisableManualGripperInput();
@@ -256,6 +266,11 @@ namespace NavigationSimulation
             EnsureDeliverySupportThickness();
             CaptureTargets();
             CaptureMovableObstacles();
+            if (TabletopDistractorsEnabled)
+            {
+                ApplyTabletopDistractors();
+                Physics.SyncTransforms();
+            }
             if (armHandController == null)
                 armHandController = GetComponent<AimdkArmHandController>();
             foreach (ElderCareZoneMarker marker in FindObjectsByType<ElderCareZoneMarker>(
@@ -470,6 +485,16 @@ namespace NavigationSimulation
         {
             if (agent != null)
                 agent.CompetitionFaulted -= HandleAgentFault;
+            if (tabletopDistractorRoot != null)
+            {
+                if (Application.isPlaying)
+                    Destroy(tabletopDistractorRoot);
+                else
+                    DestroyImmediate(tabletopDistractorRoot);
+                tabletopDistractorRoot = null;
+                tabletopDistractors.Clear();
+                activeDistractorPoses.Clear();
+            }
             Time.timeScale = previousTimeScale;
         }
 
@@ -646,6 +671,38 @@ namespace NavigationSimulation
                     return new TriggerResponse(true, Detail);
                 default:
                     return new TriggerResponse(false, "unknown operator command");
+            }
+        }
+
+        public TriggerResponse SetTabletopDistractors(bool enabled)
+        {
+            if (State != RuntimeState.Ready)
+                return new TriggerResponse(false, "distractor mode requires a ready episode");
+            TabletopDistractorsEnabled = enabled;
+            ApplyTabletopDistractors();
+            Physics.SyncTransforms();
+            Detail = enabled ? "tabletop distractors enabled" : "tabletop distractors disabled";
+            PublishState();
+            return new TriggerResponse(true, Detail);
+        }
+
+        void ConfigureSceneOptionsFromCommandLine()
+        {
+            string[] arguments = Environment.GetCommandLineArgs();
+            for (int i = 0; i < arguments.Length; i++)
+            {
+                if (string.Equals(arguments[i], "--tabletop-distractors", StringComparison.Ordinal))
+                {
+                    TabletopDistractorsEnabled = true;
+                }
+                else if (string.Equals(arguments[i], "--target-offset-range", StringComparison.Ordinal) &&
+                    i + 1 < arguments.Length &&
+                    float.TryParse(arguments[i + 1], NumberStyles.Float, CultureInfo.InvariantCulture,
+                        out float parsedRange) &&
+                    float.IsFinite(parsedRange))
+                {
+                    targetOffsetRangeMeters = Mathf.Clamp(parsedRange, 0f, 0.12f);
+                }
             }
         }
 
@@ -1290,7 +1347,8 @@ namespace NavigationSimulation
                 $"\"pause_requested\":{(PauseRequested ? "true" : "false")}," +
                 $"\"delivery_completed\":{(DeliveryCompleted ? "true" : "false")}," +
                 $"\"elapsed_sec\":{elapsed:F3},\"target_index\":{ActiveTargetIndex}," +
-                $"\"seed\":{Seed},\"detail\":\"{EscapeJson(Detail)}\"," +
+                $"\"seed\":{Seed},\"tabletop_distractors_enabled\":{(TabletopDistractorsEnabled ? "true" : "false")}," +
+                $"\"tabletop_distractor_count\":{activeDistractorPoses.Count},\"detail\":\"{EscapeJson(Detail)}\"," +
                 $"\"navigation_metrics\":{{\"path_length_m\":{pathLength:F3}," +
                 $"\"unsafe_command_sec\":{unsafeSeconds:F3}," +
                 $"\"limiter_interventions\":{violationCount}," +
@@ -1393,17 +1451,20 @@ namespace NavigationSimulation
             PublishState();
         }
 
-        static Vector3 SeededPlacementOffset(uint seed, int targetIndex)
+        static Vector3 SeededPlacementOffset(uint seed, int targetIndex) =>
+            SeededPlacementOffsetWithRange(seed, targetIndex, 0.04f);
+
+        static Vector3 SeededPlacementOffsetWithRange(uint seed, int targetIndex, float maxOffsetMeters)
         {
             // Preserve the established seed-42 placement for comparisons with older runs.
-            if (seed == 42)
+            if (seed == 42 || maxOffsetMeters <= 0f)
                 return Vector3.zero;
             uint mixed = seed ^ (unchecked((uint)(targetIndex + 1)) * 0x9E3779B9u);
             var random = new System.Random(unchecked((int)mixed));
             return new Vector3(
-                ((float)random.NextDouble() * 2f - 1f) * .04f,
+                ((float)random.NextDouble() * 2f - 1f) * maxOffsetMeters,
                 0f,
-                ((float)random.NextDouble() * 2f - 1f) * .04f);
+                ((float)random.NextDouble() * 2f - 1f) * maxOffsetMeters);
         }
 
         static Vector3 FitOffsetToSupport(Vector3 offset, Bounds bounds)
@@ -1439,7 +1500,7 @@ namespace NavigationSimulation
                 TargetSnapshot snapshot = targets[i];
                 if (snapshot.Target == null)
                     continue;
-                Vector3 offset = SeededPlacementOffset(Seed, i);
+                Vector3 offset = SeededPlacementOffsetWithRange(Seed, i, targetOffsetRangeMeters);
                 snapshot.Position = snapshot.BasePosition + FitOffsetToSupport(offset, snapshot.BaseBounds);
                 snapshot.Rotation = snapshot.BaseRotation;
                 snapshot.Target.ClearSupportContacts();
@@ -1453,7 +1514,141 @@ namespace NavigationSimulation
                 snapshot.Body.Sleep();
             }
             ApplySeededObstacleLayout();
+            ApplyTabletopDistractors();
             Physics.SyncTransforms();
+        }
+
+        public Dictionary<string, float[]> CopyDistractorPositionsUnity()
+        {
+            var result = new Dictionary<string, float[]>(activeDistractorPoses.Count, StringComparer.Ordinal);
+            foreach (KeyValuePair<string, float[]> entry in activeDistractorPoses)
+                result[entry.Key] = (float[])entry.Value.Clone();
+            return result;
+        }
+
+        void ApplyTabletopDistractors()
+        {
+            activeDistractorPoses.Clear();
+            if (!TabletopDistractorsEnabled)
+            {
+                foreach (GameObject item in tabletopDistractors.Values)
+                    if (item != null) item.SetActive(false);
+                return;
+            }
+
+            UpstreamTestScene.Configuration settings;
+            try
+            {
+                settings = UpstreamTestScene.Settings;
+            }
+            catch (InvalidOperationException)
+            {
+                return;
+            }
+
+            TabletopDistractorPlanner.TableSurface[] tables =
+                TabletopDistractorPlanner.BuildElderCareTables(settings.tables, settings.support_raise_m);
+            if (tables.Length == 0)
+                return;
+
+            var targetFootprints = new List<TabletopDistractorPlanner.Footprint2D>(targets.Count);
+            for (int i = 0; i < targets.Count; i++)
+            {
+                TargetSnapshot snapshot = targets[i];
+                if (snapshot.Target == null)
+                    continue;
+                Bounds bounds = TargetBounds(snapshot.Target);
+                targetFootprints.Add(new TabletopDistractorPlanner.Footprint2D(
+                    bounds.center.x,
+                    bounds.center.z,
+                    Mathf.Max(0.02f, bounds.extents.x),
+                    Mathf.Max(0.02f, bounds.extents.z)));
+            }
+
+            List<TabletopDistractorPlanner.DistractorPlacement> placements =
+                TabletopDistractorPlanner.Plan(
+                    tables,
+                    TabletopDistractorPlanner.DefaultElderCareSpecs(),
+                    targetFootprints,
+                    Seed);
+
+            if (tabletopDistractorRoot == null)
+                tabletopDistractorRoot = new GameObject("TabletopDistractors");
+
+            var placedIds = new HashSet<string>(StringComparer.Ordinal);
+            for (int i = 0; i < placements.Count; i++)
+            {
+                TabletopDistractorPlanner.DistractorPlacement placement = placements[i];
+                GameObject item = GetOrCreateDistractorObject(placement.Spec);
+                placedIds.Add(placement.Spec.Id);
+                Quaternion rotation = Quaternion.Euler(0f, placement.YawDegrees, 0f);
+                item.SetActive(true);
+                item.transform.SetPositionAndRotation(placement.PositionUnity, rotation);
+                Rigidbody body = item.GetComponent<Rigidbody>();
+                if (body != null)
+                {
+                    body.position = placement.PositionUnity;
+                    body.rotation = rotation;
+                    body.velocity = Vector3.zero;
+                    body.angularVelocity = Vector3.zero;
+                    body.Sleep();
+                }
+                activeDistractorPoses[placement.Spec.Id] = new[]
+                {
+                    placement.PositionUnity.x,
+                    placement.PositionUnity.y,
+                    placement.PositionUnity.z,
+                    placement.YawDegrees
+                };
+            }
+
+            foreach (KeyValuePair<string, GameObject> entry in tabletopDistractors)
+            {
+                if (!placedIds.Contains(entry.Key) && entry.Value != null)
+                    entry.Value.SetActive(false);
+            }
+
+            Debug.Log(
+                $"[TabletopDistractors] seed={Seed} placed={placements.Count} distractors.",
+                this);
+        }
+
+        GameObject GetOrCreateDistractorObject(TabletopDistractorPlanner.DistractorSpec spec)
+        {
+            if (tabletopDistractors.TryGetValue(spec.Id, out GameObject existing) && existing != null)
+                return existing;
+
+            PrimitiveType primitive = spec.Shape == TabletopDistractorPlanner.ShapeKind.Cylinder
+                ? PrimitiveType.Cylinder
+                : PrimitiveType.Cube;
+            GameObject item = GameObject.CreatePrimitive(primitive);
+            item.name = spec.Id;
+            item.isStatic = false;
+            item.transform.SetParent(tabletopDistractorRoot.transform, false);
+            item.transform.localScale = spec.Shape == TabletopDistractorPlanner.ShapeKind.Cylinder
+                ? new Vector3(spec.SizeMeters.x, spec.SizeMeters.y * 0.5f, spec.SizeMeters.z)
+                : spec.SizeMeters;
+
+            Renderer renderer = item.GetComponent<Renderer>();
+            if (renderer != null)
+            {
+                var block = new MaterialPropertyBlock();
+                renderer.GetPropertyBlock(block);
+                block.SetColor("_Color", spec.Color);
+                block.SetColor("_BaseColor", spec.Color);
+                renderer.SetPropertyBlock(block);
+            }
+
+            Rigidbody body = item.AddComponent<Rigidbody>();
+            body.mass = spec.MassKg;
+            body.drag = 0.5f;
+            body.angularDrag = 0.8f;
+            body.useGravity = true;
+            body.isKinematic = false;
+            body.collisionDetectionMode = CollisionDetectionMode.Continuous;
+
+            tabletopDistractors[spec.Id] = item;
+            return item;
         }
 
         public void Fail(string reason)

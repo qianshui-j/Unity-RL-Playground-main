@@ -17,9 +17,10 @@ Player 默认监听 `ws://127.0.0.1:8765/operator/`。通过
 
 响应包含 `id`、`success`、`message`、`episode_id`、`state`、
 `target_index`、`seed`、`pause_requested`、`delivery_completed`、`elapsed_sec`、
-`obstacle_layout_valid` 和 `obstacle_layout_attempts`。
+`obstacle_layout_valid`、`obstacle_layout_attempts` 和 `tabletop_distractors_enabled`。
 选中目标时还包含 `target_position_unity`（Unity 世界坐标的 x、y、z），
 存在可移动家具时还包含 `obstacle_positions_unity`（按家具 `obstacleId` 映射当前 `[x, y, z, yaw_deg]`），
+开启桌面干扰物时还包含 `distractor_positions_unity`（按干扰物 ID 映射 `[x, y, z, yaw_deg]`），
 可用于在开跑前核对种子对应的实际摆放与全图可达性预检结果。
 所有修改请求必须携带当前 `episode_id`，
 旧回合命令会被拒绝。请求按 Unity 主线程顺序执行。
@@ -40,6 +41,7 @@ Player 默认监听 `ws://127.0.0.1:8765/operator/`。通过
 | `resume` | 无 | 取消尚未完成的暂停请求，或在 Paused 时继续仿真 |
 | `select_target` | `target_index` | 仅 Ready；目标索引 0..3 |
 | `set_seed` | `seed` | 仅 Ready；种子为 uint32 |
+| `set_distractors` | `enabled` | 仅 Ready；布尔值，开关桌面干扰物（也支持启动参数 `--tabletop-distractors`） |
 | `start_practice` | 无 | 仅 Ready；开始本地练习计时 |
 
 目标顺序为水杯、药瓶、药盒、牛奶。无效 JSON、未知命令、非法参数、

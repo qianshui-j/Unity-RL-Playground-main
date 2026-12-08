@@ -43,6 +43,7 @@ public class OperatorWebSocketTests
     public void TearDown()
     {
         ServerType.GetMethod("OnDestroy", Private).Invoke(server, null);
+        RuntimeType.GetMethod("OnDestroy", Private).Invoke(runtime, null);
         UnityEngine.Object.DestroyImmediate(host);
         Time.timeScale = 1;
     }
@@ -109,6 +110,27 @@ public class OperatorWebSocketTests
         Assert.That(Send("{\"command\":\"set_seed\",\"episode_id\":1,\"seed\":77}").success, Is.True);
         Assert.That(Send("{\"command\":\"reset\",\"episode_id\":1}").success, Is.True);
         Assert.That(RuntimeType.GetProperty("Seed").GetValue(runtime), Is.EqualTo(77u));
+    }
+
+    [Test]
+    public void SetDistractorsTogglesModeInReadyStateAndRejectsInvalidPayloads()
+    {
+        SetState("Ready");
+        Assert.That(Send("{\"command\":\"set_distractors\",\"episode_id\":1}").success, Is.False);
+        Assert.That(Send("{\"command\":\"set_distractors\",\"episode_id\":1,\"enabled\":\"yes\"}").success, Is.False);
+
+        string enabledJson = (string)ServerType.GetMethod("HandleCommand")
+            .Invoke(server, new object[] { "{\"command\":\"set_distractors\",\"episode_id\":1,\"enabled\":true}" });
+        StringAssert.Contains("\"success\":true", enabledJson);
+        StringAssert.Contains("\"tabletop_distractors_enabled\":true", enabledJson);
+
+        string disabledJson = (string)ServerType.GetMethod("HandleCommand")
+            .Invoke(server, new object[] { "{\"command\":\"set_distractors\",\"episode_id\":1,\"enabled\":false}" });
+        StringAssert.Contains("\"success\":true", disabledJson);
+        StringAssert.Contains("\"tabletop_distractors_enabled\":false", disabledJson);
+
+        SetState("Running");
+        Assert.That(Send("{\"command\":\"set_distractors\",\"episode_id\":1,\"enabled\":true}").success, Is.False);
     }
 
     [Test]

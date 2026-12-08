@@ -12,7 +12,7 @@ from rclpy.parameter import Parameter
 from rclpy.qos import DurabilityPolicy, QoSProfile, ReliabilityPolicy, qos_profile_sensor_data
 from rclpy.time import Time
 from rosidl_runtime_py.convert import message_to_ordereddict
-from sensor_msgs.msg import Image
+from sensor_msgs.msg import CameraInfo, Image
 from std_msgs.msg import String
 from std_srvs.srv import SetBool, Trigger
 from tf2_ros import TransformListener
@@ -63,6 +63,8 @@ class SensorState(Node):
             ('odom', Odometry, '/odom'),
             ('rgb', Image, '/aima/hal/sensor/rgbd_head_front/rgb_image'),
             ('depth', Image, '/aima/hal/sensor/rgbd_head_front/depth_image'),
+            ('rgb_camera_info', CameraInfo, '/aima/hal/sensor/rgbd_head_front/rgb_camera_info'),
+            ('depth_camera_info', CameraInfo, '/aima/hal/sensor/rgbd_head_front/depth_camera_info'),
         ]:
             self.create_subscription(
                 typ,

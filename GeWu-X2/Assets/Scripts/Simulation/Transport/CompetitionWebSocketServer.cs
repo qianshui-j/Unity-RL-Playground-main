@@ -27,6 +27,7 @@ namespace NavigationSimulation
             public uint episode_id;
             public int target_index;
             public uint seed;
+            public bool enabled;
         }
 
         [Serializable]
@@ -48,6 +49,9 @@ namespace NavigationSimulation
             public int obstacle_layout_attempts;
             [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
             public Dictionary<string, float[]> obstacle_positions_unity;
+            public bool tabletop_distractors_enabled;
+            [JsonProperty(NullValueHandling = NullValueHandling.Ignore)]
+            public Dictionary<string, float[]> distractor_positions_unity;
         }
 
         sealed class PendingCommand
@@ -314,6 +318,8 @@ namespace NavigationSimulation
                     }
                     if (payload["seed"] != null || command.command == "set_seed")
                         command.seed = ReadUnsigned(payload, "seed");
+                    if (command.command == "set_distractors")
+                        command.enabled = ReadBool(payload, "enabled");
                 }
                 response.id = command.id;
                 if (command.command == "status")
@@ -322,8 +328,10 @@ namespace NavigationSimulation
                     response.message = "episode_id does not match the current episode";
                 else
                 {
-                    TriggerResponse result = runtime.ExecuteOperatorCommand(
-                        command.command, command.target_index, command.seed);
+                    TriggerResponse result = command.command == "set_distractors"
+                        ? runtime.SetTabletopDistractors(command.enabled)
+                        : runtime.ExecuteOperatorCommand(
+                            command.command, command.target_index, command.seed);
                     response.success = result.success;
                     response.message = result.message;
                 }
@@ -352,6 +360,12 @@ namespace NavigationSimulation
             {
                 response.obstacle_positions_unity = obstaclePositions;
             }
+            response.tabletop_distractors_enabled = runtime.TabletopDistractorsEnabled;
+            Dictionary<string, float[]> distractorPositions = runtime.CopyDistractorPositionsUnity();
+            if (distractorPositions.Count > 0)
+            {
+                response.distractor_positions_unity = distractorPositions;
+            }
             response.id = response.id ?? string.Empty;
             response.message = response.message ?? string.Empty;
             return JsonConvert.SerializeObject(response, Formatting.None);
@@ -364,6 +378,14 @@ namespace NavigationSimulation
                 !uint.TryParse(value.ToString(), out uint result))
                 throw new ArgumentException(field + " must be an unsigned 32-bit integer");
             return result;
+        }
+
+        static bool ReadBool(JObject payload, string field)
+        {
+            JToken value = payload[field];
+            if (value == null || value.Type != JTokenType.Boolean)
+                throw new ArgumentException(field + " must be a boolean");
+            return (bool)value;
         }
 
         void OnDisable()

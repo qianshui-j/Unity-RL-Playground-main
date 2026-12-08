@@ -42,6 +42,7 @@ install_python_entry(aimdk_velocity_bridge eldercare_delivery.navigation.velocit
 install_python_entry(localization_initializer eldercare_delivery.navigation.localization_initializer)
 install_python_entry(navigation_startup_gate eldercare_delivery.navigation.startup_gate)
 install_python_entry(wasd_teleop eldercare_delivery.navigation.teleop)
+install_python_entry(upper_body_teleop eldercare_delivery.workflow.upper_body_teleop)
 
 install(DIRECTORY launch config maps rviz
   DESTINATION share/${PROJECT_NAME}

@@ -65,9 +65,24 @@ def task_failure_detail(error, competition, control, received_at, now):
 
 
 class DeliveryCoordinator(Delivery):
-    def __init__(self, output_root, *, worker_port=8766):
+    def __init__(
+        self,
+        output_root,
+        *,
+        worker_port=8766,
+        grasp_backend='baseline',
+        openai_model=None,
+        openai_base_url=None,
+        openai_key_file=None,
+    ):
         output_root.mkdir(parents=True, exist_ok=True)
-        super().__init__(output_root)
+        super().__init__(
+            output_root,
+            grasp_backend=grasp_backend,
+            openai_model=openai_model,
+            openai_base_url=openai_base_url,
+            openai_key_file=openai_key_file,
+        )
         self.output_root = output_root
         self.output = None
         self.detail = PHASE_DETAILS['ready']
@@ -97,6 +112,11 @@ class DeliveryCoordinator(Delivery):
         self.detector_config = json.loads(detector_config().read_text())
         self.worker_port = worker_port
         self.detector_ready = False
+        self.openai_ready = False
+        if self.grasp_backend == 'openai':
+            from ..workflow.llm_grasp_agent import openai_credentials_available
+
+            self.openai_ready = openai_credentials_available(self.openai_key_file)
         self.task_episode = None
         self.seen_episodes = set()
         self.create_timer(0.1, self.observe_episode)
@@ -153,7 +173,15 @@ class DeliveryCoordinator(Delivery):
 
     def refresh_readiness(self):
         refresh_nav_lifecycle(self)
-        self.detector_ready = health(self.worker_port, self.detector_config)
+        if getattr(self, 'grasp_backend', 'baseline') == 'openai':
+            from ..workflow.llm_grasp_agent import openai_credentials_available
+
+            self.openai_ready = openai_credentials_available(
+                getattr(self, 'openai_key_file', None)
+            )
+            self.detector_ready = self.openai_ready
+        else:
+            self.detector_ready = health(self.worker_port, self.detector_config)
 
     def player_ready(self):
         now = time.monotonic()
@@ -185,6 +213,16 @@ class DeliveryCoordinator(Delivery):
         )
 
     def manipulation_ready(self):
+        if getattr(self, 'grasp_backend', 'baseline') == 'openai':
+            return (
+                self.player_ready()
+                and getattr(self, 'openai_ready', False)
+                and self.command.client.server_is_ready()
+                and all(
+                    key in self.latest
+                    for key in ('rgb', 'depth', 'rgb_camera_info', 'depth_camera_info')
+                )
+            )
         return (
             self.player_ready()
             and self.detector_ready
@@ -542,7 +580,13 @@ class DeliveryCoordinator(Delivery):
         for name in ('arm_feedforward', 'last_arm_command', 'initial_target_height_m'):
             if hasattr(self, name):
                 delattr(self, name)
-        result = {'passed': False, 'target': target, 'seed': seed, 'full_task_evaluated': True}
+        result = {
+            'passed': False,
+            'target': target,
+            'seed': seed,
+            'grasp_backend': getattr(self, 'grasp_backend', 'baseline'),
+            'full_task_evaluated': True,
+        }
         try:
             run_delivery(self, target, seed=seed, result=result)
         except Exception as error:
@@ -596,6 +640,10 @@ def main():
         default=repository_root() / 'validation' / f'delivery_{datetime.now():%Y%m%d_%H%M%S_%f}',
     )
     parser.add_argument('--worker-port', type=int, default=8766)
+    parser.add_argument('--grasp-backend', choices=('baseline', 'openai'), default='baseline')
+    parser.add_argument('--openai-model', default=None)
+    parser.add_argument('--openai-base-url', default=None)
+    parser.add_argument('--openai-key-file', default=None)
     args = parser.parse_args()
     if not 1 <= args.worker_port <= 65535:
         parser.error('worker port must be 1..65535')
@@ -606,7 +654,16 @@ def main():
             'requires the configured simulation ROS domain and loopback-only DDS transport'
         )
     rclpy.init()
-    node = DeliveryCoordinator(args.output_root, worker_port=args.worker_port)
+    extra_kwargs = {}
+    if args.grasp_backend != 'baseline':
+        extra_kwargs['grasp_backend'] = args.grasp_backend
+    if args.openai_model is not None:
+        extra_kwargs['openai_model'] = args.openai_model
+    if args.openai_base_url is not None:
+        extra_kwargs['openai_base_url'] = args.openai_base_url
+    if args.openai_key_file is not None:
+        extra_kwargs['openai_key_file'] = args.openai_key_file
+    node = DeliveryCoordinator(args.output_root, worker_port=args.worker_port, **extra_kwargs)
     executor = rclpy.get_global_executor()
     executor.add_node(node)
     exiting = False

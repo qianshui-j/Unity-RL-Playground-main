@@ -35,6 +35,10 @@ def generate_launch_description():
             LaunchConfiguration('output_root'),
             '--worker-port',
             LaunchConfiguration('worker_port'),
+            '--grasp-backend',
+            LaunchConfiguration('grasp_backend'),
+            '--openai-model',
+            LaunchConfiguration('openai_model'),
         ],
         output='screen',
     )
@@ -56,6 +60,10 @@ def generate_launch_description():
                 'output_root', default_value=str(validation / f'delivery_{stamp}')
             ),
             DeclareLaunchArgument('worker_port', default_value='8766'),
+            DeclareLaunchArgument(
+                'grasp_backend', default_value='baseline', choices=['baseline', 'openai']
+            ),
+            DeclareLaunchArgument('openai_model', default_value='gpt-4o'),
             RegisterEventHandler(OnProcessExit(target_action=ready, on_exit=after_ready)),
             ready,
         ]

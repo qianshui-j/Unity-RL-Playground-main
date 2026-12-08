@@ -42,8 +42,20 @@ DEPARTURE_CLEARANCE_M = 0.80
 
 
 class Delivery(RuntimeObservation):
-    def __init__(self, output):
+    def __init__(
+        self,
+        output,
+        *,
+        grasp_backend='baseline',
+        openai_model=None,
+        openai_base_url=None,
+        openai_key_file=None,
+    ):
         super().__init__(output, use_bench_time=True)
+        self.grasp_backend = grasp_backend
+        self.openai_model = openai_model
+        self.openai_base_url = openai_base_url
+        self.openai_key_file = openai_key_file
         self.nav_pub = self.create_publisher(
             NavigationGoal, '/eldercare/navigation_executor/goal', 10
         )
@@ -244,6 +256,8 @@ class Delivery(RuntimeObservation):
         print('GRASP', item['stage'], item['detail'], flush=True)
 
     def grasp(self, target):
+        if getattr(self, 'grasp_backend', 'baseline') == 'openai':
+            return self.grasp_openai(target)
         self.phase('picking')
         self.wait(lambda: self.latest['control'].get('standing'), 'standing at table', 15)
         from .handoff import require_table_facing, yaw_of
@@ -296,6 +310,84 @@ class Delivery(RuntimeObservation):
         )
         if result.status != 4 or not result.result.success:
             raise RuntimeError(result.result.error)
+        completed_at = time.monotonic()
+        self.wait(
+            lambda: not self.healthy()
+            or (
+                self.received.get('competition', 0.0) > completed_at
+                and self.latest['competition']['judge_metrics']['target_held']
+            ),
+            'fresh physical grasp confirmation',
+            3.0,
+        )
+        if not self.healthy() or not self.latest['competition']['judge_metrics']['target_held']:
+            raise RuntimeError('object not physically held')
+        from .claw_hold import wait_for_claw_hold
+
+        wait_for_claw_hold(self)
+
+    def grasp_openai(self, target):
+        self.phase('picking')
+        self.wait(lambda: self.latest['control'].get('standing'), 'standing at table', 15)
+        from .handoff import require_table_facing, yaw_of
+
+        self.wait(
+            lambda: self.latest.get('odom') is not None
+            and 0 <= time.monotonic() - self.received.get('odom', 0.0) < 0.5,
+            'fresh table-facing grasp pose',
+            2.0,
+        )
+        require_table_facing(target, yaw_of(self.latest['odom'].pose.pose))
+        self.mode('UPPERBODY_REMOTE_SPLIT')
+        self.arm(INITIAL)
+        from .placement import wait_arm_tracking
+
+        wait_arm_tracking(self, INITIAL, 'OpenAI grasp initial pose tracking', tolerance=0.01)
+
+        from .llm_grasp_agent import OpenAIChatClient, OpenAIGraspAgent, load_openai_config
+        from .llm_grasp_tools import GraspToolExecutor
+
+        config = load_openai_config(
+            key_file=getattr(self, 'openai_key_file', None),
+            model_override=getattr(self, 'openai_model', None),
+            base_url_override=getattr(self, 'openai_base_url', None),
+        )
+        solver = self.grasp_handoff.solver if hasattr(self, 'grasp_handoff') else None
+        tools = GraspToolExecutor(self, target, solver=solver)
+        client = OpenAIChatClient(config)
+
+        def record_llm_event(event):
+            if self.collect:
+                self.evidence.write(
+                    json.dumps(
+                        dict(
+                            wall=time.monotonic(),
+                            sim=self.physical_time(),
+                            topic='llm_grasp',
+                            value=event,
+                        ),
+                        ensure_ascii=False,
+                    )
+                    + '\n'
+                )
+                self.evidence.flush()
+            self.feedback.append(dict(wall=time.monotonic(), stage='llm', detail=event))
+
+        import rclpy
+
+        agent = OpenAIGraspAgent(
+            tools,
+            client,
+            max_turns=config.max_turns,
+            max_wall_sec=config.max_wall_sec,
+            event_recorder=record_llm_event,
+            spin_callback=lambda: rclpy.spin_once(self, timeout_sec=0.02),
+            cancel_requested=lambda: not self.healthy(),
+        )
+        outcome = agent.run(target)
+        self.grasp_result = outcome
+        if not outcome.get('success'):
+            raise RuntimeError(outcome.get('error', 'OpenAI grasp failed'))
         completed_at = time.monotonic()
         self.wait(
             lambda: not self.healthy()
@@ -376,7 +468,21 @@ def run_delivery(node, target, seed=None, result=None):
     )
     node.nav(GOALS[target], NavigationGoal.TRANSIT)
 
-    approach_for_grasp(node, target, GOALS[target], INITIAL)
+    if getattr(node, 'grasp_backend', 'baseline') == 'openai':
+        from .handoff import require_table_facing
+
+        node.wait(
+            lambda: node.latest.get('odom') is not None
+            and 0 <= time.monotonic() - node.received.get('odom', 0.0) < 0.5,
+            'fresh arrival odometry for OpenAI grasp',
+            5.0,
+        )
+        arrived_pose = node.latest['odom'].pose.pose
+        arrived_yaw = yaw_of(arrived_pose)
+        require_table_facing(target, arrived_yaw)
+        node.parking_pose = (arrived_pose.position.x, arrived_pose.position.y, arrived_yaw)
+    else:
+        approach_for_grasp(node, target, GOALS[target], INITIAL)
     result['table'] = node.latest['bench']
     node.phase('arrived')
     node.grasp(target)

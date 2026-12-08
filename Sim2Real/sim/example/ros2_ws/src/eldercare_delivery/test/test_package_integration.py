@@ -90,6 +90,7 @@ def test_navigation_action_resolves_and_preserves_route_contract():
         ('localization_initializer', 'navigation.localization_initializer'),
         ('navigation_startup_gate', 'navigation.startup_gate'),
         ('wasd_teleop', 'navigation.teleop'),
+        ('upper_body_teleop', 'workflow.upper_body_teleop'),
     ],
 )
 def test_installed_entry_points_resolve_to_existing_package_modules(executable, module):

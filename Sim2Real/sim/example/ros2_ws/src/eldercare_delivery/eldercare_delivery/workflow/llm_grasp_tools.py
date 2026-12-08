@@ -45,6 +45,9 @@ APPROACH_STEPS = 4
 LIFT_STEPS = 4
 GRIP_CLOSE_POSITION = 0.10
 GRID_STEP_PX = 80
+MAX_FORWARD_ADJUST_M = 0.07
+FORWARD_ADJUST_MAX_EXCESS_M = 0.08
+FAR_REACH_IK_X_THRESHOLD_M = 0.325
 
 TARGET_DESCRIPTIONS_EN = {
     'cup': (
@@ -386,6 +389,8 @@ class GraspToolExecutor:
         self.holding_confirmed = False
         self.backoff_total_m = 0.0
         self.max_backoff_m = 0.10
+        self.forward_adjust_total_m = 0.0
+        self.max_forward_adjust_m = MAX_FORWARD_ADJUST_M
 
     def _spin_sleep(self, seconds: float) -> None:
         end = time.monotonic() + max(0.0, seconds)
@@ -495,6 +500,45 @@ class GraspToolExecutor:
         self.backoff_total_m += step
         self.node.parking_pose = goal
         return True, f'backed off {step:.3f} m safely; call look() to re-observe before grasping'
+
+    def _perform_safe_forward_adjust(self, distance_m: float) -> tuple[bool, str]:
+        remaining = self.max_forward_adjust_m - self.forward_adjust_total_m
+        step = min(0.04, max(0.02, float(distance_m)), remaining)
+        if step < 0.02 - 1e-6:
+            max_cm = int(round(self.max_forward_adjust_m * 100))
+            return False, f'forward adjust budget exhausted ({max_cm} cm max)'
+        odom = self.node.latest.get('odom')
+        if odom is None:
+            return False, 'odometry unavailable for forward adjust'
+        if self.arm_state_label != 'folded':
+            current_arm = self._fresh_arm_pos()
+            self._execute_right_hand(1.0, 0.5)
+            self._execute_arm_segment(current_arm, INITIAL, 1.2, (0.0, 1.0))
+            self.arm_state_label = 'folded'
+        pose = odom.pose.pose
+        q = pose.orientation
+        yaw = math.atan2(2.0 * (q.w * q.z + q.x * q.y), 1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+        goal = (
+            pose.position.x + step * math.cos(yaw),
+            pose.position.y + step * math.sin(yaw),
+            yaw,
+        )
+        from eldercare_delivery.msg import NavigationGoal
+
+        self.node.mode('STAND_DEFAULT')
+        self.node.nav(goal, NavigationGoal.GRASP_ADJUST)
+        self.node.wait(
+            lambda: self.node.latest['control'].get('standing'),
+            'standing after forward adjust',
+            15,
+        )
+        self.node.mode('UPPERBODY_REMOTE_SPLIT')
+        self.forward_adjust_total_m += step
+        self.node.parking_pose = goal
+        return True, (
+            f'moved forward {step:.3f} m safely (total +{self.forward_adjust_total_m:.3f} m); '
+            'call look() to re-observe before grasping'
+        )
 
     def look(self, *, head_yaw: float = 0.0, head_pitch: float = 0.0) -> dict[str, Any]:
         """Capture fresh RGB-D frame, render labeled grid overlay, and return robot telemetry."""
@@ -610,7 +654,9 @@ class GraspToolExecutor:
         z_off = float(np.clip(z_offset_m, -0.04, 0.04)) + float(self.target_offsets.get('vertical', 0.0))
 
         # Gripper base sits GRIPPER_REACH_M (0.10 m) behind the fingertip grasp center.
-        grasp_x = float(point_base[0]) - GRIPPER_REACH_M + x_off
+        base_grasp_x = float(point_base[0]) - GRIPPER_REACH_M + extra_forward
+        raw_grasp_x = float(point_base[0]) - GRIPPER_REACH_M + x_off
+        grasp_x = raw_grasp_x
         grasp_y = float(point_base[1]) + y_off
         grasp_z = float(np.clip(DEFAULT_GRASP_PLANE_Z + z_off, 0.125, 0.190))
 
@@ -627,26 +673,63 @@ class GraspToolExecutor:
                     'Verify you selected the right target object and not a neighboring distractor.'
                 ),
             }
-        if grasp_x < low_x:
-            ok, msg = self._perform_safe_backoff(low_x + 0.05 - grasp_x)
+        if raw_grasp_x < low_x:
+            ok, msg = self._perform_safe_backoff(low_x + 0.05 - raw_grasp_x)
             return {
                 'success': False,
                 'backed_off': ok,
                 'target_3d_base_link': [round(float(v), 4) for v in point_base],
-                'error': f'Target too close (grasp_x={grasp_x:.3f} < {low_x:.2f} m): {msg}',
+                'error': f'Target too close (grasp_x={raw_grasp_x:.3f} < {low_x:.2f} m): {msg}',
             }
-        if grasp_x > high_x + 0.015:
+        if raw_grasp_x > high_x + FORWARD_ADJUST_MAX_EXCESS_M:
             return {
                 'success': False,
                 'target_3d_base_link': [round(float(v), 4) for v in point_base],
-                'planned_ee_xyz': [round(grasp_x, 4), round(grasp_y, 4), round(grasp_z, 4)],
+                'planned_ee_xyz': [round(raw_grasp_x, 4), round(grasp_y, 4), round(grasp_z, 4)],
                 'error': (
-                    f'Selected pixel ({u:.0f}, {v:.0f}) maps to grasp_x={grasp_x:.3f} m > '
-                    f'{high_x:.2f} m (beyond right-arm reach). Check if you clicked a background '
-                    'object or far edge; choose the front/center of the actual target object.'
+                    f'Selected pixel ({u:.0f}, {v:.0f}) maps to grasp_x={raw_grasp_x:.3f} m > '
+                    f'{high_x:.2f} m (far beyond right-arm reach). Check if you clicked a '
+                    'background object or far edge; choose the front/center of the actual '
+                    'target object and do NOT use positive x_offset_m.'
                 ),
             }
-        grasp_x = min(grasp_x, high_x - 0.008)
+        if raw_grasp_x > high_x + 0.005:
+            if x_offset_m > 0.005 and base_grasp_x <= high_x:
+                return {
+                    'success': False,
+                    'target_3d_base_link': [round(float(v), 4) for v in point_base],
+                    'planned_ee_xyz': [round(raw_grasp_x, 4), round(grasp_y, 4), round(grasp_z, 4)],
+                    'error': (
+                        f'Positive x_offset_m={x_offset_m:+.3f} m pushed grasp_x={raw_grasp_x:.3f} '
+                        f'm beyond right-arm reach ({high_x:.2f} m). Target is too far; remove '
+                        'positive x_offset_m (use 0 or a small negative x_offset_m) and retry.'
+                    ),
+                }
+            ok, msg = self._perform_safe_forward_adjust(raw_grasp_x - (high_x - 0.035))
+            if ok:
+                return {
+                    'success': False,
+                    'moved_forward': True,
+                    'target_3d_base_link': [round(float(v), 4) for v in point_base],
+                    'planned_ee_xyz': [round(raw_grasp_x, 4), round(grasp_y, 4), round(grasp_z, 4)],
+                    'error': (
+                        f'Target too far for right-arm reach (grasp_x={raw_grasp_x:.3f} > '
+                        f'{high_x:.2f} m): {msg}. Do NOT add positive x_offset_m on retry.'
+                    ),
+                }
+            return {
+                'success': False,
+                'moved_forward': False,
+                'target_3d_base_link': [round(float(v), 4) for v in point_base],
+                'planned_ee_xyz': [round(raw_grasp_x, 4), round(grasp_y, 4), round(grasp_z, 4)],
+                'error': (
+                    f'Target too far for right-arm reach (grasp_x={raw_grasp_x:.3f} > '
+                    f'{high_x:.2f} m; {msg}). Do NOT increase x_offset_m; try a small '
+                    'negative x_offset_m (e.g. -0.02) or choose the front/center pixel '
+                    'of the actual target object.'
+                ),
+            }
+        grasp_x = min(raw_grasp_x, high_x - 0.008)
 
         pre_xyz = [max(0.16, grasp_x - PRE_GRASP_STANDOFF_M), grasp_y, grasp_z + PRE_GRASP_UPWARD_M]
         approach_waypoints = []
@@ -671,11 +754,53 @@ class GraspToolExecutor:
                 approach_arms.append(solved)
                 prev_seed = solved
         except RuntimeError as error:
+            if raw_grasp_x >= FAR_REACH_IK_X_THRESHOLD_M:
+                if x_offset_m > 0.005 and base_grasp_x < FAR_REACH_IK_X_THRESHOLD_M:
+                    return {
+                        'success': False,
+                        'target_3d_base_link': [round(float(v), 4) for v in point_base],
+                        'planned_ee_xyz': [round(grasp_x, 4), round(grasp_y, 4), round(grasp_z, 4)],
+                        'error': (
+                            f'{error}. Target is TOO FAR because positive '
+                            f'x_offset_m={x_offset_m:+.3f} m pushed grasp_x={raw_grasp_x:.3f} m '
+                            'to the far right-arm reach limit. Remove positive x_offset_m '
+                            '(use 0 or a small negative value) and retry.'
+                        ),
+                    }
+                ok, msg = self._perform_safe_forward_adjust(max(0.03, raw_grasp_x - 0.315))
+                if ok:
+                    return {
+                        'success': False,
+                        'moved_forward': True,
+                        'target_3d_base_link': [round(float(v), 4) for v in point_base],
+                        'planned_ee_xyz': [round(grasp_x, 4), round(grasp_y, 4), round(grasp_z, 4)],
+                        'error': (
+                            f'{error}. Target is near/beyond the far right-arm reach limit '
+                            f'(grasp_x={raw_grasp_x:.3f} m): {msg}. '
+                            'Do NOT add positive x_offset_m on retry.'
+                        ),
+                    }
+                return {
+                    'success': False,
+                    'moved_forward': False,
+                    'target_3d_base_link': [round(float(v), 4) for v in point_base],
+                    'planned_ee_xyz': [round(grasp_x, 4), round(grasp_y, 4), round(grasp_z, 4)],
+                    'error': (
+                        f'{error}. Target is TOO FAR (near/beyond far right-arm reach limit '
+                        f'at grasp_x={raw_grasp_x:.3f} m; {msg}). Do NOT increase x_offset_m; '
+                        'try a small negative x_offset_m (e.g. -0.015 to -0.025) or slightly '
+                        'higher z_offset_m (e.g. +0.01) after re-checking with look().'
+                    ),
+                }
             return {
                 'success': False,
                 'target_3d_base_link': [round(float(v), 4) for v in point_base],
                 'planned_ee_xyz': [round(grasp_x, 4), round(grasp_y, 4), round(grasp_z, 4)],
-                'error': str(error),
+                'error': (
+                    f'{error}. Requested pose (x={grasp_x:.3f}, y={grasp_y:.3f}, '
+                    f'z={grasp_z:.3f} m) is outside right-arm IK workspace. Call look() to '
+                    'verify the target pixel (u, v) and avoid pushing x farther away.'
+                ),
             }
 
         # Execute collision-safe sequence: ensure folded -> open right claw -> pre-grasp -> approach

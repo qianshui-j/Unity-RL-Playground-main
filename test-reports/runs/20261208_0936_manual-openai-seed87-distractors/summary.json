@@ -1,0 +1,38 @@
+{
+  "batch": "20261208_0936_manual-openai-seed87-distractors",
+  "mode": "manual-demo",
+  "grasp_backend": "openai",
+  "model": "gpt-4o",
+  "seed": 87,
+  "tabletop_distractors_enabled": true,
+  "distractor_count": 5,
+  "test_window_local": {
+    "start": "2026-12-08T09:36:15+08:00",
+    "end": "2026-12-08T09:47:33+08:00"
+  },
+  "total_rounds": 4,
+  "passed_rounds": 3,
+  "pass_rate": 75.0,
+  "collision_total": 0,
+  "mean_pass_elapsed_sec": 180.65,
+  "max_pass_elapsed_sec": 214.88,
+  "by_target": {
+    "cup": {
+      "total": 1,
+      "passed": 1
+    },
+    "medicinebox": {
+      "total": 1,
+      "passed": 1
+    },
+    "milk": {
+      "total": 1,
+      "passed": 1
+    },
+    "medicinebottle": {
+      "total": 1,
+      "passed": 0
+    }
+  },
+  "notes": "Manual 4-object run with seed=87 and 5 tabletop distractors using gpt-4o before adding bounded forward adjustment for far-reach IK failures. cup/medicinebox/milk all passed in 3 LLM turns with 0 collisions; medicinebottle failed at far right-arm reach boundary (grasp_x=0.356 clamped to 0.352, best IK error 0.0159 m)."
+}

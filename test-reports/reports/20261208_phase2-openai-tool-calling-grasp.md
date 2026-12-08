@@ -60,4 +60,22 @@
 
 - **视觉抗干扰优势明显**：`gpt-4o` 在 12/12 轮中**零次误选干扰物**；`cup`、`medicinebottle`、`milk` 三类物品跨无/有干扰与随机摆放均实现 **3/3（100%）** 通过，尤其在 `seed=42, cup` 蓝罐干扰轮中 3 轮一次完成抓取（`168.1 s`），直接解决了 baseline 离线 Grounding DINO 误框的问题。
 - **高效低延迟**：11 轮通过轮次全部在 **3 轮工具调用**（`look → grasp → gripper`）内完成抓取，抓取段均耗时 **`16.66 s`**，整轮均耗时 **`186.02 s`**（与 baseline `184.6 s` 基本持平）。
-- **唯一失败项（第 7 轮 `medicinebox`）后续优化方向**：当目标 `grasp_x` 略大于 `0.36 m`（`0.36–0.42 m`）时，目前 `grasp` 仅实现了过近时的有界后退，尚未实现过远时的有界小步前移（`+3~5 cm`）；后续如需进一步拉高至 100%，可补充对称的有界微调前移能力。
+- **唯一失败项（第 7 轮 `medicinebox`）后续优化方向**：当目标 `grasp_x` 略大于 `0.36 m`（`0.36–0.42 m`）时，初版 `grasp` 仅实现了过近时的有界后退，尚未实现过远时的有界小步前移（`+3~5 cm`）。
+
+---
+
+## 四、新种子手动验证与远端可达性补强（`seed=87` 有干扰物）
+
+在自动化 12 轮回归后，使用未见过的随机种子 **`seed=87`** + **5 件桌面干扰物** 进行了手动 4 物品连续验证（完整轻量化结果归档于 [20261208_0936_manual-openai-seed87-distractors](../runs/20261208_0936_manual-openai-seed87-distractors/)，含 [summary.json](../runs/20261208_0936_manual-openai-seed87-distractors/summary.json)、[results.json](../runs/20261208_0936_manual-openai-seed87-distractors/results.json)、4 回合明细、[player_ready](../runs/20261208_0936_manual-openai-seed87-distractors/player_ready_20261208_093615_426183.json) 及 [player.log](../runs/20261208_0936_manual-openai-seed87-distractors/player.log)）：
+
+| 轮次 | 种子 | 干扰物数 | 目标 | 结果 | 总耗时 (s) | 路径长度 (m) | 碰撞 | LLM 轮数 | 抓取段耗时 (s) | 备注 |
+|---:|---:|---:|---|---|---:|---:|---:|---:|---:|---|
+| 1 | 87 | 5 | `cup` | **PASS** | 153.87 | 17.188 | 0 | 3 | 16.24 | `look → grasp → gripper` 一次抓递通过（`4277 tokens`） |
+| 2 | 87 | 5 | `medicinebox` | **PASS** | 214.88 | 18.449 | 0 | 3 | 14.82 | `look → grasp → gripper` 一次抓递通过（`4330 tokens`） |
+| 3 | 87 | 5 | `milk` | **PASS** | 173.20 | 17.753 | 0 | 3 | 15.16 | `look → grasp → gripper` 一次抓递通过（`4332 tokens`） |
+| 4 | 87 | 5 | `medicinebottle` | **FAIL** | 68.67 | 8.366 | 0 | 7（中断） | — | 视觉瞄准准确（`u=400, v=160`），但因目标位于右臂远端极限区（`grasp_x=0.356` 钳位 `0.352 m`、低高度 `z=0.1352 m`），IK 失败（`best error=0.0159 m`）；原报错未提示“目标过远”，模型正向加 `x_offset_m` 至 `0.376 m` 超限后人工终止 |
+
+- **根因与针对性修复（已合入 [llm_grasp_tools.py](../../Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/workflow/llm_grasp_tools.py)）**：
+  1. 补齐与 `_perform_safe_backoff` 对称的 `_perform_safe_forward_adjust`（单步 `2–4 cm`、总上限 `7 cm`，前移前确保收臂至 `INITIAL`），在目标轻微超远（`high_x + 0.005 < grasp_x ≤ high_x + 0.08`）或远端极限区（`grasp_x ≥ 0.325 m`）发生 IK 失败时自动贴近桌面并提示 `look()` 重测；同时排除明显误点背景墙（`> high_x + 0.08`）与正向 `x_offset_m` 误推情形。
+  2. 强化 `IK failed` 报错信息：明确指出目标过远 / 处于右臂远端极限区并禁止继续叠加正向 `x_offset_m`，在前移预算用尽时引导模型尝试小负向 `x_offset_m` 或微抬 `z_offset_m`。
+  3. 同步修正 [环境配置指南.md](../../环境配置指南.md) 中 `rviz2` 与 `watch_replan.py` 监控命令的路径写法（两项只读监控命令的启动报错与本次抓取失败无关）。

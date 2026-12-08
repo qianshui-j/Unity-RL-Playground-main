@@ -1,0 +1,179 @@
+{
+  "round": 3,
+  "stage": "A0700",
+  "variant": "x0700",
+  "tool_x_m": 0.7,
+  "target": "medicinebottle",
+  "target_index": 1,
+  "seed": 42,
+  "episode": 3,
+  "entered_placement": true,
+  "passed": true,
+  "geometric_passed": false,
+  "tabletop_distractors_enabled": true,
+  "obstacle_layout_valid": true,
+  "distractor_count": 5,
+  "collision_count": 0,
+  "llm_turns": 3,
+  "unity_state": "stopped",
+  "elapsed_sec": 171.234344,
+  "wall_seconds": 174.07,
+  "error": null,
+  "cleanup_error": null,
+  "raw_run": "20261208_203612_006235_medicinebottle",
+  "audit": {
+    "episode": 3,
+    "entered_placement": true,
+    "actual_return_stop": {
+      "wall": 84887.131800419,
+      "request_id": 732917,
+      "goal_map_m_rad": [
+        0.42,
+        2.05,
+        0
+      ],
+      "pose_map_m_rad": [
+        0.3855394124233021,
+        2.084971666332484,
+        -0.09656529680500067
+      ],
+      "back_cm": 3.446,
+      "left_cm": 3.497,
+      "gait_amplitude": 0
+    },
+    "first_opening_command_wall": 84896.875167844,
+    "unity_release_commanded_first_wall": 84896.889570166,
+    "withdrawal_confirmation_wall": 84902.809662264,
+    "upright_reference": {
+      "sample_wall": 84732.797802002,
+      "orientation_xyzw": [
+        0.6703239679336548,
+        -0.22509045898914337,
+        0.6703242063522339,
+        0.22509023547172546
+      ],
+      "aabb_extent_m": [
+        0.051,
+        0.051,
+        0.101
+      ],
+      "max_extent_error_m": 0.000087,
+      "reference_bottom_z_m": 0.7214908356666565,
+      "mesh_bottom_vertex_count": 12
+    },
+    "first_opening_geometry": {
+      "aabb_center_map_m": [
+        0.8092515468597412,
+        1.7354816198349,
+        0.9260105490684509
+      ],
+      "bottle_orientation_xyzw": [
+        -0.7054731249809265,
+        -0.2119133025407791,
+        -0.5990142226219177,
+        0.3139783442020416
+      ],
+      "measured_tilt_deg": 11.972,
+      "bottle_bottom_bounds_map_m": [
+        [
+          0.7793056948634624,
+          1.7223503651357255,
+          0.8723428880197833
+        ],
+        [
+          0.8165793945868639,
+          1.7603522556624525,
+          0.880335353509631
+        ]
+      ],
+      "center_from_near_edge_cm": 2.045,
+      "bottom_from_near_edge_cm": -0.949,
+      "bottom_from_nearest_edge_cm": -0.949,
+      "closest_edge": "near_x_min",
+      "bottom_clearance_passed": false,
+      "pose_wall_delta_s": -0.1049,
+      "stamp_ns": 1796733536086107100
+    },
+    "post_withdrawal_geometry": {
+      "aabb_center_map_m": [
+        0.7972620129585266,
+        1.741363286972046,
+        0.9144864082336426
+      ],
+      "bottle_orientation_xyzw": [
+        -0.6674625277519226,
+        -0.23228570818901062,
+        -0.6686564683914185,
+        0.23116165399551392
+      ],
+      "measured_tilt_deg": 0.133,
+      "bottle_bottom_bounds_map_m": [
+        [
+          0.7786149402438132,
+          1.721853547300655,
+          0.8638963776287008
+        ],
+        [
+          0.8168390272055411,
+          1.7600776718845008,
+          0.8639864195211089
+        ]
+      ],
+      "center_from_near_edge_cm": 0.846,
+      "bottom_from_near_edge_cm": -1.019,
+      "bottom_from_nearest_edge_cm": -1.019,
+      "closest_edge": "near_x_min",
+      "bottom_clearance_passed": false,
+      "pose_wall_delta_s": -0.003,
+      "stamp_ns": 1796733542122667500
+    },
+    "pose_measurement_error": null,
+    "over_tray_right_wrist_pitch": {
+      "joint": "right_wrist_pitch_joint",
+      "effective_limits_rad": [
+        -0.538,
+        0.538
+      ],
+      "mechanical_limits_rad": [
+        -0.558,
+        0.558
+      ],
+      "sample_window_wall_s": [
+        84891.493418845,
+        84895.096702681
+      ],
+      "measured": {
+        "samples": 151,
+        "observed_range_rad": [
+          0.3435486853122711,
+          0.5545111298561096
+        ],
+        "minimum_margin_to_effective_limit_rad": -0.016511,
+        "minimum_margin_to_mechanical_limit_rad": 0.003489
+      },
+      "commanded_including_stage_entry": {
+        "samples": 180,
+        "observed_range_rad": [
+          0.3419483091285963,
+          0.538
+        ],
+        "minimum_margin_to_effective_limit_rad": 0,
+        "minimum_margin_to_mechanical_limit_rad": 0.02
+      },
+      "measured_at_tracking_confirmation": {
+        "samples": 1,
+        "observed_range_rad": [
+          0.34319862723350525,
+          0.34319862723350525
+        ],
+        "minimum_margin_to_effective_limit_rad": 0.194801,
+        "minimum_margin_to_mechanical_limit_rad": 0.214801
+      }
+    },
+    "supports_after_open_count": 59,
+    "gripper_environment_contacts": 0,
+    "end_delivery_supported": true,
+    "measure_method": "relative q_live * inverse(q0), align rotated mesh AABB to published center, use bottom mesh vertices"
+  },
+  "audit_error": null
+}

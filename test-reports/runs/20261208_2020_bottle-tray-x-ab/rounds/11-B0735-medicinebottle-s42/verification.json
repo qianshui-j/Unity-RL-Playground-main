@@ -1,0 +1,147 @@
+{
+  "round": 11,
+  "stage": "B0735",
+  "variant": "x0735",
+  "tool_x_m": 0.735,
+  "target": "medicinebottle",
+  "target_index": 1,
+  "seed": 42,
+  "episode": 11,
+  "entered_placement": true,
+  "passed": false,
+  "geometric_passed": null,
+  "tabletop_distractors_enabled": true,
+  "obstacle_layout_valid": true,
+  "distractor_count": 5,
+  "collision_count": 0,
+  "llm_turns": 3,
+  "unity_state": "failed",
+  "elapsed_sec": 300.0094,
+  "wall_seconds": 303.221,
+  "error": "timeout: fresh physical release confirmation",
+  "cleanup_error": null,
+  "raw_run": "20261208_210128_404710_medicinebottle",
+  "audit": {
+    "episode": 11,
+    "entered_placement": true,
+    "actual_return_stop": {
+      "wall": 86398.345520305,
+      "request_id": 734083,
+      "goal_map_m_rad": [
+        0.42,
+        2.05,
+        0
+      ],
+      "pose_map_m_rad": [
+        0.4000718295877661,
+        2.109060525902202,
+        -0.005462542431727858
+      ],
+      "back_cm": 1.993,
+      "left_cm": 5.906,
+      "gait_amplitude": 0
+    },
+    "first_opening_command_wall": 86409.21062128,
+    "unity_release_commanded_first_wall": 86409.276913628,
+    "withdrawal_confirmation_wall": null,
+    "upright_reference": {
+      "sample_wall": 86249.147667906,
+      "orientation_xyzw": [
+        0.6703239679336548,
+        -0.22509045898914337,
+        0.6703242063522339,
+        0.22509023547172546
+      ],
+      "aabb_extent_m": [
+        0.051,
+        0.051,
+        0.101
+      ],
+      "max_extent_error_m": 0.000087,
+      "reference_bottom_z_m": 0.7214908356666565,
+      "mesh_bottom_vertex_count": 12
+    },
+    "first_opening_geometry": {
+      "aabb_center_map_m": [
+        0.8555859327316284,
+        1.7436883449554443,
+        0.9288042783737183
+      ],
+      "bottle_orientation_xyzw": [
+        -0.4428715407848358,
+        -0.43922579288482666,
+        -0.7231305241584778,
+        0.2966948449611664
+      ],
+      "measured_tilt_deg": 25.692,
+      "bottle_bottom_bounds_map_m": [
+        [
+          0.861045218255892,
+          1.7277202477416398,
+          0.8744943630348219
+        ],
+        [
+          0.8958619112627166,
+          1.7663895855137037,
+          0.8913930705186537
+        ]
+      ],
+      "center_from_near_edge_cm": 6.679,
+      "bottom_from_near_edge_cm": 7.225,
+      "bottom_from_nearest_edge_cm": 4.294,
+      "closest_edge": "far_x_max",
+      "bottom_clearance_passed": true,
+      "pose_wall_delta_s": -0.0445,
+      "stamp_ns": 1796735048482437000
+    },
+    "post_withdrawal_geometry": null,
+    "pose_measurement_error": null,
+    "over_tray_right_wrist_pitch": {
+      "joint": "right_wrist_pitch_joint",
+      "effective_limits_rad": [
+        -0.538,
+        0.538
+      ],
+      "mechanical_limits_rad": [
+        -0.558,
+        0.558
+      ],
+      "sample_window_wall_s": [
+        86402.784439905,
+        86407.430591301
+      ],
+      "measured": {
+        "samples": 198,
+        "observed_range_rad": [
+          0.2909033000469208,
+          0.5515157580375671
+        ],
+        "minimum_margin_to_effective_limit_rad": -0.013516,
+        "minimum_margin_to_mechanical_limit_rad": 0.006484
+      },
+      "commanded_including_stage_entry": {
+        "samples": 231,
+        "observed_range_rad": [
+          0.29034024709760525,
+          0.538
+        ],
+        "minimum_margin_to_effective_limit_rad": 0,
+        "minimum_margin_to_mechanical_limit_rad": 0.02
+      },
+      "measured_at_tracking_confirmation": {
+        "samples": 1,
+        "observed_range_rad": [
+          0.2909033000469208,
+          0.2909033000469208
+        ],
+        "minimum_margin_to_effective_limit_rad": 0.247097,
+        "minimum_margin_to_mechanical_limit_rad": 0.267097
+      }
+    },
+    "supports_after_open_count": 30,
+    "gripper_environment_contacts": 0,
+    "end_delivery_supported": false,
+    "measure_method": "relative q_live * inverse(q0), align rotated mesh AABB to published center, use bottom mesh vertices"
+  },
+  "audit_error": null
+}

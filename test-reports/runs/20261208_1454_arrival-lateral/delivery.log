@@ -1,0 +1,22 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu-22/.ros/log/2026-12-08-14-55-05-957643-LAPTOP-ICLG4PG3-699
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ros2-1]: process started with pid [721]
+[ros2-1] Unity confirmed stable Ready; starting delivery observer
+[INFO] [ros2-1]: process has finished cleanly [pid 721]
+[INFO] [ros2-2]: process started with pid [749]
+[ros2-2] [INFO] [1796712909.007854342] [eldercare_delivery]: Delivery observer ready; waiting for a running Unity episode
+[ros2-2] INITIAL_OBJECT_HEIGHT 0.8018300533294678
+[ros2-2] {"phase": "preparing", "wall": 64281.794702373, "sim": 16.580958800596047}
+[ros2-2] ARM {'frames_requested': 101, 'frames_published': 101, 'deadline_misses': 0, 'max_lateness_ms': 0.459476, 'elapsed_seconds': 2.000263499, 'hold_published': False}
+[ros2-2] {"phase": "navigating", "wall": 64284.852522862, "sim": 19.711081900596046}
+[ros2-2] NAV 712908 1 Direct ROS odometry motion accepted.
+[ros2-2] NAV 712908 2 Direct ROS odometry motion is active.
+[ros2-2] NAV 712908 3 Withdrawal clearance reached; continuing without a physical stop wait.
+[ros2-2] NAV 712909 1 Nav2 accepted the path planning request.
+[ros2-2] NAV 712909 2 Nav2 is planning the requested path.
+[ros2-2] NAV 712909 2 Nav2 path ready; ROS odometry path following started.
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ros2-2]: sending signal 'SIGINT' to process[ros2-2]
+[ERROR] [ros2-2]: process[ros2-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [ros2-2]: sending signal 'SIGTERM' to process[ros2-2]
+[ERROR] [ros2-2]: process has died [pid 749, exit code -15, cmd 'ros2 run eldercare_delivery delivery_coordinator --output-root /home/ubuntu-22/x02-sim/validation/20261208_1454_arrival-lateral --worker-port 18766 --grasp-backend openai --openai-model gpt-4o'].

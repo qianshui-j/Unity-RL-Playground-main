@@ -1,0 +1,31 @@
+{"time":"2026-12-08T07:16:23.486Z","event":"launched","name":"detector","pid":31392}
+{"time":"2026-12-08T07:16:34.080Z","event":"detector_ready"}
+{"time":"2026-12-08T07:16:34.106Z","event":"launched","name":"services","pid":33740}
+{"time":"2026-12-08T07:16:50.706Z","event":"services_ready"}
+{"time":"2026-12-08T07:16:50.718Z","event":"launched","name":"player-process","pid":25100}
+{"time":"2026-12-08T07:16:58.421Z","event":"player_ready"}
+{"time":"2026-12-08T07:16:58.447Z","event":"launched","name":"delivery","pid":18684}
+{"time":"2026-12-08T07:17:02.974Z","event":"delivery_ready","grasp_backend":"openai","model":"gpt-4o"}
+{"time":"2026-12-08T07:17:04.569Z","event":"player_ready_verified","episode":1,"hardware_ready":true,"owner_empty":true}
+{"time":"2026-12-08T07:17:12.792Z","event":"readiness_checked"}
+{"time":"2026-12-08T07:17:14.078Z","event":"arrival_models_set","result":"Both arrival models set and read back successfully","models":{"empty":{},"loaded":{"validated":true,"calibration_id":"20261208_1352_visible-loaded-candidate-v2","bias_xy_m":[-0.0065,0.037],"velocity_gain_s":[0,0],"velocity_min_mps":[-0.08,-0.22],"velocity_max_mps":[0.25,0.22],"max_yaw_rate_radps":0.3,"uncertainty_xy_m":[0.019,0.017],"capture_xy_tolerance_m":[0.05,0.045],"max_tail_m":0.08}}}
+{"time":"2026-12-08T07:17:14.255Z","event":"started","round":1,"target":"milk","episode":1,"seed":87,"distractors":true,"distractor_count":5}
+{"time":"2026-12-08T07:20:14.649Z","event":"finished","round":1,"tag":"dist","target":"milk","seed":87,"passed":true,"elapsed_sec":178.774139,"llm_turns":3,"llm_grasp_sec":19.228,"error":null,"outcome_classification":"passed","runner_error":null}
+{"time":"2026-12-08T07:20:16.353Z","event":"reset_ready","round":1,"episode":2}
+{"time":"2026-12-08T07:20:16.599Z","event":"started","round":2,"target":"cup","episode":2,"seed":801,"distractors":true,"distractor_count":5}
+{"time":"2026-12-08T07:23:03.679Z","event":"finished","round":2,"tag":"dist","target":"cup","seed":801,"passed":true,"elapsed_sec":165.2127,"llm_turns":3,"llm_grasp_sec":17.474,"error":null,"outcome_classification":"passed","runner_error":null}
+{"time":"2026-12-08T07:23:05.473Z","event":"reset_ready","round":2,"episode":3}
+{"time":"2026-12-08T07:23:05.652Z","event":"started","round":3,"target":"medicinebottle","episode":3,"seed":6965,"distractors":true,"distractor_count":6}
+{"time":"2026-12-08T07:26:01.762Z","event":"finished","round":3,"tag":"dist","target":"medicinebottle","seed":6965,"passed":false,"elapsed_sec":175.361969,"llm_turns":3,"llm_grasp_sec":17.487,"error":"supported_but_unsettled: bottle did not settle at locked depth","outcome_classification":"task_failed","runner_error":null}
+{"time":"2026-12-08T07:26:03.701Z","event":"reset_ready","round":3,"episode":4}
+{"time":"2026-12-08T07:26:03.891Z","event":"started","round":4,"target":"medicinebox","episode":4,"seed":6965,"distractors":true,"distractor_count":6}
+{"time":"2026-12-08T07:30:12.738Z","event":"finished","round":4,"tag":"dist","target":"medicinebox","seed":6965,"passed":true,"elapsed_sec":247.571655,"llm_turns":6,"llm_grasp_sec":29.395,"error":null,"outcome_classification":"passed","runner_error":null}
+{"time":"2026-12-08T07:30:14.451Z","event":"reset_ready","round":4,"episode":5}
+{"time":"2026-12-08T07:30:14.454Z","event":"all_finished","summary":{"batch":"20261208_1516_loaded-only-validation","grasp_backend":"openai","model":"gpt-4o","total_rounds":4,"passed_rounds":3,"pass_rate":75,"mean_pass_elapsed_sec":197.19,"no_distractor":{"total":0,"passed":0,"pass_rate":0},"with_distractors":{"total":4,"passed":3,"pass_rate":75,"by_seed":{"87":{"total":1,"passed":1},"801":{"total":1,"passed":1},"6965":{"total":2,"passed":1}}},"by_target":{"cup":{"total":1,"passed":1},"medicinebottle":{"total":1,"passed":0},"medicinebox":{"total":1,"passed":1},"milk":{"total":1,"passed":1}}}}
+{"time":"2026-12-08T07:30:19.820Z","event":"stop_confirmed","name":"delivery","exited":true,"linux":{"exited":true,"pid":698,"reason":"owned_process_exited","last_signal":2},"wrapper":{"name":"delivery-wsl-wrapper","pid":18684,"exited":true,"reason":"already_exited"}}
+{"time":"2026-12-08T07:30:19.824Z","event":"stop_sent","name":"player","pid":25100}
+{"time":"2026-12-08T07:30:20.061Z","event":"stop_confirmed","name":"player","pid":25100,"exited":true,"reason":"exit_verified"}
+{"time":"2026-12-08T07:30:23.533Z","event":"stop_confirmed","name":"services","exited":true,"linux":{"exited":true,"pid":429,"reason":"owned_process_exited","last_signal":2},"wrapper":{"name":"services-wsl-wrapper","pid":33740,"exited":true,"reason":"already_exited"}}
+{"time":"2026-12-08T07:30:23.534Z","event":"stop_sent","name":"detector","pid":31392}
+{"time":"2026-12-08T07:30:23.536Z","event":"stop_confirmed","name":"detector","pid":31392,"exited":true,"reason":"exit_verified"}
+{"time":"2026-12-08T07:30:23.537Z","event":"cleanup_complete","processes":[{"name":"delivery","exited":true,"linux":{"exited":true,"pid":698,"reason":"owned_process_exited","last_signal":2},"wrapper":{"name":"delivery-wsl-wrapper","pid":18684,"exited":true,"reason":"already_exited"}},{"name":"player","pid":25100,"exited":true,"reason":"exit_verified"},{"name":"services","exited":true,"linux":{"exited":true,"pid":429,"reason":"owned_process_exited","last_signal":2},"wrapper":{"name":"services-wsl-wrapper","pid":33740,"exited":true,"reason":"already_exited"}},{"name":"detector","pid":31392,"exited":true,"reason":"exit_verified"}],"scope":"Only this runner-owned Linux launcher identities and Windows child handles."}

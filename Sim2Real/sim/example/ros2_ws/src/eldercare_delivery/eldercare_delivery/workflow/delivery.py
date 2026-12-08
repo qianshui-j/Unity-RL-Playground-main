@@ -504,7 +504,8 @@ def run_delivery(node, target, seed=None, result=None):
             NavigationGoal.RETREAT,
         )
         # Keep the lateral alignment and heading shared across placement profiles.
-        return_goal = (0.37 if target == 'cup' else 0.40, 2.05, 0.0)
+        return_x = {'cup': 0.37, 'medicinebottle': 0.42}.get(target, 0.40)
+        return_goal = (return_x, 2.05, 0.0)
         node.nav(return_goal, NavigationGoal.TARGET)
     finally:
         node.stop_carry()

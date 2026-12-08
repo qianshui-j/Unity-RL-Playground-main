@@ -1,0 +1,2511 @@
+{
+  "schema_version": 1,
+  "batch": "20261208_1532_openai-hardening-24rounds",
+  "reviewed_at_utc": "2026-12-08T08:56:20.817Z",
+  "scope": "Lightweight completed result/submission/verification JSON and delivery log audit. No new raw-event scan; R10 event chronology incorporates the separately recorded physical audit.",
+  "summary": {
+    "round_count": 24,
+    "full_task_passes": 18,
+    "grasp_successes": 22,
+    "request_count": 79,
+    "request_status_counts": {
+      "completed": 79
+    },
+    "attempts_observed_max": 1,
+    "wait_elapsed_sec_min": 1.602158,
+    "wait_elapsed_sec_max": 4.39095,
+    "wait_elapsed_sec_mean": 2.775484177215189,
+    "usage_complete_rounds": 22,
+    "known_robot_api_total_tokens": 130352,
+    "carry_feedback_events": 0,
+    "recorded_carry_fault_snapshots": 0,
+    "cleanup_error_rounds": 0,
+    "request_ids_unique": true,
+    "request_episode_identities_match": true
+  },
+  "interpretation_zh": [
+    "79次记录的HTTP请求均完成且attempts_observed=1；这批没有HTTP超时、等待中取消或容量耗尽样本，不能据此宣称网络可靠性或异常取消恢复已经实测修复。",
+    "未记录Carry反馈故障/恢复事件；正常任务路径通过不能代替反馈失鲜、暂停恢复等故障注入验证。最终快照fault=false不能排除较早发生的夹爪fault，R10已有反例。",
+    "R2、R6、R22是支撑锁定后未达到连续稳定门槛的完整任务失败，不计为成功。R9是返程动态重规划失败；R10是抓取工具内故障/全开/掉落取消链；R15耗尽10轮无物理持握。",
+    "usage字段来自机器人调用OpenAI的API使用记录，不是Codex本次聊天token。R10/R15标记usage_complete=false，known_robot_api_total_tokens仅为已记录合计。",
+    "相对原16轮的R5/R6/R10，本批未复现同类API等待/反馈失鲜场景，不能建立前后网络因果改善结论。Session.close不保证强制打断底层请求。"
+  ],
+  "exceptional_reviews": [
+    {
+      "round": 10,
+      "review_reason": "Parent requested early lightweight failure audit before the next eight-round checkpoint.",
+      "source_result": "rounds/10-dist-medicinebottle-s801/result.json",
+      "delivery_log_lines": [
+        1772,
+        1788
+      ],
+      "classification": "contact_fault_then_probable_post_lift_open_fallback_then_drop_and_tool_cancellation",
+      "phase": "picking",
+      "error": "command stream canceled",
+      "http_requests_completed": 3,
+      "attempts_observed": [
+        1,
+        1,
+        1
+      ],
+      "http_wait_elapsed_sec": [
+        1.95127,
+        2.53035,
+        3.080574
+      ],
+      "last_http_finished_wall": 68199.281318902,
+      "failure_snapshot_wall": 68206.627062612,
+      "seconds_after_last_http_response": 7.345743710000999,
+      "pending_tool": {
+        "turn": 3,
+        "tool": "gripper",
+        "args": {
+          "action": "close",
+          "lift_after_close": true
+        }
+      },
+      "stop_reason": "episode_not_running",
+      "competition_state": "failed",
+      "competition_detail": "target dropped: MedicineBottle ",
+      "arm_source_age_sec": 0.012774940719604388,
+      "maximum_topic_receipt_age_sec": 0.0894922890001908,
+      "carry_feedback_fault": null,
+      "carry_recovery_attempts": 0,
+      "known_total_tokens": 4226,
+      "usage_complete": false,
+      "interpretation": "All three HTTP replies completed before the safety stop. Raw state records show contact loss/fault before opening; opening precedes rapid drop, episode failure, tool cancellation and cleanup. The unchanged post-lift failed-hold branch actively requests full opening for 0.5 s and strongly matches this timing; exact branch entry was not logged.",
+      "limitation": "Physical loss-of-grip mechanism requires separate trajectory/contact analysis; not inferred from the cancellation text.",
+      "trajectory_followup": {
+        "source": "Separate read-only raw-event audit by physical reviewer; final snapshot alone was insufficient.",
+        "first_held_wall": 68199.772,
+        "contact_lost_wall": 68203.447,
+        "contact_lost_raw_line": 28318,
+        "first_servo_fault_wall": 68203.584676,
+        "first_servo_fault_raw_line": 28366,
+        "release_commanded_wall": 68206.197,
+        "release_commanded_raw_line": 29360,
+        "requested_opening_one_wall": 68206.217123,
+        "requested_opening_one_raw_line": 29372,
+        "requested_opening_before": 0.1,
+        "requested_opening_after": 1,
+        "competition_failed_wall": 68206.627,
+        "competition_failed_raw_line": 29524,
+        "task_failed_logged_wall": 68206.649197229,
+        "final_fault_cleared_after_opening": true,
+        "fault_to_open_sec": 2.632447
+      },
+      "source_analysis": {
+        "file": "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/workflow/llm_grasp_tools.py",
+        "frozen_source_sha256": "1f2408fb486ba0175aeea8e2255f0797844d69c2fabc29db7741d42e346387d1",
+        "head_commit": "b53b9fe66a731d9d60ebd60920c759b457c6a543",
+        "head_post_lift_lines": [
+          922,
+          976
+        ],
+        "head_failure_open_lines": [
+          950,
+          957
+        ],
+        "post_lift_section_unchanged_from_head": true,
+        "post_lift_normalized_sha256": "22985da893414321a14a9b413356285f55b09229d5c8716839c9abbb8a34994e",
+        "sdk_cancel_client": "x2_grasp/x2_arm/command_client.py:87-105",
+        "sdk_hand_publisher": "x2_grasp/src/command_publisher_node.cpp:208-274",
+        "frozen_source_post_lift_lines": [
+          1065,
+          1119
+        ],
+        "frozen_source_failure_open_lines": [
+          1093,
+          1100
+        ],
+        "frozen_source_new_gate_lines": [
+          985,
+          990
+        ],
+        "matching_workspace_and_deployed_source_at_review": true
+      },
+      "certainty": {
+        "opening_before_cleanup": "direct chronology",
+        "earlier_contact_fault": "raw-event evidence from physical audit",
+        "post_lift_failure_open_branch": "high-confidence code and timing inference; no branch-entry log",
+        "initial_contact_fault_cause": "not established by this audit"
+      },
+      "recommendation_after_frozen_run": "On an in-lift grip fault, stop further arm motion, preserve the current closed request and first-fault evidence without treating a request as proof of hold. Require fresh support/posture evidence or a separately validated safe return-to-support path before opening; do not blindly open after folding. If support cannot be confirmed, retain the safety failure instead of clearing fault by opening.",
+      "limitations": [
+        "The initial contact fault precedes opening and must not be attributed to that later opening.",
+        "The final snapshot's fault=false does not establish that no fault occurred earlier.",
+        "The probable source branch is not proven by a recorded branch-entry event.",
+        "No frozen source or runtime was modified."
+      ]
+    },
+    {
+      "round": 15,
+      "review_reason": "Parent requested complete tool-failure and disabled-forward analysis at the second eight-round checkpoint.",
+      "source_result": "rounds/15-dist-medicinebox-s801/result.json",
+      "delivery_log_lines": [
+        2618,
+        2640
+      ],
+      "tool_failure_lines": [
+        2632,
+        2634,
+        2636,
+        2638
+      ],
+      "classification": "selected_grasp_geometry_out_of_range_disabled_forward_and_repeated_invalid_offset",
+      "phase": "picking",
+      "error": "OpenAI grasp did not establish physical hold within 10 turns",
+      "http_requests_completed": 10,
+      "attempts_observed_all_one": true,
+      "http_wait_elapsed_sec_range": [
+        1.747114,
+        4.126574
+      ],
+      "look_turns": [
+        1,
+        3,
+        5,
+        8
+      ],
+      "grasp_turns": [
+        2,
+        4,
+        6,
+        9
+      ],
+      "assistant_text_only_turns": [
+        7,
+        10
+      ],
+      "selected_uv": [
+        480,
+        160
+      ],
+      "selected_bbox": [
+        440,
+        120,
+        520,
+        200
+      ],
+      "first_grasp": {
+        "turn": 2,
+        "x_offset_m": 0,
+        "planned_x_m": 0.3810594734961089,
+        "reach_limit_m": 0.36,
+        "forward_distance_requested_m": 0.05605947349610896,
+        "attempted": false,
+        "error_code": "precision_translation_unavailable"
+      },
+      "repeated_grasps": {
+        "turns": [
+          4,
+          6,
+          9
+        ],
+        "x_offset_m": 0.05,
+        "planned_x_m_approx": 0.4310595,
+        "forward_distance_requested_m_approx": 0.1060595,
+        "attempted": false,
+        "error_code": "precision_translation_unavailable"
+      },
+      "gripper_called": false,
+      "physical_hold_established": false,
+      "known_total_tokens": 31333,
+      "usage_complete": false,
+      "interpretation": "The selected pixel/depth geometry was beyond the reach threshold; unvalidated forward adjustment remained disabled, and repeated positive offsets increased the apparent required reach. This exhausted the turn budget without an HTTP failure.",
+      "limitations": [
+        "The trace alone does not independently establish visual target selection correctness.",
+        "Disabled forward adjustment is a capability boundary, not evidence that enabling it would safely succeed.",
+        "No forward physical movement was attempted in this trial."
+      ]
+    }
+  ],
+  "rounds": [
+    {
+      "round": 1,
+      "episode": 1,
+      "target": "cup",
+      "seed": 87,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/01-dist-cup-s87/result.json",
+      "source_sha256": "51231fcba1a75a86c203d75c2a0bf6bfdbb5b622878ba4273e9ce57b1e5c8c0a",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 18.359,
+        "known_usage": {
+          "prompt_tokens": 4218,
+          "completion_tokens": 57,
+          "total_tokens": 4275
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "d96da09b241b49dda59ceb789ba2f414",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.088665,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              1,
+              1
+            ],
+            "generation": "5a45a331ee6e498183195eb6915bcc5f"
+          },
+          {
+            "request_id": "71daa9f9a9104d899f935412876a3306",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.037584,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              1,
+              1
+            ],
+            "generation": "5a45a331ee6e498183195eb6915bcc5f"
+          },
+          {
+            "request_id": "a56d0e3cdb47459dae528b735c357356",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.023937,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              1,
+              1
+            ],
+            "generation": "5a45a331ee6e498183195eb6915bcc5f"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 2,
+      "episode": 2,
+      "target": "medicinebottle",
+      "seed": 87,
+      "passed": false,
+      "error": "supported_but_unsettled: bottle did not settle at locked depth",
+      "source_result": "rounds/02-dist-medicinebottle-s87/result.json",
+      "source_sha256": "5cce73002a0c717591e70dc47333b208d8769d2577263c6aeda5601b47a19cc2",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 18.581,
+        "known_usage": {
+          "prompt_tokens": 4248,
+          "completion_tokens": 131,
+          "total_tokens": 4379
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "74880334696b4d6ea1e92ac24d2ac014",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.931291,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              2,
+              2
+            ],
+            "generation": "e159aa1e6da841b98f260ae33ce10078"
+          },
+          {
+            "request_id": "77c442b4635b465ab9c67735f5f4726a",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.907376,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              2,
+              2
+            ],
+            "generation": "e159aa1e6da841b98f260ae33ce10078"
+          },
+          {
+            "request_id": "f65b8705c6834885adffd65da6aa50fb",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.593828,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              2,
+              2
+            ],
+            "generation": "e159aa1e6da841b98f260ae33ce10078"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": {
+        "phase": "releasing",
+        "stop_requested": false,
+        "stop_reason": null,
+        "competition": {
+          "episode_id": 2,
+          "state": "running",
+          "pause_requested": false,
+          "delivery_completed": false
+        },
+        "control": {
+          "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+          "episode_id": 2,
+          "state": "running",
+          "standing": true,
+          "hardware_ready": true,
+          "owner": ""
+        },
+        "arm_source_age_sec": 0.017193313085937495,
+        "topic_receipt_age_sec": {
+          "competition": 0.043474505000631325,
+          "control": 0.1421190539986128,
+          "arm_joints": 0.06464245200913865,
+          "joints": 0.06438843400974292,
+          "hands": 0.04318788200907875,
+          "claw_servo": 0.05156601501221303,
+          "odom": 0.05216201599978376,
+          "rgb": 0.013452789004077204,
+          "depth": 0.00019536400213837624
+        },
+        "carry_feedback_fault": null,
+        "carry_recovery_attempts": 0,
+        "hold": {
+          "target_held": true,
+          "target_jaw_contact": true,
+          "delivery_supported": true
+        },
+        "claw": {
+          "enabled": true,
+          "holding": true,
+          "ready": true,
+          "fault": false,
+          "mode": "holding"
+        }
+      }
+    },
+    {
+      "round": 3,
+      "episode": 3,
+      "target": "medicinebox",
+      "seed": 87,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/03-dist-medicinebox-s87/result.json",
+      "source_sha256": "a6c29268f69cb362c2fa7918dbd0283308a1326dd0edf0a262e6921472eaa941",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 18.628,
+        "known_usage": {
+          "prompt_tokens": 4163,
+          "completion_tokens": 57,
+          "total_tokens": 4220
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "6c30b8babfb645c8b0d75c98a096c9e8",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.106648,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              3,
+              3
+            ],
+            "generation": "11ffb027125d43279c9416f22ffcd09f"
+          },
+          {
+            "request_id": "f47ecc8ac5954496b29b479ff1956ea1",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.34297,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              3,
+              3
+            ],
+            "generation": "11ffb027125d43279c9416f22ffcd09f"
+          },
+          {
+            "request_id": "1fc7654d86c74bdc948c21e9ebb5cd32",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.096461,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              3,
+              3
+            ],
+            "generation": "11ffb027125d43279c9416f22ffcd09f"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 4,
+      "episode": 4,
+      "target": "milk",
+      "seed": 87,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/04-dist-milk-s87/result.json",
+      "source_sha256": "7e909e84adc8dc612b5400c53ca886e8ada802f189318f8c172bf6aef754a1f0",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 19.328,
+        "known_usage": {
+          "prompt_tokens": 4203,
+          "completion_tokens": 121,
+          "total_tokens": 4324
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "50d440c97d0b497b86f76fba8b3dc333",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.021297,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              4,
+              4
+            ],
+            "generation": "01708fb37ca94b149de4f2802f758591"
+          },
+          {
+            "request_id": "c654e1d226ea4d5986c3c600a5e592df",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.460312,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              4,
+              4
+            ],
+            "generation": "01708fb37ca94b149de4f2802f758591"
+          },
+          {
+            "request_id": "9f9745eeb56d42beb48207021bf92040",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.782409,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              4,
+              4
+            ],
+            "generation": "01708fb37ca94b149de4f2802f758591"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 5,
+      "episode": 5,
+      "target": "cup",
+      "seed": 87,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/05-dist-cup-s87/result.json",
+      "source_sha256": "a5272760f5b6322bb6cf527069b89f1caee1aca9fa2244301b393c4afa644999",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 19.652,
+        "known_usage": {
+          "prompt_tokens": 4220,
+          "completion_tokens": 57,
+          "total_tokens": 4277
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "f6a6d0c3cf904abba6c37de90cba5db0",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 4.39095,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              5,
+              5
+            ],
+            "generation": "daac3c7910d94ac48de6f48976f9dbe0"
+          },
+          {
+            "request_id": "4a59f02ffc354ffba1637a57b6dd50c3",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.502342,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              5,
+              5
+            ],
+            "generation": "daac3c7910d94ac48de6f48976f9dbe0"
+          },
+          {
+            "request_id": "ce740dcecb8e4005881c703049fa5815",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.661163,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              5,
+              5
+            ],
+            "generation": "daac3c7910d94ac48de6f48976f9dbe0"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 6,
+      "episode": 6,
+      "target": "medicinebottle",
+      "seed": 87,
+      "passed": false,
+      "error": "supported_but_unsettled: bottle did not settle at locked depth",
+      "source_result": "rounds/06-dist-medicinebottle-s87/result.json",
+      "source_sha256": "757e8c751ac35e6e94c9670067d24fd897ef74af0828a4a2e0b0f21f583977ab",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 17.749,
+        "known_usage": {
+          "prompt_tokens": 4169,
+          "completion_tokens": 57,
+          "total_tokens": 4226
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "522d157c97004034b4d521bbaf6a2a63",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.83562,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              6,
+              6
+            ],
+            "generation": "141789109d1f4f978e43706b60c40d9c"
+          },
+          {
+            "request_id": "6d03d86d93a54afcaff9ccf1bf2bdca1",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.856024,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              6,
+              6
+            ],
+            "generation": "141789109d1f4f978e43706b60c40d9c"
+          },
+          {
+            "request_id": "532e8ae8236a40ff9096adf667e35d7d",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.848869,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              6,
+              6
+            ],
+            "generation": "141789109d1f4f978e43706b60c40d9c"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": {
+        "phase": "releasing",
+        "stop_requested": false,
+        "stop_reason": null,
+        "competition": {
+          "episode_id": 6,
+          "state": "running",
+          "pause_requested": false,
+          "delivery_completed": false
+        },
+        "control": {
+          "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+          "episode_id": 6,
+          "state": "running",
+          "standing": true,
+          "hardware_ready": true,
+          "owner": ""
+        },
+        "arm_source_age_sec": 0.011922427166748045,
+        "topic_receipt_age_sec": {
+          "competition": 0.11515825599781238,
+          "control": 0.06360115700226743,
+          "arm_joints": 0.012498787997174077,
+          "joints": 0.012117823993321508,
+          "hands": 0.004412174996105023,
+          "claw_servo": 0.00014908199955243617,
+          "odom": 0.010411505994852632,
+          "rgb": 0.08795614499831572,
+          "depth": 0.07291180899483152
+        },
+        "carry_feedback_fault": null,
+        "carry_recovery_attempts": 0,
+        "hold": {
+          "target_held": true,
+          "target_jaw_contact": true,
+          "delivery_supported": true
+        },
+        "claw": {
+          "enabled": true,
+          "holding": true,
+          "ready": true,
+          "fault": false,
+          "mode": "holding"
+        }
+      }
+    },
+    {
+      "round": 7,
+      "episode": 7,
+      "target": "medicinebox",
+      "seed": 87,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/07-dist-medicinebox-s87/result.json",
+      "source_sha256": "033ad7683304e96433515179dfa24d513019087db58cbec65859e24c54338104",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 17.231,
+        "known_usage": {
+          "prompt_tokens": 4164,
+          "completion_tokens": 57,
+          "total_tokens": 4221
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "867a780959584cebace125bf40998789",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.932273,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              7,
+              7
+            ],
+            "generation": "676e40ce7d5b44028f19f1eee9937206"
+          },
+          {
+            "request_id": "a1990f0c029047db91bcba3d3076f760",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.683524,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              7,
+              7
+            ],
+            "generation": "676e40ce7d5b44028f19f1eee9937206"
+          },
+          {
+            "request_id": "efe6b1b5434a4180ae32e34fa079e894",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.468907,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              7,
+              7
+            ],
+            "generation": "676e40ce7d5b44028f19f1eee9937206"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 8,
+      "episode": 8,
+      "target": "milk",
+      "seed": 87,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/08-dist-milk-s87/result.json",
+      "source_sha256": "c8649e4ba6a1347792f39bd62a90d7a46b827b5214fbde029d03055729e997ea",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 18.297,
+        "known_usage": {
+          "prompt_tokens": 4213,
+          "completion_tokens": 131,
+          "total_tokens": 4344
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "635ae80016de4730ac88faa07dc6dcad",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.181954,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              8,
+              8
+            ],
+            "generation": "d7d3f28e69e3454a82b2b4c8a83c85b0"
+          },
+          {
+            "request_id": "ff15fc5ce1e64cadb1664d44939bd220",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.628751,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              8,
+              8
+            ],
+            "generation": "d7d3f28e69e3454a82b2b4c8a83c85b0"
+          },
+          {
+            "request_id": "a597459d5d0b409a9e76cfc45330ce3f",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.398269,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              8,
+              8
+            ],
+            "generation": "d7d3f28e69e3454a82b2b4c8a83c85b0"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 9,
+      "episode": 9,
+      "target": "cup",
+      "seed": 801,
+      "passed": false,
+      "error": "Dynamic path replanning failed 3 consecutive times while blocked: Replan candidate rejected while blocked (candidate_also_blocked).",
+      "source_result": "rounds/09-dist-cup-s801/result.json",
+      "source_sha256": "411bd4f288dafa22ebd6b02b2c8419c9f65d6e984297d05db13d2bbdb27a48b3",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 19.953,
+        "known_usage": {
+          "prompt_tokens": 4290,
+          "completion_tokens": 124,
+          "total_tokens": 4414
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "b4f2e640fc384d15bfe8ae4405d9e218",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.036513,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              9,
+              9
+            ],
+            "generation": "267818b83ebc4959b11d558d1fa33d04"
+          },
+          {
+            "request_id": "02eb54d2684647f39ea624263095cc28",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.616378,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              9,
+              9
+            ],
+            "generation": "267818b83ebc4959b11d558d1fa33d04"
+          },
+          {
+            "request_id": "58308d573f3e432fb5182df341e5b20d",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 4.23187,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              9,
+              9
+            ],
+            "generation": "267818b83ebc4959b11d558d1fa33d04"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": {
+        "phase": "returning",
+        "stop_requested": false,
+        "stop_reason": null,
+        "competition": {
+          "episode_id": 9,
+          "state": "running",
+          "pause_requested": false,
+          "delivery_completed": false
+        },
+        "control": {
+          "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+          "episode_id": 9,
+          "state": "running",
+          "standing": false,
+          "hardware_ready": true,
+          "owner": ""
+        },
+        "arm_source_age_sec": 0.01658346760864258,
+        "topic_receipt_age_sec": {
+          "competition": 0.19198721999418922,
+          "control": 0.1369574010022916,
+          "arm_joints": 0.11883592899539508,
+          "joints": 0.11550154798896983,
+          "hands": 0.1088978159968974,
+          "claw_servo": 0.11398526799166575,
+          "odom": 0.19971693099068943,
+          "rgb": 0.1629298710031435,
+          "depth": 0.14741275599226356
+        },
+        "carry_feedback_fault": null,
+        "carry_recovery_attempts": 0,
+        "hold": {
+          "target_held": true,
+          "target_jaw_contact": true,
+          "delivery_supported": false
+        },
+        "claw": {
+          "enabled": true,
+          "holding": true,
+          "ready": true,
+          "fault": false,
+          "mode": "holding"
+        }
+      }
+    },
+    {
+      "round": 10,
+      "episode": 10,
+      "target": "medicinebottle",
+      "seed": 801,
+      "passed": false,
+      "error": "command stream canceled",
+      "source_result": "rounds/10-dist-medicinebottle-s801/result.json",
+      "source_sha256": "715cc72e671c16fb043003a0eed02663f915ea357fb07417c624f756d31f1092",
+      "grasp": {
+        "success": false,
+        "turns": 3,
+        "elapsed_sec": 18.112,
+        "known_usage": {
+          "prompt_tokens": 4169,
+          "completion_tokens": 57,
+          "total_tokens": 4226
+        },
+        "usage_complete": false,
+        "pending_tool": {
+          "turn": 3,
+          "tool": "gripper",
+          "args": {
+            "action": "close",
+            "lift_after_close": true
+          },
+          "request_id": "c8b5f30e44ca4646a2be35b54263cf27"
+        },
+        "requests": [
+          {
+            "request_id": "8c4d59fc92a34fc281d58d472ebf4b93",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.95127,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              10,
+              10
+            ],
+            "generation": "4a2ee8dd7aa04775ba5faa366f6612dd"
+          },
+          {
+            "request_id": "a9e824b31bd6483382fd3450b5a5b571",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.53035,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              10,
+              10
+            ],
+            "generation": "4a2ee8dd7aa04775ba5faa366f6612dd"
+          },
+          {
+            "request_id": "c8b5f30e44ca4646a2be35b54263cf27",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.080574,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              10,
+              10
+            ],
+            "generation": "4a2ee8dd7aa04775ba5faa366f6612dd"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": {
+        "phase": "picking",
+        "stop_requested": true,
+        "stop_reason": "episode_not_running",
+        "competition": {
+          "episode_id": 10,
+          "state": "failed",
+          "pause_requested": false,
+          "delivery_completed": false
+        },
+        "control": {
+          "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+          "episode_id": 10,
+          "state": "running",
+          "standing": true,
+          "hardware_ready": true,
+          "owner": ""
+        },
+        "arm_source_age_sec": 0.012774940719604388,
+        "topic_receipt_age_sec": {
+          "competition": 0.00006849798955954611,
+          "control": 0.01124225500097964,
+          "arm_joints": 0.004222186995320953,
+          "joints": 0.0039111669902922586,
+          "hands": 0.0013421009934972972,
+          "claw_servo": 0.0015673999878345057,
+          "odom": 0.0894922890001908,
+          "rgb": 0.039654299995163456,
+          "depth": 0.025020805987878703
+        },
+        "carry_feedback_fault": null,
+        "carry_recovery_attempts": 0,
+        "hold": {
+          "target_held": false,
+          "target_jaw_contact": false,
+          "delivery_supported": false
+        },
+        "claw": {
+          "enabled": true,
+          "holding": false,
+          "ready": false,
+          "fault": false,
+          "mode": "following"
+        }
+      }
+    },
+    {
+      "round": 11,
+      "episode": 11,
+      "target": "medicinebox",
+      "seed": 801,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/11-dist-medicinebox-s801/result.json",
+      "source_sha256": "8ef0df41db2df5be324327cf279dc541de4bdec059b5a425bd0d48116c1eb302",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 17.673,
+        "known_usage": {
+          "prompt_tokens": 4162,
+          "completion_tokens": 57,
+          "total_tokens": 4219
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "f1591a8262a54b11bd01e468995e7fb6",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.79417,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              11,
+              11
+            ],
+            "generation": "43b4dccb884d4ed4a5e93a33ce3f3104"
+          },
+          {
+            "request_id": "66c2e0c59d2347f784f60c900ea25ee0",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.939439,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              11,
+              11
+            ],
+            "generation": "43b4dccb884d4ed4a5e93a33ce3f3104"
+          },
+          {
+            "request_id": "47af131a1d4944fdb4be663fdc59c84b",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.808219,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              11,
+              11
+            ],
+            "generation": "43b4dccb884d4ed4a5e93a33ce3f3104"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 12,
+      "episode": 12,
+      "target": "milk",
+      "seed": 801,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/12-dist-milk-s801/result.json",
+      "source_sha256": "03204d4fea45d7fe261effbd2a54e90c453f32254070e9b0d95b6dfd021a0e96",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 17.717,
+        "known_usage": {
+          "prompt_tokens": 4189,
+          "completion_tokens": 108,
+          "total_tokens": 4297
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "0b8961046dfe4f1ca2048635860e91f6",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.653139,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              12,
+              12
+            ],
+            "generation": "68a1d32db29843ae802d5ad4f2200445"
+          },
+          {
+            "request_id": "64e8a2beb23143d3bd83cf297b240364",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.356139,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              12,
+              12
+            ],
+            "generation": "68a1d32db29843ae802d5ad4f2200445"
+          },
+          {
+            "request_id": "963573919d194c018ab5777734982f1a",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.620232,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              12,
+              12
+            ],
+            "generation": "68a1d32db29843ae802d5ad4f2200445"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 13,
+      "episode": 13,
+      "target": "cup",
+      "seed": 801,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/13-dist-cup-s801/result.json",
+      "source_sha256": "8c4623176f28be515cf6bd15e708c11d01e9cd45f2ecfaf9ea4e5401a02d927e",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 17.82,
+        "known_usage": {
+          "prompt_tokens": 4263,
+          "completion_tokens": 99,
+          "total_tokens": 4362
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "31364b73ade24be483fc9cd03d664c4e",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.735235,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              13,
+              13
+            ],
+            "generation": "e7b5df3ea74f4a07ac36c3415dead25f"
+          },
+          {
+            "request_id": "1c1505b8809f4bc5b8b0b86b0cd5ec4e",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.351221,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              13,
+              13
+            ],
+            "generation": "e7b5df3ea74f4a07ac36c3415dead25f"
+          },
+          {
+            "request_id": "0b963a5f5024451cb1b33aceb37bb6c0",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.561911,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              13,
+              13
+            ],
+            "generation": "e7b5df3ea74f4a07ac36c3415dead25f"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 14,
+      "episode": 14,
+      "target": "medicinebottle",
+      "seed": 801,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/14-dist-medicinebottle-s801/result.json",
+      "source_sha256": "e7cf880bd7cab9653d71b5c83dfb7f9c760b308c22ed540c4b3780a7c08d660f",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 19.233,
+        "known_usage": {
+          "prompt_tokens": 4224,
+          "completion_tokens": 107,
+          "total_tokens": 4331
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "b64d8526ba0a443b9764d40ff4ed054a",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.955053,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              14,
+              14
+            ],
+            "generation": "d1a4dfb198794e349eddbc6e3c8407df"
+          },
+          {
+            "request_id": "07cd0598f51740cebeb7f9b3e548bb87",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 4.145139,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              14,
+              14
+            ],
+            "generation": "d1a4dfb198794e349eddbc6e3c8407df"
+          },
+          {
+            "request_id": "2db18e052b73419a94ee341d6dc04899",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.059288,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              14,
+              14
+            ],
+            "generation": "d1a4dfb198794e349eddbc6e3c8407df"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 15,
+      "episode": 15,
+      "target": "medicinebox",
+      "seed": 801,
+      "passed": false,
+      "error": "OpenAI grasp did not establish physical hold within 10 turns",
+      "source_result": "rounds/15-dist-medicinebox-s801/result.json",
+      "source_sha256": "b1e032f9af483073d00ad89d7b8aff2cb77a9ffae080939bfbd32e29f6aac5b6",
+      "grasp": {
+        "success": false,
+        "turns": 10,
+        "elapsed_sec": 31.681,
+        "known_usage": {
+          "prompt_tokens": 31079,
+          "completion_tokens": 254,
+          "total_tokens": 31333
+        },
+        "usage_complete": false,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "1933a77ee4da4292bc2c7fe0ffd346cc",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.747114,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af"
+          },
+          {
+            "request_id": "da2f77c4c07542159dbcfcc80d14c870",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.825465,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af"
+          },
+          {
+            "request_id": "0261e7103f09419b86f0314a2ef0c5af",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.782209,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af"
+          },
+          {
+            "request_id": "a6cf0dfd07274730a1be186d07d0d917",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.343719,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af"
+          },
+          {
+            "request_id": "868745b68f9c4c5883ec006dd767ce6f",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.948393,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af"
+          },
+          {
+            "request_id": "0d518155be514a2b9afced6217e6ccc6",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.309962,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af"
+          },
+          {
+            "request_id": "b3063a03a47745a3b94cbf7cf00b45f5",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.579939,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af"
+          },
+          {
+            "request_id": "ef3f898abcce4c44af5fc073ece8bb06",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 4.126574,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af"
+          },
+          {
+            "request_id": "7f3bb0f9869941fcb56acd6136089c90",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.628672,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af"
+          },
+          {
+            "request_id": "30f0ebc950464980b915093ca75abeae",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.335328,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 4,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 5,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 6,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 8,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 9,
+            "tool": "grasp",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": {
+        "phase": "picking",
+        "stop_requested": false,
+        "stop_reason": null,
+        "competition": {
+          "episode_id": 15,
+          "state": "running",
+          "pause_requested": false,
+          "delivery_completed": false
+        },
+        "control": {
+          "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+          "episode_id": 15,
+          "state": "running",
+          "standing": true,
+          "hardware_ready": true,
+          "owner": ""
+        },
+        "arm_source_age_sec": 0.02789891168823244,
+        "topic_receipt_age_sec": {
+          "competition": 0.11279674200341105,
+          "control": 0.05586952599696815,
+          "arm_joints": 0.027985923996311612,
+          "joints": 0.027755627990700305,
+          "hands": 0.003451186988968402,
+          "claw_servo": 0.006444774990086444,
+          "odom": 0.00434022699482739,
+          "rgb": 0.22299784199276473,
+          "depth": 0.20889900499605574
+        },
+        "carry_feedback_fault": null,
+        "carry_recovery_attempts": 0,
+        "hold": {
+          "target_held": false,
+          "target_jaw_contact": false,
+          "delivery_supported": false
+        },
+        "claw": {
+          "enabled": true,
+          "holding": false,
+          "ready": false,
+          "fault": false,
+          "mode": "following"
+        }
+      }
+    },
+    {
+      "round": 16,
+      "episode": 16,
+      "target": "milk",
+      "seed": 801,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/16-dist-milk-s801/result.json",
+      "source_sha256": "1a20947bad5c755fbec3bf9ab1b8c50bd2385e3d947fcbf662c13fb111ee5b5c",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 17.396,
+        "known_usage": {
+          "prompt_tokens": 4214,
+          "completion_tokens": 134,
+          "total_tokens": 4348
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "280b67306ce24377a7160e0ceae876f6",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.787312,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              16,
+              16
+            ],
+            "generation": "6db728f2c62f418aa1329b4f8edd1ff5"
+          },
+          {
+            "request_id": "f241133dbfcd4a3cbd5d978a03f18d80",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.18625,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              16,
+              16
+            ],
+            "generation": "6db728f2c62f418aa1329b4f8edd1ff5"
+          },
+          {
+            "request_id": "cf4f8641484c4c0ca08e52c63983e36d",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.354299,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              16,
+              16
+            ],
+            "generation": "6db728f2c62f418aa1329b4f8edd1ff5"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 17,
+      "episode": 17,
+      "target": "cup",
+      "seed": 6965,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/17-dist-cup-s6965/result.json",
+      "source_sha256": "d90c6cd7b315830478512c1ab849d89774ebd314a24a168c7b35c0c1207231fe",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 17.098,
+        "known_usage": {
+          "prompt_tokens": 4217,
+          "completion_tokens": 57,
+          "total_tokens": 4274
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "4ad1891d00424790a69bc9a9f33bf8dc",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.602158,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              17,
+              17
+            ],
+            "generation": "2a27622c3e9e4146bd58bc8bdf4d6cfe"
+          },
+          {
+            "request_id": "ce35061fe6ce4148bc80a3bfc5ec6cef",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.694039,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              17,
+              17
+            ],
+            "generation": "2a27622c3e9e4146bd58bc8bdf4d6cfe"
+          },
+          {
+            "request_id": "ae701983a4b44017a36b6ccba514a8cc",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.619618,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              17,
+              17
+            ],
+            "generation": "2a27622c3e9e4146bd58bc8bdf4d6cfe"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 18,
+      "episode": 18,
+      "target": "medicinebottle",
+      "seed": 6965,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/18-dist-medicinebottle-s6965/result.json",
+      "source_sha256": "231f4013f0dd8f5425cd1ca4cd2b4ae2023b49b61dcffb6bd4397d0dcfee3a36",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 18.217,
+        "known_usage": {
+          "prompt_tokens": 4169,
+          "completion_tokens": 57,
+          "total_tokens": 4226
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "7bb5ad74faf445a0999c269ad6e3efc2",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.834456,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              18,
+              18
+            ],
+            "generation": "f06beffdf1e24c4a8a4f08a121b05557"
+          },
+          {
+            "request_id": "8813d454af9248eeb13ec7d77116857f",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.86687,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              18,
+              18
+            ],
+            "generation": "f06beffdf1e24c4a8a4f08a121b05557"
+          },
+          {
+            "request_id": "ac529e526e2c477a82fd0fe6ff681f1c",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.452932,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              18,
+              18
+            ],
+            "generation": "f06beffdf1e24c4a8a4f08a121b05557"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 19,
+      "episode": 19,
+      "target": "medicinebox",
+      "seed": 6965,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/19-dist-medicinebox-s6965/result.json",
+      "source_sha256": "2a49e3db8918d484678b262ad696fa6b8ccd6e72b8a25f95598e01a00fd2be76",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 18.631,
+        "known_usage": {
+          "prompt_tokens": 4232,
+          "completion_tokens": 124,
+          "total_tokens": 4356
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "f9277a41d6f84de0ab3156794d6866c8",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.057818,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              19,
+              19
+            ],
+            "generation": "1019b94953e547c6b10a97c238f7d80a"
+          },
+          {
+            "request_id": "bba132547d364d4fb97406d6a555359c",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.622721,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              19,
+              19
+            ],
+            "generation": "1019b94953e547c6b10a97c238f7d80a"
+          },
+          {
+            "request_id": "c28b04d849db4c16b0789a0ee4650a4a",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.733107,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              19,
+              19
+            ],
+            "generation": "1019b94953e547c6b10a97c238f7d80a"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 20,
+      "episode": 20,
+      "target": "milk",
+      "seed": 6965,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/20-dist-milk-s6965/result.json",
+      "source_sha256": "3bc46661fbd75263902cdef1952342b3427af59c11b31a59d548a3f0946ed4b6",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 17.968,
+        "known_usage": {
+          "prompt_tokens": 4191,
+          "completion_tokens": 110,
+          "total_tokens": 4301
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "d6fb15fa8e74476eb0ba930bd418ab3c",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.882923,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              20,
+              20
+            ],
+            "generation": "8816eb9e2d964ed78a03bf22b858e28e"
+          },
+          {
+            "request_id": "1d8c60c12ab24edcabf66313d12a5549",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.473988,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              20,
+              20
+            ],
+            "generation": "8816eb9e2d964ed78a03bf22b858e28e"
+          },
+          {
+            "request_id": "bc29d713e2c84a19aa957d3bb8e5412d",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.526977,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              20,
+              20
+            ],
+            "generation": "8816eb9e2d964ed78a03bf22b858e28e"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 21,
+      "episode": 21,
+      "target": "cup",
+      "seed": 6965,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/21-dist-cup-s6965/result.json",
+      "source_sha256": "fd26eaf4bc2159b56f768aa1001f4fe6d0f83a460e85696e9e0fca9718c954e9",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 18.441,
+        "known_usage": {
+          "prompt_tokens": 4289,
+          "completion_tokens": 124,
+          "total_tokens": 4413
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "f1375b2aeacd44dda5793605ae7978c8",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.156872,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              21,
+              21
+            ],
+            "generation": "eef2a69d198b4719a2231651f9bb99ab"
+          },
+          {
+            "request_id": "ed2086df84de4266b7a5573f1692c03e",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.567083,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              21,
+              21
+            ],
+            "generation": "eef2a69d198b4719a2231651f9bb99ab"
+          },
+          {
+            "request_id": "65f5ba8866344d16baddaa0e8f96160d",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.532948,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              21,
+              21
+            ],
+            "generation": "eef2a69d198b4719a2231651f9bb99ab"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 22,
+      "episode": 22,
+      "target": "medicinebottle",
+      "seed": 6965,
+      "passed": false,
+      "error": "supported_but_unsettled: bottle did not settle at locked depth",
+      "source_result": "rounds/22-dist-medicinebottle-s6965/result.json",
+      "source_sha256": "7b8f13ab45cbd53f80817ceba06a5b21c11b8ffcb522b153aa10ecea9b211b35",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 18.103,
+        "known_usage": {
+          "prompt_tokens": 4247,
+          "completion_tokens": 130,
+          "total_tokens": 4377
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "c00120ecc57c44bd91c0d30763dc2b25",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.816763,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              22,
+              22
+            ],
+            "generation": "25a916ccf7fa4f38a656c666bcda601b"
+          },
+          {
+            "request_id": "39bd89344fe749ca8a5f01f835dacacc",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.795199,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              22,
+              22
+            ],
+            "generation": "25a916ccf7fa4f38a656c666bcda601b"
+          },
+          {
+            "request_id": "d7baa147f0cb4cc7a5db18ea7078913f",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.383921,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              22,
+              22
+            ],
+            "generation": "25a916ccf7fa4f38a656c666bcda601b"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": {
+        "phase": "releasing",
+        "stop_requested": false,
+        "stop_reason": null,
+        "competition": {
+          "episode_id": 22,
+          "state": "running",
+          "pause_requested": false,
+          "delivery_completed": false
+        },
+        "control": {
+          "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+          "episode_id": 22,
+          "state": "running",
+          "standing": true,
+          "hardware_ready": true,
+          "owner": ""
+        },
+        "arm_source_age_sec": 0.013825846151733323,
+        "topic_receipt_age_sec": {
+          "competition": 0.17140289599774405,
+          "control": 0.12057573499623686,
+          "arm_joints": 0.0149301000055857,
+          "joints": 0.014216889001545496,
+          "hands": 0.0028156189946457744,
+          "claw_servo": 0.021085699001559988,
+          "odom": 0.09856393400696106,
+          "rgb": 0.14407764600764494,
+          "depth": 0.12875998100207653
+        },
+        "carry_feedback_fault": null,
+        "carry_recovery_attempts": 0,
+        "hold": {
+          "target_held": true,
+          "target_jaw_contact": true,
+          "delivery_supported": true
+        },
+        "claw": {
+          "enabled": true,
+          "holding": true,
+          "ready": true,
+          "fault": false,
+          "mode": "holding"
+        }
+      }
+    },
+    {
+      "round": 23,
+      "episode": 23,
+      "target": "medicinebox",
+      "seed": 6965,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/23-dist-medicinebox-s6965/result.json",
+      "source_sha256": "ad6b1b8b0fa454de6e229c2d526048b7342256e1056c727137a20db13e8e7a06",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 18.571,
+        "known_usage": {
+          "prompt_tokens": 4214,
+          "completion_tokens": 105,
+          "total_tokens": 4319
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "0619795c8394491c8dc1a01dd31562b5",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.107158,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              23,
+              23
+            ],
+            "generation": "32c203028a1f483cb1395e8b07f41e1f"
+          },
+          {
+            "request_id": "4f116055d0c9472cacb4b2aa91632bfc",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.65141,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              23,
+              23
+            ],
+            "generation": "32c203028a1f483cb1395e8b07f41e1f"
+          },
+          {
+            "request_id": "6003a8de4e8f42e3a6f68865e276e25e",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.614006,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              23,
+              23
+            ],
+            "generation": "32c203028a1f483cb1395e8b07f41e1f"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    },
+    {
+      "round": 24,
+      "episode": 24,
+      "target": "milk",
+      "seed": 6965,
+      "passed": true,
+      "error": null,
+      "source_result": "rounds/24-dist-milk-s6965/result.json",
+      "source_sha256": "2269d25f85cdbdeed7a885e8f670318f2b6df5072d095b1c2a966c0553ab2994",
+      "grasp": {
+        "success": true,
+        "turns": 3,
+        "elapsed_sec": 18.216,
+        "known_usage": {
+          "prompt_tokens": 4186,
+          "completion_tokens": 104,
+          "total_tokens": 4290
+        },
+        "usage_complete": true,
+        "pending_tool": null,
+        "requests": [
+          {
+            "request_id": "53b969a15c004d8b8b83816bd8fff7af",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 1.704147,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              24,
+              24
+            ],
+            "generation": "0ec41675357b4179bb0c6b6782c82df0"
+          },
+          {
+            "request_id": "a5e44c46a23f42fbaffc8b76f8321a19",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 3.589903,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              24,
+              24
+            ],
+            "generation": "0ec41675357b4179bb0c6b6782c82df0"
+          },
+          {
+            "request_id": "47664505893a49bf99ca68f6ca1169d2",
+            "status": "completed",
+            "attempts_observed": 1,
+            "wait_elapsed_sec": 2.813433,
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              24,
+              24
+            ],
+            "generation": "0ec41675357b4179bb0c6b6782c82df0"
+          }
+        ],
+        "tools": [
+          {
+            "turn": 1,
+            "tool": "look",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 2,
+            "tool": "grasp",
+            "assistant_text_only": false
+          },
+          {
+            "turn": 3,
+            "tool": "gripper",
+            "assistant_text_only": false
+          }
+        ]
+      },
+      "carry_feedback_events": [],
+      "failure_snapshot": null
+    }
+  ],
+  "delivery_log_scan": {
+    "file": "delivery.log",
+    "line_count": 4470,
+    "patterns": {
+      "http_fault": "OpenAI grasp canceled|http_capacity_exhausted|request_deadline|deadline_exceeded|API.*(?:timeout|timed out)|ReadTimeout|ConnectTimeout|ConnectionError|HTTPError|Max retries exceeded|http_request_failed",
+      "carry_feedback": "AimDK arm feedback is stale|JointFeedbackUnavailable|carry_feedback|CARRY_FEEDBACK|Carry feedback|carry recovery",
+      "cleanup_error": "cleanup_error|cleanup unconfirmed|禁止重置"
+    },
+    "matches": {
+      "http_fault": [],
+      "carry_feedback": [],
+      "cleanup_error": []
+    }
+  }
+}

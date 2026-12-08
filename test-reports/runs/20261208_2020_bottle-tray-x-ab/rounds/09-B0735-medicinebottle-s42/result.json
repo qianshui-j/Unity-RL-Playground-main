@@ -1,0 +1,703 @@
+{
+  "passed": true,
+  "target": "medicinebottle",
+  "seed": 42,
+  "grasp_backend": "openai",
+  "full_task_evaluated": true,
+  "start": {
+    "schema_version": 1,
+    "mode": "grasp_bench_diagnostic",
+    "episode_id": 9,
+    "state": "running",
+    "pose_revision": 0,
+    "requested_pose": [],
+    "root_immovable": false,
+    "root_torque_assist_enabled": false,
+    "kinematic_base_enabled": false,
+    "center_of_mass_unity": [
+      -1.7432794570922852,
+      0.7098450064659119,
+      0.5193053483963013
+    ],
+    "support_center_unity": [
+      -1.7429919242858887,
+      -0.005000030621886253,
+      0.5259686708450317
+    ],
+    "ankle_torque_nm": [
+      -4.116070747375488,
+      -0.17723804712295532
+    ],
+    "robot_mass_kg": 44.5810661315918,
+    "legs": [
+      {
+        "name": "right_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.0013002612395212054,
+        "velocity_radps": 0.00009834765660343692,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 1.0316386222839355
+      },
+      {
+        "name": "right_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.00010470256529515609,
+        "velocity_radps": -0.00003994081635028124,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -0.08085484057664871
+      },
+      {
+        "name": "right_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": 0.000004458477633306757,
+        "velocity_radps": 0.0000812507132650353,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -0.011585291475057602
+      },
+      {
+        "name": "right_knee_link",
+        "drive_type": "Force",
+        "position_rad": -0.000002076785676763393,
+        "velocity_radps": -0.0009463324095122516,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 0.07143369317054749
+      },
+      {
+        "name": "right_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.012637116946280003,
+        "velocity_radps": 0.0008551559294573963,
+        "target_deg": -0.29479146003723145,
+        "measured_drive_torque_nm": 5.826079845428467
+      },
+      {
+        "name": "right_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.00010581990500213578,
+        "velocity_radps": 0.00008097996760625392,
+        "target_deg": -0.012703684158623219,
+        "measured_drive_torque_nm": -0.03125125542283058
+      },
+      {
+        "name": "left_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.0012850220082327724,
+        "velocity_radps": 0.00012667730334214866,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 1.0175440311431885
+      },
+      {
+        "name": "left_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.00010555415792623535,
+        "velocity_radps": -0.00004705649917013943,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -0.08068326860666275
+      },
+      {
+        "name": "left_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": -0.00002903159474954009,
+        "velocity_radps": 0.000033118318242486566,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 0.014911799691617489
+      },
+      {
+        "name": "left_knee_link",
+        "drive_type": "Force",
+        "position_rad": -0.0000020958445929863956,
+        "velocity_radps": -0.0009614957380108535,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 0.07173547893762589
+      },
+      {
+        "name": "left_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.012651455588638783,
+        "velocity_radps": 0.0007156308274716139,
+        "target_deg": -0.2947918474674225,
+        "measured_drive_torque_nm": 5.840051651000977
+      },
+      {
+        "name": "left_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.00010597460641292855,
+        "velocity_radps": 0.00010907619434874505,
+        "target_deg": -0.012693740427494049,
+        "measured_drive_torque_nm": -0.11808262020349503
+      }
+    ],
+    "bootstrap_enabled": false,
+    "apriltag_fixtures": false,
+    "camera_async_readback": true,
+    "camera_capture_main_thread_ms": 1.7464999998537678,
+    "sim_time": 1393.2355267347439,
+    "error": ""
+  },
+  "table": {
+    "schema_version": 1,
+    "mode": "grasp_bench_diagnostic",
+    "episode_id": 9,
+    "state": "running",
+    "pose_revision": 0,
+    "requested_pose": [],
+    "root_immovable": false,
+    "root_torque_assist_enabled": false,
+    "kinematic_base_enabled": false,
+    "center_of_mass_unity": [
+      1.9692084789276123,
+      0.703718900680542,
+      0.8417174816131592
+    ],
+    "support_center_unity": [
+      1.9885058403015137,
+      -0.004994142800569534,
+      0.8413495421409607
+    ],
+    "ankle_torque_nm": [
+      -12.104975700378418,
+      -0.9527220129966736
+    ],
+    "robot_mass_kg": 44.5810661315918,
+    "legs": [
+      {
+        "name": "right_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.27599915862083435,
+        "velocity_radps": 0.002975724870339036,
+        "target_deg": -16,
+        "measured_drive_torque_nm": -2.834367036819458
+      },
+      {
+        "name": "right_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.015903182327747345,
+        "velocity_radps": 0.0006739000091329217,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 12.671815872192383
+      },
+      {
+        "name": "right_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": 0.010674790479242802,
+        "velocity_radps": -0.0012744232080876827,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -8.438535690307617
+      },
+      {
+        "name": "right_knee_link",
+        "drive_type": "Force",
+        "position_rad": 0.5770775675773621,
+        "velocity_radps": -0.00887393020093441,
+        "target_deg": 32,
+        "measured_drive_torque_nm": -14.249415397644043
+      },
+      {
+        "name": "right_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.2991676926612854,
+        "velocity_radps": -0.027691612020134926,
+        "target_deg": -16.866165161132812,
+        "measured_drive_torque_nm": 4.947087287902832
+      },
+      {
+        "name": "right_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.013254951685667038,
+        "velocity_radps": -0.027500439435243607,
+        "target_deg": -0.07759954780340195,
+        "measured_drive_torque_nm": -10.115324974060059
+      },
+      {
+        "name": "left_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.2780628800392151,
+        "velocity_radps": -0.0007396053406409919,
+        "target_deg": -16,
+        "measured_drive_torque_nm": -0.8862894177436829
+      },
+      {
+        "name": "left_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.016133051365613937,
+        "velocity_radps": 0.0006257127388380468,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -12.956470489501953
+      },
+      {
+        "name": "left_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": -0.009750512428581715,
+        "velocity_radps": 0.009931853972375393,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 6.941143989562988
+      },
+      {
+        "name": "left_knee_link",
+        "drive_type": "Force",
+        "position_rad": 0.5774989724159241,
+        "velocity_radps": -0.002463233657181263,
+        "target_deg": 32,
+        "measured_drive_torque_nm": -15.037153244018555
+      },
+      {
+        "name": "left_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.2976343035697937,
+        "velocity_radps": -0.00046916870633140206,
+        "target_deg": -16.866954803466797,
+        "measured_drive_torque_nm": 2.0170836448669434
+      },
+      {
+        "name": "left_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.012975535355508327,
+        "velocity_radps": -0.009025867097079754,
+        "target_deg": -0.06823369115591049,
+        "measured_drive_torque_nm": 10.175662994384766
+      }
+    ],
+    "bootstrap_enabled": false,
+    "apriltag_fixtures": false,
+    "camera_async_readback": true,
+    "camera_capture_main_thread_ms": 1.126200000044264,
+    "sim_time": 1462.957673334744,
+    "error": ""
+  },
+  "competition": {
+    "episode_id": 9,
+    "state": "stopped",
+    "pause_requested": false,
+    "delivery_completed": true,
+    "elapsed_sec": 180.705,
+    "target_index": 1,
+    "seed": 42,
+    "tabletop_distractors_enabled": true,
+    "tabletop_distractor_count": 5,
+    "detail": "delivery complete",
+    "navigation_metrics": {
+      "path_length_m": 20.095,
+      "unsafe_command_sec": 9.665,
+      "limiter_interventions": 269,
+      "collision_count": 0,
+      "collision_blocked_sec": 0,
+      "penalty_sec": 48.326,
+      "adjusted_time_sec": 229.03
+    },
+    "judge_metrics": {
+      "target_lifted": true,
+      "target_held": false,
+      "release_commanded": true,
+      "delivery_distance_m": 0.024,
+      "delivery_supported": true,
+      "target_jaw_contact": false,
+      "delivery_actuation_settled": true,
+      "gripper_environment_monitor_ready": true,
+      "gripper_environment_contact_count": 0,
+      "delivery_radius_m": 0.5,
+      "delivery_required_stable_sec": 1,
+      "target_displaced_for_delivery": true,
+      "delivery_ready": true,
+      "delivery_stable_sec": 1.026,
+      "target_speed_mps": 0,
+      "target_angular_speed_radps": 0,
+      "target_displacement_m": 4.144,
+      "target_vertical_displacement_m": 0.141,
+      "target_max_vertical_displacement_m": 0.215,
+      "target_tilt_deg": 0,
+      "max_non_target_displacement_m": 0,
+      "max_non_target_tilt_deg": 0,
+      "narrow_contact_distance_m": 0.066,
+      "wide_contact_distance_m": 0.045,
+      "narrow_contact_offset_unity": [
+        0.044,
+        -0.032,
+        0.037
+      ],
+      "wide_contact_offset_unity": [
+        -0.036,
+        -0.014,
+        0.023
+      ]
+    }
+  },
+  "bench": {
+    "schema_version": 1,
+    "mode": "grasp_bench_diagnostic",
+    "episode_id": 9,
+    "state": "stopped",
+    "pose_revision": 0,
+    "requested_pose": [],
+    "root_immovable": false,
+    "root_torque_assist_enabled": false,
+    "kinematic_base_enabled": false,
+    "center_of_mass_unity": [
+      -2.065899133682251,
+      0.7106563448905945,
+      0.38349616527557373
+    ],
+    "support_center_unity": [
+      -2.0718531608581543,
+      -0.005003366619348526,
+      0.38939958810806274
+    ],
+    "ankle_torque_nm": [
+      -3.6704118251800537,
+      4.0146284103393555
+    ],
+    "robot_mass_kg": 44.5810661315918,
+    "legs": [
+      {
+        "name": "right_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.263541579246521,
+        "velocity_radps": 0.000963462982326746,
+        "target_deg": -16,
+        "measured_drive_torque_nm": -12.65878677368164
+      },
+      {
+        "name": "right_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.01103196945041418,
+        "velocity_radps": 0.0010818534065037966,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 8.651532173156738
+      },
+      {
+        "name": "right_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": 0.011242542415857315,
+        "velocity_radps": -0.004293126054108143,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -9.113615036010742
+      },
+      {
+        "name": "right_knee_link",
+        "drive_type": "Force",
+        "position_rad": 0.5720701813697815,
+        "velocity_radps": 0.0008795620524324477,
+        "target_deg": 32,
+        "measured_drive_torque_nm": -10.907139778137207
+      },
+      {
+        "name": "right_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.3076915740966797,
+        "velocity_radps": -0.012632161378860474,
+        "target_deg": -16.262990951538086,
+        "measured_drive_torque_nm": 18.99669075012207
+      },
+      {
+        "name": "right_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.012917215004563332,
+        "velocity_radps": -0.0007319049909710884,
+        "target_deg": 0.2874087691307068,
+        "measured_drive_torque_nm": -4.725577354431152
+      },
+      {
+        "name": "left_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.29880377650260925,
+        "velocity_radps": -0.00007284001912921667,
+        "target_deg": -16,
+        "measured_drive_torque_nm": 15.649530410766602
+      },
+      {
+        "name": "left_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.010014583356678486,
+        "velocity_radps": -0.0006928902002982795,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -7.955117702484131
+      },
+      {
+        "name": "left_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": 0.004765551537275314,
+        "velocity_radps": -0.0018904348835349083,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -3.6539344787597656
+      },
+      {
+        "name": "left_knee_link",
+        "drive_type": "Force",
+        "position_rad": 0.5740211606025696,
+        "velocity_radps": -0.0009560511680319905,
+        "target_deg": 32,
+        "measured_drive_torque_nm": -12.344038009643555
+      },
+      {
+        "name": "left_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.27474144101142883,
+        "velocity_radps": 0.004627135582268238,
+        "target_deg": -16.262874603271484,
+        "measured_drive_torque_nm": -7.331006050109863
+      },
+      {
+        "name": "left_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.00795392133295536,
+        "velocity_radps": 0.00895682629197836,
+        "target_deg": 0.28752657771110535,
+        "measured_drive_torque_nm": 8.588905334472656
+      }
+    ],
+    "bootstrap_enabled": false,
+    "apriltag_fixtures": false,
+    "camera_async_readback": true,
+    "camera_capture_main_thread_ms": 1.702000000022963,
+    "sim_time": 1544.8538338256712,
+    "error": ""
+  },
+  "phases": [
+    {
+      "phase": "preparing",
+      "wall": 85895.28606103,
+      "sim": 1393.2355267347439
+    },
+    {
+      "phase": "navigating",
+      "wall": 85898.348780074,
+      "sim": 1396.376818734744
+    },
+    {
+      "phase": "arrived",
+      "wall": 85964.993756137,
+      "sim": 1462.957673334744
+    },
+    {
+      "phase": "picking",
+      "wall": 85964.993792372,
+      "sim": 1462.957673334744
+    },
+    {
+      "phase": "returning",
+      "wall": 85983.141872112,
+      "sim": 1478.7099943047795
+    },
+    {
+      "phase": "releasing",
+      "wall": 86056.506688611,
+      "sim": 1529.6099950632486
+    },
+    {
+      "phase": "judging",
+      "wall": 86074.612631885,
+      "sim": 1543.7135911256712
+    },
+    {
+      "phase": "finished",
+      "wall": 86074.69804059,
+      "sim": 1543.8207635256713
+    }
+  ],
+  "grasp_action": {
+    "success": true,
+    "backend": "openai",
+    "model": "gpt-4o",
+    "turns": 3,
+    "elapsed_sec": 15.836,
+    "usage": {
+      "prompt_tokens": 4224,
+      "completion_tokens": 107,
+      "total_tokens": 4331
+    },
+    "summary": "physical hold and carry posture confirmed",
+    "trace": [
+      {
+        "turn": 1,
+        "api_latency_s": 1.861,
+        "tool": "look",
+        "args": {},
+        "result": {
+          "success": true,
+          "image_width": 640,
+          "image_height": 360,
+          "grid_step_px": 80,
+          "target": "medicinebottle",
+          "target_description": "an orange cylindrical medicine bottle with a cap (NOT a transparent cup or blue canister)",
+          "arm_state": "folded",
+          "right_ee_xyz_base_link": [
+            0.0602,
+            -0.2199,
+            0.1595
+          ],
+          "gripper_openings": {
+            "left": 0,
+            "right": 0
+          },
+          "right_gripper_holding": false,
+          "right_gripper_fault": false
+        }
+      },
+      {
+        "turn": 2,
+        "api_latency_s": 2.47,
+        "tool": "grasp",
+        "args": {
+          "u": 400,
+          "v": 160,
+          "bbox": [
+            360,
+            80,
+            440,
+            240
+          ]
+        },
+        "result": {
+          "success": true,
+          "depth_m": 0.493,
+          "depth_pixel": [
+            455,
+            230
+          ],
+          "centroid_refined": true,
+          "target_3d_base_link": [
+            0.4198,
+            -0.2183,
+            0.1521
+          ],
+          "planned_ee_xyz": [
+            0.3198,
+            -0.2183,
+            0.1352
+          ],
+          "actual_ee_xyz": [
+            0.3077,
+            -0.2189,
+            0.1315
+          ],
+          "message": "Right gripper positioned around target. Call gripper(action=\"close\") to grasp and lift."
+        }
+      },
+      {
+        "turn": 3,
+        "api_latency_s": 1.382,
+        "tool": "gripper",
+        "args": {
+          "action": "close",
+          "lift_after_close": true
+        },
+        "result": {
+          "success": true,
+          "action": "close",
+          "holding": true,
+          "fault": false,
+          "ready_for_carry": true,
+          "right_opening": 0.391,
+          "message": "Object grasped, lifted, and retracted into carry pose with confirmed physical hold."
+        }
+      }
+    ]
+  },
+  "grasp_feedback": [
+    {
+      "wall": 85969.191189214,
+      "stage": "llm",
+      "detail": {
+        "turn": 1,
+        "api_latency_s": 1.861,
+        "tool": "look",
+        "args": {},
+        "result": {
+          "success": true,
+          "image_width": 640,
+          "image_height": 360,
+          "grid_step_px": 80,
+          "target": "medicinebottle",
+          "target_description": "an orange cylindrical medicine bottle with a cap (NOT a transparent cup or blue canister)",
+          "arm_state": "folded",
+          "right_ee_xyz_base_link": [
+            0.0602,
+            -0.2199,
+            0.1595
+          ],
+          "gripper_openings": {
+            "left": 0,
+            "right": 0
+          },
+          "right_gripper_holding": false,
+          "right_gripper_fault": false
+        }
+      }
+    },
+    {
+      "wall": 85974.86015597,
+      "stage": "llm",
+      "detail": {
+        "turn": 2,
+        "api_latency_s": 2.47,
+        "tool": "grasp",
+        "args": {
+          "u": 400,
+          "v": 160,
+          "bbox": [
+            360,
+            80,
+            440,
+            240
+          ]
+        },
+        "result": {
+          "success": true,
+          "depth_m": 0.493,
+          "depth_pixel": [
+            455,
+            230
+          ],
+          "centroid_refined": true,
+          "target_3d_base_link": [
+            0.4198,
+            -0.2183,
+            0.1521
+          ],
+          "planned_ee_xyz": [
+            0.3198,
+            -0.2183,
+            0.1352
+          ],
+          "actual_ee_xyz": [
+            0.3077,
+            -0.2189,
+            0.1315
+          ],
+          "message": "Right gripper positioned around target. Call gripper(action=\"close\") to grasp and lift."
+        }
+      }
+    },
+    {
+      "wall": 85983.139408915,
+      "stage": "llm",
+      "detail": {
+        "turn": 3,
+        "api_latency_s": 1.382,
+        "tool": "gripper",
+        "args": {
+          "action": "close",
+          "lift_after_close": true
+        },
+        "result": {
+          "success": true,
+          "action": "close",
+          "holding": true,
+          "fault": false,
+          "ready_for_carry": true,
+          "right_opening": 0.391,
+          "message": "Object grasped, lifted, and retracted into carry pose with confirmed physical hold."
+        }
+      }
+    }
+  ],
+  "release_observation": {
+    "passed": true,
+    "confirmation_mode": "immediate",
+    "episode_id": 9,
+    "released_samples": 1,
+    "first_released_at": 86074.697932919,
+    "completed_at": 86074.697932919,
+    "observed_seconds": 0,
+    "maximum_sample_gap_seconds": 0
+  }
+}

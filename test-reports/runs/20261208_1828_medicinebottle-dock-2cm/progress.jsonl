@@ -1,0 +1,25 @@
+{"time":"2026-12-08T10:29:50.001Z","event":"launched","name":"detector","pid":22508}
+{"time":"2026-12-08T10:30:02.208Z","event":"detector_ready"}
+{"time":"2026-12-08T10:30:02.235Z","event":"launched","name":"services","pid":11972}
+{"time":"2026-12-08T10:30:17.384Z","event":"services_ready"}
+{"time":"2026-12-08T10:30:17.476Z","event":"launched","name":"player-process","pid":30280}
+{"time":"2026-12-08T10:30:26.812Z","event":"player_ready"}
+{"time":"2026-12-08T10:30:26.838Z","event":"launched","name":"delivery","pid":17644}
+{"time":"2026-12-08T10:30:31.359Z","event":"delivery_ready","grasp_backend":"openai","model":"gpt-4o"}
+{"time":"2026-12-08T10:30:32.782Z","event":"player_ready_verified","episode":1,"hardware_ready":true,"owner_empty":true}
+{"time":"2026-12-08T10:30:40.958Z","event":"readiness_checked"}
+{"time":"2026-12-08T10:30:41.101Z","event":"started","round":1,"target":"medicinebottle","episode":1,"seed":6965,"distractors":true,"distractor_count":6}
+{"time":"2026-12-08T10:35:42.748Z","event":"finished","round":1,"tag":"dist","target":"medicinebottle","seed":6965,"passed":false,"elapsed_sec":300.0138,"llm_turns":null,"llm_grasp_sec":null,"error":"OpenAI grasp did not establish physical hold within 10 turns"}
+{"time":"2026-12-08T10:35:44.488Z","event":"reset_ready","round":1,"episode":2}
+{"time":"2026-12-08T10:35:44.685Z","event":"started","round":2,"target":"medicinebottle","episode":2,"seed":6965,"distractors":true,"distractor_count":6}
+{"time":"2026-12-08T10:38:20.519Z","event":"finished","round":2,"tag":"dist","target":"medicinebottle","seed":6965,"passed":false,"elapsed_sec":153.2887,"llm_turns":3,"llm_grasp_sec":16.401,"error":"仿真裁判失败：target dropped: MedicineBottle ；command stream canceled"}
+{"time":"2026-12-08T10:38:22.207Z","event":"reset_ready","round":2,"episode":3}
+{"time":"2026-12-08T10:38:22.385Z","event":"started","round":3,"target":"medicinebottle","episode":3,"seed":6965,"distractors":true,"distractor_count":6}
+{"time":"2026-12-08T10:41:04.362Z","event":"finished","round":3,"tag":"dist","target":"medicinebottle","seed":6965,"passed":true,"elapsed_sec":160.439911,"llm_turns":3,"llm_grasp_sec":14.837,"error":null}
+{"time":"2026-12-08T10:41:06.040Z","event":"reset_ready","round":3,"episode":4}
+{"time":"2026-12-08T10:41:06.042Z","event":"all_finished","summary":{"batch":"20261208_1828_medicinebottle-dock-2cm","target":"medicinebottle","seed":6965,"tabletop_distractors_enabled":true,"grasp_backend":"openai","model":"gpt-4o","return_goal_map":[0.42,2.05,0],"total_rounds":3,"passed_rounds":1,"pass_rate":33.33}}
+{"time":"2026-12-08T10:41:06.369Z","event":"stop_sent","name":"delivery"}
+{"time":"2026-12-08T10:41:14.383Z","event":"stop_sent","name":"player"}
+{"time":"2026-12-08T10:41:18.696Z","event":"stop_sent","name":"services"}
+{"time":"2026-12-08T10:41:26.712Z","event":"stop_sent","name":"detector"}
+{"time":"2026-12-08T10:41:26.713Z","event":"cleanup_complete"}

@@ -1,0 +1,23 @@
+{"time":"2026-12-08T05:39:24.953Z","event":"launched","name":"detector","pid":19436}
+{"time":"2026-12-08T05:39:38.645Z","event":"detector_ready"}
+{"time":"2026-12-08T05:39:38.673Z","event":"launched","name":"services","pid":28200}
+{"time":"2026-12-08T05:39:53.744Z","event":"services_ready"}
+{"time":"2026-12-08T05:39:53.933Z","event":"launched","name":"player-process","pid":13772}
+{"time":"2026-12-08T05:40:03.205Z","event":"player_ready"}
+{"time":"2026-12-08T05:40:03.223Z","event":"launched","name":"delivery","pid":18668}
+{"time":"2026-12-08T05:40:07.748Z","event":"delivery_ready","grasp_backend":"openai","model":"gpt-4o"}
+{"time":"2026-12-08T05:40:09.283Z","event":"player_ready_verified","episode":1,"hardware_ready":true,"owner_empty":true}
+{"time":"2026-12-08T05:40:17.573Z","event":"readiness_checked"}
+{"time":"2026-12-08T05:40:17.735Z","event":"started","round":1,"target":"medicinebottle","episode":1,"seed":6965,"distractors":true,"distractor_count":6}
+{"time":"2026-12-08T05:45:18.244Z","event":"finished","round":1,"tag":"dist","target":"medicinebottle","seed":6965,"passed":false,"elapsed_sec":300.0838,"llm_turns":3,"llm_grasp_sec":18.138,"error":"Bottle has no stable support within the preplanned seating range"}
+{"time":"2026-12-08T05:45:20.071Z","event":"reset_ready","round":1,"episode":2}
+{"time":"2026-12-08T05:45:20.205Z","event":"started","round":2,"target":"medicinebox","episode":2,"seed":6965,"distractors":true,"distractor_count":6}
+{"time":"2026-12-08T05:50:21.828Z","event":"finished","round":2,"tag":"dist","target":"medicinebox","seed":6965,"passed":false,"elapsed_sec":300.072144,"llm_turns":3,"llm_grasp_sec":19.311,"error":"Continuous arrival and bounded heading recovery timed out."}
+{"time":"2026-12-08T05:50:23.823Z","event":"reset_ready","round":2,"episode":3}
+{"time":"2026-12-08T05:50:24.006Z","event":"started","round":3,"target":"cup","episode":3,"seed":801,"distractors":true,"distractor_count":5}
+{"time":"2026-12-08T05:50:25.571Z","event":"finished","round":3,"tag":"dist","target":"cup","seed":801,"passed":false,"elapsed_sec":null,"llm_turns":null,"llm_grasp_sec":null,"error":"Error: round 3 terminal process exited 4294967295"}
+{"time":"2026-12-08T05:50:25.574Z","event":"fatal","error":"Error: operator websocket error","stack":"Error: operator websocket error\n    at WebSocket.<anonymous> (file:///E:/X02Run/20261208_1325_delivery-hardening/run-regression.mjs:77:47)\n    at [nodejs.internal.kHybridDispatch] (node:internal/event_target:843:20)\n    at WebSocket.dispatchEvent (node:internal/event_target:776:26)\n    at fireEvent (node:internal/deps/undici/undici:14186:14)\n    at #onSocketClose (node:internal/deps/undici/undici:15498:11)\n    at Object.onSocketClose (node:internal/deps/undici/undici:15202:72)\n    at failWebsocketConnection (node:internal/deps/undici/undici:14608:17)\n    at Object.processResponse (node:internal/deps/undici/undici:14511:15)\n    at node:internal/deps/undici/undici:13204:23\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)"}
+{"time":"2026-12-08T05:50:25.786Z","event":"stop_sent","name":"delivery"}
+{"time":"2026-12-08T05:50:38.060Z","event":"stop_sent","name":"services"}
+{"time":"2026-12-08T05:50:46.094Z","event":"stop_sent","name":"detector"}
+{"time":"2026-12-08T05:50:46.095Z","event":"cleanup_complete"}

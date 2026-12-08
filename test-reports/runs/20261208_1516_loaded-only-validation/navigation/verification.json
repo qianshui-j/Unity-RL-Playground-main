@@ -1,0 +1,523 @@
+{
+  "schema_version": 1,
+  "batch": "20261208_1516_loaded-only-validation",
+  "generated_at_utc": "2026-12-08 07:31:05 UTC",
+  "verification_scope": "Loaded return continuous-arrival navigation contract and separate full-task outcomes.",
+  "audit_method": "Read each completed raw events.jsonl incrementally by run, count arrival_velocity_observation.captured transitions and published velocities, inspect the final calibrated region and physical-stop confirmation, then cross-check progress.jsonl and result.json. No source or runner changes were made during this audit.",
+  "configuration": {
+    "models_set_and_read_back": "Both arrival models set and read back successfully",
+    "models": {
+      "empty": {},
+      "loaded": {
+        "validated": true,
+        "calibration_id": "20261208_1352_visible-loaded-candidate-v2",
+        "bias_xy_m": [
+          -0.0065,
+          0.037
+        ],
+        "velocity_gain_s": [
+          0,
+          0
+        ],
+        "velocity_min_mps": [
+          -0.08,
+          -0.22
+        ],
+        "velocity_max_mps": [
+          0.25,
+          0.22
+        ],
+        "max_yaw_rate_radps": 0.3,
+        "uncertainty_xy_m": [
+          0.019,
+          0.017
+        ],
+        "capture_xy_tolerance_m": [
+          0.05,
+          0.045
+        ],
+        "max_tail_m": 0.08
+      }
+    },
+    "empty_approach_model_enabled": false,
+    "loaded_return_model_enabled": true
+  },
+  "navigation_contract_summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0,
+    "criteria_pass_counts": {
+      "captured_exactly_once": 4,
+      "no_reverse_published_during_loaded_continuous_arrival": 4,
+      "no_xy_published_after_capture": 4,
+      "final_region_inside_and_physical_stop_confirmed": 4
+    },
+    "radial_xy_error_m_min": 0.02161920393703464,
+    "radial_xy_error_m_max": 0.0375261120928708,
+    "radial_xy_error_m_mean": 0.027842972189110676
+  },
+  "full_task_summary": {
+    "total": 4,
+    "passed": 3,
+    "failed": 1,
+    "failed_rounds": [
+      3
+    ],
+    "note": "Round 3 is a full-task failure before opening, with support and grip retained. Navigation success does not convert this into a delivery success."
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "target": "milk",
+      "seed": 87,
+      "raw_run": "20261208_151714_310212_milk",
+      "full_task": {
+        "passed": true,
+        "outcome_classification": "passed",
+        "error": null,
+        "elapsed_seconds": 178.774139
+      },
+      "loaded_navigation": {
+        "passed": true,
+        "checks": {
+          "captured_exactly_once": true,
+          "no_reverse_published_during_loaded_continuous_arrival": true,
+          "no_xy_published_after_capture": true,
+          "final_region_inside_and_physical_stop_confirmed": true
+        },
+        "request_id": 714224,
+        "capture_count": 1,
+        "reverse_diagnostic_count": 0,
+        "postcapture_nonzero_xy_diagnostic_count": 0,
+        "goal_pose_map": [
+          0.4,
+          2.05,
+          0
+        ],
+        "first_arrival_pose_map": [
+          -0.03131830609468338,
+          1.7141801125602742,
+          0.5737399287349824
+        ],
+        "capture_pose_map": [
+          0.3820345102872398,
+          2.0344810478165165,
+          -0.005584555153155936
+        ],
+        "final_pose_map": [
+          0.3775991797500532,
+          2.0662057399838516,
+          0.017983216797851337
+        ],
+        "goal_frame_error_m": [
+          -0.02240082024994683,
+          0.016205739983851775
+        ],
+        "radial_xy_error_m": 0.027648196257525372,
+        "predicted_stop_map_xy": [
+          0.3757412391121981,
+          2.07151677027359
+        ],
+        "prediction_residual_goal_frame_m": [
+          0.0018579406378551044,
+          -0.005311030289738561
+        ],
+        "prediction_uncertainty_goal_frame_m": [
+          0.01909464066596694,
+          0.017105840905392897
+        ],
+        "prediction_residual_within_uncertainty": true,
+        "final_capture_tolerance_m": [
+          0.05,
+          0.045
+        ],
+        "calibration_id": "20261208_1352_visible-loaded-candidate-v2",
+        "arrival_start_wall": 65740.433945981,
+        "capture_wall": 65753.142081994,
+        "physical_stop_confirmed_wall": 65757.730285102,
+        "evidence_events_lines": {
+          "arrival_start": 57520,
+          "capture": 62095,
+          "final_stop": 63733
+        },
+        "final_reason": "Requested pose reached while walking"
+      }
+    },
+    {
+      "round": 2,
+      "target": "cup",
+      "seed": 801,
+      "raw_run": "20261208_152016_710000_cup",
+      "full_task": {
+        "passed": true,
+        "outcome_classification": "passed",
+        "error": null,
+        "elapsed_seconds": 165.2127
+      },
+      "loaded_navigation": {
+        "passed": true,
+        "checks": {
+          "captured_exactly_once": true,
+          "no_reverse_published_during_loaded_continuous_arrival": true,
+          "no_xy_published_after_capture": true,
+          "final_region_inside_and_physical_stop_confirmed": true
+        },
+        "request_id": 714228,
+        "capture_count": 1,
+        "reverse_diagnostic_count": 0,
+        "postcapture_nonzero_xy_diagnostic_count": 0,
+        "goal_pose_map": [
+          0.37,
+          2.05,
+          0
+        ],
+        "first_arrival_pose_map": [
+          -0.06385886459539326,
+          1.7257372138397782,
+          0.553494896298357
+        ],
+        "capture_pose_map": [
+          0.3465606569863574,
+          2.0399034023738256,
+          -0.01259290033185294
+        ],
+        "final_pose_map": [
+          0.33724951743287335,
+          2.0683197974996186,
+          0.008062839971992237
+        ],
+        "goal_frame_error_m": [
+          -0.03275048256712665,
+          0.018319797499618762
+        ],
+        "radial_xy_error_m": 0.0375261120928708,
+        "predicted_stop_map_xy": [
+          0.3405270973658121,
+          2.0769823203502895
+        ],
+        "prediction_residual_goal_frame_m": [
+          -0.0032775799329387567,
+          -0.008662522850670928
+        ],
+        "prediction_uncertainty_goal_frame_m": [
+          0.019212567146620098,
+          0.017237910860666707
+        ],
+        "prediction_residual_within_uncertainty": true,
+        "final_capture_tolerance_m": [
+          0.05,
+          0.045
+        ],
+        "calibration_id": "20261208_1352_visible-loaded-candidate-v2",
+        "arrival_start_wall": 65908.633566286,
+        "capture_wall": 65920.635308636,
+        "physical_stop_confirmed_wall": 65924.818782278,
+        "evidence_events_lines": {
+          "arrival_start": 51080,
+          "capture": 55420,
+          "final_stop": 56871
+        },
+        "final_reason": "Requested pose reached while walking"
+      }
+    },
+    {
+      "round": 3,
+      "target": "medicinebottle",
+      "seed": 6965,
+      "raw_run": "20261208_152305_723233_medicinebottle",
+      "full_task": {
+        "passed": false,
+        "outcome_classification": "task_failed",
+        "error": "supported_but_unsettled: bottle did not settle at locked depth",
+        "elapsed_seconds": 175.361969
+      },
+      "loaded_navigation": {
+        "passed": true,
+        "checks": {
+          "captured_exactly_once": true,
+          "no_reverse_published_during_loaded_continuous_arrival": true,
+          "no_xy_published_after_capture": true,
+          "final_region_inside_and_physical_stop_confirmed": true
+        },
+        "request_id": 714232,
+        "capture_count": 1,
+        "reverse_diagnostic_count": 0,
+        "postcapture_nonzero_xy_diagnostic_count": 0,
+        "goal_pose_map": [
+          0.4,
+          2.05,
+          0
+        ],
+        "first_arrival_pose_map": [
+          -0.028322875284363516,
+          1.714927077380556,
+          0.4949022220175655
+        ],
+        "capture_pose_map": [
+          0.39656251666130726,
+          2.0347750185069198,
+          -0.006929552956267604
+        ],
+        "final_pose_map": [
+          0.38594079015812416,
+          2.066423416133472,
+          0.013991136766891926
+        ],
+        "goal_frame_error_m": [
+          -0.014059209841875864,
+          0.016423416133472202
+        ],
+        "radial_xy_error_m": 0.02161920393703464,
+        "predicted_stop_map_xy": [
+          0.3903190641289112,
+          2.071819171898187
+        ],
+        "prediction_residual_goal_frame_m": [
+          -0.00437827397078705,
+          -0.005395755764714849
+        ],
+        "prediction_uncertainty_goal_frame_m": [
+          0.019117345281608144,
+          0.01713125229511692
+        ],
+        "prediction_residual_within_uncertainty": true,
+        "final_capture_tolerance_m": [
+          0.05,
+          0.045
+        ],
+        "calibration_id": "20261208_1352_visible-loaded-candidate-v2",
+        "arrival_start_wall": 66086.434326454,
+        "capture_wall": 66099.433088816,
+        "physical_stop_confirmed_wall": 66103.365842408,
+        "evidence_events_lines": {
+          "arrival_start": 54403,
+          "capture": 59140,
+          "final_stop": 60543
+        },
+        "final_reason": "Requested pose reached while walking"
+      },
+      "release_verification": {
+        "outcome": "safe_failure_before_opening",
+        "error": "supported_but_unsettled: bottle did not settle at locked depth",
+        "descent_locked_m": 0.008,
+        "support_locked_wall": 66117.009794157,
+        "settling_failed_wall": 66120.010564422,
+        "wall_timeout_seconds": 3.000770265,
+        "required_stable_duration_seconds": 0.25,
+        "angular_speed_limit_radps": 0.2,
+        "linear_speed_limit_mps": 0.1,
+        "opening_commanded": false,
+        "competition_samples_including_lock_receipt": 18,
+        "competition_first_line": 65434,
+        "competition_last_line": 66437,
+        "competition_first_receipt_wall": 66117.009651642,
+        "competition_last_receipt_wall": 66119.848340047,
+        "competition_first_sim": 422.08564220632246,
+        "competition_last_sim": 423.78564223165444,
+        "delivery_supported_all": true,
+        "target_held_all": true,
+        "target_jaw_contact_all": true,
+        "release_commanded_any": false,
+        "gripper_environment_contact_count_range": [
+          0,
+          0
+        ],
+        "speed_mps_range": [
+          0.012,
+          0.025
+        ],
+        "angular_speed_radps_range": [
+          0.305,
+          0.796
+        ],
+        "tilt_deg_range": [
+          2.3,
+          2.5
+        ],
+        "delivery_distance_m_range": [
+          0.022,
+          0.023
+        ],
+        "angular_condition_valid_samples": 0,
+        "maximum_continuous_observed_still_duration_seconds": 0,
+        "claw_servo_sample_count": 119,
+        "claw_holding_all": true,
+        "claw_ready_all": true,
+        "claw_fault_any": false,
+        "claw_requested_all": true,
+        "claw_modes": [
+          "holding"
+        ],
+        "claw_requested_opening_values": [
+          0.10000000149011612
+        ],
+        "claw_narrow_speed_degps_range": [
+          -6.316198825836182,
+          4.747305870056152
+        ],
+        "claw_wide_speed_degps_range": [
+          -3.507305860519409,
+          4.151195049285889
+        ],
+        "claw_narrow_effort_nm_range": [
+          1.197792887687683,
+          1.3270511627197266
+        ],
+        "claw_wide_effort_nm_range": [
+          -1.319746732711792,
+          -1.1635572910308838
+        ],
+        "delivery_log_support_locked_line": 607,
+        "delivery_log_settling_failed_line": 608,
+        "notes": [
+          "The 3.0 second settling deadline uses wall time. The recorded simulation-time span from lock sample to last sample before timeout is 1.7 seconds (approximately 1.8 seconds including the unsampled remainder).",
+          "No recorded judge sample met the angular-speed limit; this was not a missed short stable interval.",
+          "Support, hold, posture and environmental-contact conclusions apply to recorded samples; unsampled physics intervals are not independently proven.",
+          "The object remained held and supported; no opening was issued. This is a full-task failure, not a successful release."
+        ]
+      }
+    },
+    {
+      "round": 4,
+      "target": "medicinebox",
+      "seed": 6965,
+      "raw_run": "20261208_152603_982856_medicinebox",
+      "full_task": {
+        "passed": true,
+        "outcome_classification": "passed",
+        "error": null,
+        "elapsed_seconds": 247.571655
+      },
+      "loaded_navigation": {
+        "passed": true,
+        "checks": {
+          "captured_exactly_once": true,
+          "no_reverse_published_during_loaded_continuous_arrival": true,
+          "no_xy_published_after_capture": true,
+          "final_region_inside_and_physical_stop_confirmed": true
+        },
+        "request_id": 714236,
+        "capture_count": 1,
+        "reverse_diagnostic_count": 0,
+        "postcapture_nonzero_xy_diagnostic_count": 0,
+        "goal_pose_map": [
+          0.4,
+          2.05,
+          0
+        ],
+        "first_arrival_pose_map": [
+          -0.021782397270702268,
+          1.7113032338272938,
+          0.5902508729630936
+        ],
+        "capture_pose_map": [
+          0.37593716386993903,
+          2.0319204332156615,
+          -0.006281469343499913
+        ],
+        "final_pose_map": [
+          0.3820950985049162,
+          2.0668377876309156,
+          0.023467771115189492
+        ],
+        "goal_frame_error_m": [
+          -0.017904901495083836,
+          0.016837787630915813
+        ],
+        "radial_xy_error_m": 0.02457837646901188,
+        "predicted_stop_map_xy": [
+          0.36966970494162543,
+          2.0689605325484375
+        ],
+        "prediction_residual_goal_frame_m": [
+          0.012425393563290754,
+          -0.002122744917521846
+        ],
+        "prediction_uncertainty_goal_frame_m": [
+          0.01910640943769753,
+          0.017119011750496394
+        ],
+        "prediction_residual_within_uncertainty": true,
+        "final_capture_tolerance_m": [
+          0.05,
+          0.045
+        ],
+        "calibration_id": "20261208_1352_visible-loaded-candidate-v2",
+        "arrival_start_wall": 66326.432312581,
+        "capture_wall": 66350.032936883,
+        "physical_stop_confirmed_wall": 66356.723367389,
+        "evidence_events_lines": {
+          "arrival_start": 74053,
+          "capture": 81948,
+          "final_stop": 84162
+        },
+        "final_reason": "Requested pose reached while walking"
+      }
+    }
+  ],
+  "runtime_cleanup": {
+    "event": "cleanup_complete",
+    "time": "2026-12-08T07:30:23.537Z",
+    "all_runner_owned_processes_exited": true,
+    "processes": [
+      {
+        "name": "delivery",
+        "exited": true,
+        "linux": {
+          "exited": true,
+          "pid": 698,
+          "reason": "owned_process_exited",
+          "last_signal": 2
+        },
+        "wrapper": {
+          "name": "delivery-wsl-wrapper",
+          "pid": 18684,
+          "exited": true,
+          "reason": "already_exited"
+        }
+      },
+      {
+        "name": "player",
+        "pid": 25100,
+        "exited": true,
+        "reason": "exit_verified"
+      },
+      {
+        "name": "services",
+        "exited": true,
+        "linux": {
+          "exited": true,
+          "pid": 429,
+          "reason": "owned_process_exited",
+          "last_signal": 2
+        },
+        "wrapper": {
+          "name": "services-wsl-wrapper",
+          "pid": 33740,
+          "exited": true,
+          "reason": "already_exited"
+        }
+      },
+      {
+        "name": "detector",
+        "pid": 31392,
+        "exited": true,
+        "reason": "exit_verified"
+      }
+    ]
+  },
+  "evidence": {
+    "progress_file": "progress.jsonl",
+    "delivery_log": "delivery.log",
+    "raw_events_root": "/home/ubuntu-22/x02-sim/validation/20261208_1516_loaded-only-validation",
+    "source_events_template": "<raw_events_root>/<raw_run>/events.jsonl",
+    "source_results_template": "<raw_events_root>/<raw_run>/result.json"
+  },
+  "limitations": [
+    "This four-round pilot is not the planned 24-round formal result.",
+    "The no-reverse and one-capture claims cover loaded return continuous arrival only. Empty approaches use the prior model-disabled flow and may perform continuous reverse corrections.",
+    "Prediction residual containment is checked for these four observations and is not a statistical calibration guarantee.",
+    "Bottle support/hold/collision conclusions refer to recorded judge and servo samples; unsampled physics intervals are not independently proven.",
+    "The 3 second bottle settling deadline is wall time, not simulation time."
+  ]
+}

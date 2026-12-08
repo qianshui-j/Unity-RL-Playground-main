@@ -1,0 +1,1168 @@
+{
+  "engineering_checks": {
+    "placement_unit_tests": {"passed": 25, "failed": 0},
+    "eldercare_delivery_unit_tests": {
+      "passed": 1603,
+      "failed": 1,
+      "existing_failure_reproduced_on_control": "test_return_prepares_level_carry_before_first_stride[medicinebottle]",
+      "expected_return_x_m_in_test": 0.4,
+      "actual_worktree_return_x_m": 0.42
+    },
+    "ruff_changed_files": {"lint_passed": true, "format_passed": true},
+    "sdk_manifest": {"sdk_files_verified": 105, "simulation_resources_verified": 10}
+  },
+  "summary": {
+    "batch": "20261208_2020_bottle-tray-x-ab",
+    "started_at_utc": "2026-12-08T12:26:58.275Z",
+    "updated_at_utc": "2026-12-08T13:25:05.593Z",
+    "complete": true,
+    "fatal": null,
+    "active_round": null,
+    "grasp_backend": "openai",
+    "model": "gpt-4o",
+    "ros_domain_id": 70,
+    "tabletop_distractors_enabled": true,
+    "bottle_dock_goal_map_m_rad": [
+      0.42,
+      2.05,
+      0
+    ],
+    "control_x_m": 0.7,
+    "candidate_x_m": 0.735,
+    "fallback_reason": null,
+    "total_rounds": 16,
+    "passed_rounds": 12,
+    "comparison": {
+      "control": {
+        "full_task": {
+          "passed": 5,
+          "attempted": 6
+        },
+        "placement": {
+          "passed": 5,
+          "entered": 5
+        },
+        "geometric_passed": 0,
+        "geometry_measurable": 5,
+        "most_constrained_measured_at_over_tray_confirmation_rad": 0.192397,
+        "collision_count": 0,
+        "gripper_environment_contacts": 0,
+        "by_seed": {
+          "42": {
+            "full_task": {
+              "passed": 2,
+              "attempted": 3
+            },
+            "placement": {
+              "passed": 2,
+              "entered": 2
+            },
+            "geometric_passed": 0,
+            "geometry_measurable": 2,
+            "most_constrained_measured_at_over_tray_confirmation_rad": 0.192397,
+            "collision_count": 0,
+            "gripper_environment_contacts": 0
+          },
+          "6965": {
+            "full_task": {
+              "passed": 3,
+              "attempted": 3
+            },
+            "placement": {
+              "passed": 3,
+              "entered": 3
+            },
+            "geometric_passed": 0,
+            "geometry_measurable": 3,
+            "most_constrained_measured_at_over_tray_confirmation_rad": 0.206454,
+            "collision_count": 0,
+            "gripper_environment_contacts": 0
+          }
+        }
+      },
+      "candidate": {
+        "full_task": {
+          "passed": 3,
+          "attempted": 6
+        },
+        "placement": {
+          "passed": 3,
+          "entered": 4
+        },
+        "geometric_passed": 3,
+        "geometry_measurable": 4,
+        "most_constrained_measured_at_over_tray_confirmation_rad": 0.247097,
+        "collision_count": 0,
+        "gripper_environment_contacts": 0,
+        "by_seed": {
+          "42": {
+            "full_task": {
+              "passed": 1,
+              "attempted": 3
+            },
+            "placement": {
+              "passed": 1,
+              "entered": 2
+            },
+            "geometric_passed": 1,
+            "geometry_measurable": 2,
+            "most_constrained_measured_at_over_tray_confirmation_rad": 0.247097,
+            "collision_count": 0,
+            "gripper_environment_contacts": 0
+          },
+          "6965": {
+            "full_task": {
+              "passed": 2,
+              "attempted": 3
+            },
+            "placement": {
+              "passed": 2,
+              "entered": 2
+            },
+            "geometric_passed": 2,
+            "geometry_measurable": 2,
+            "most_constrained_measured_at_over_tray_confirmation_rad": 0.264515,
+            "collision_count": 0,
+            "gripper_environment_contacts": 0
+          }
+        }
+      }
+    },
+    "discarded_candidate_diagnostics": {
+      "full_task": {
+        "passed": 0,
+        "attempted": 0
+      },
+      "placement": {
+        "passed": 0,
+        "entered": 0
+      },
+      "geometric_passed": 0,
+      "geometry_measurable": 0,
+      "most_constrained_measured_at_over_tray_confirmation_rad": null,
+      "collision_count": 0,
+      "gripper_environment_contacts": 0
+    },
+    "four_item_regression": {
+      "full_task": {
+        "passed": 4,
+        "attempted": 4
+      },
+      "placement": {
+        "passed": 4,
+        "entered": 4
+      },
+      "geometric_passed": 1,
+      "geometry_measurable": 1,
+      "most_constrained_measured_at_over_tray_confirmation_rad": 0.216107,
+      "collision_count": 0,
+      "gripper_environment_contacts": 0,
+      "by_target": {
+        "cup": {
+          "full_task": {
+            "passed": 1,
+            "attempted": 1
+          },
+          "placement": {
+            "passed": 1,
+            "entered": 1
+          },
+          "geometric_passed": 0,
+          "geometry_measurable": 0,
+          "most_constrained_measured_at_over_tray_confirmation_rad": 0.263732,
+          "collision_count": 0,
+          "gripper_environment_contacts": 0
+        },
+        "medicinebottle": {
+          "full_task": {
+            "passed": 1,
+            "attempted": 1
+          },
+          "placement": {
+            "passed": 1,
+            "entered": 1
+          },
+          "geometric_passed": 1,
+          "geometry_measurable": 1,
+          "most_constrained_measured_at_over_tray_confirmation_rad": 0.280206,
+          "collision_count": 0,
+          "gripper_environment_contacts": 0
+        },
+        "medicinebox": {
+          "full_task": {
+            "passed": 1,
+            "attempted": 1
+          },
+          "placement": {
+            "passed": 1,
+            "entered": 1
+          },
+          "geometric_passed": 0,
+          "geometry_measurable": 0,
+          "most_constrained_measured_at_over_tray_confirmation_rad": 0.216107,
+          "collision_count": 0,
+          "gripper_environment_contacts": 0
+        },
+        "milk": {
+          "full_task": {
+            "passed": 1,
+            "attempted": 1
+          },
+          "placement": {
+            "passed": 1,
+            "entered": 1
+          },
+          "geometric_passed": 0,
+          "geometry_measurable": 0,
+          "most_constrained_measured_at_over_tray_confirmation_rad": 0.248456,
+          "collision_count": 0,
+          "gripper_environment_contacts": 0
+        }
+      }
+    }
+  },
+  "A": {
+    "full": [
+      5,
+      6
+    ],
+    "placement": [
+      5,
+      5
+    ],
+    "first_bottom_cm": {
+      "minimum": -1.144,
+      "maximum": -0.413,
+      "mean": -0.8206,
+      "samples": 5
+    },
+    "final_bottom_cm": {
+      "minimum": -1.093,
+      "maximum": -0.516,
+      "mean": -0.8572,
+      "samples": 5
+    },
+    "first_geometry_pass": [
+      0,
+      5
+    ],
+    "final_geometry_pass": [
+      0,
+      5
+    ],
+    "pose_max_age_s": 0.1172,
+    "wrist_mechanical_stage_margin_rad": {
+      "minimum": -3e-06,
+      "maximum": 0.003489,
+      "mean": 0.001822,
+      "samples": 5
+    },
+    "wrist_effective_tracking_margin_rad": {
+      "minimum": 0.192397,
+      "maximum": 0.233251,
+      "mean": 0.211753,
+      "samples": 5
+    },
+    "nav_collisions": 0,
+    "gripper_environment_contacts": 0,
+    "back_from_goal_cm": {
+      "minimum": 2.758,
+      "maximum": 4.505,
+      "mean": 3.7422,
+      "samples": 5
+    },
+    "left_from_goal_cm": {
+      "minimum": 3.308,
+      "maximum": 6.707,
+      "mean": 5.0644,
+      "samples": 5
+    },
+    "measured_tool_map_x_m": {
+      "minimum": 0.696625,
+      "maximum": 0.699021,
+      "mean": 0.698048,
+      "samples": 5
+    }
+  },
+  "B": {
+    "full": [
+      3,
+      6
+    ],
+    "placement": [
+      3,
+      4
+    ],
+    "first_bottom_cm": {
+      "minimum": 2.159,
+      "maximum": 4.294,
+      "mean": 3.1195,
+      "samples": 4
+    },
+    "final_bottom_cm": {
+      "minimum": 2.735,
+      "maximum": 3.252,
+      "mean": 2.976333,
+      "samples": 3
+    },
+    "first_geometry_pass": [
+      4,
+      4
+    ],
+    "final_geometry_pass": [
+      3,
+      3
+    ],
+    "pose_max_age_s": 0.1291,
+    "wrist_mechanical_stage_margin_rad": {
+      "minimum": -8.5e-05,
+      "maximum": 0.006484,
+      "mean": 0.003185,
+      "samples": 4
+    },
+    "wrist_effective_tracking_margin_rad": {
+      "minimum": 0.247097,
+      "maximum": 0.287512,
+      "mean": 0.267533,
+      "samples": 4
+    },
+    "nav_collisions": 0,
+    "gripper_environment_contacts": 0,
+    "back_from_goal_cm": {
+      "minimum": 1.993,
+      "maximum": 5.618,
+      "mean": 3.6955,
+      "samples": 4
+    },
+    "left_from_goal_cm": {
+      "minimum": 1.983,
+      "maximum": 5.906,
+      "mean": 4.88875,
+      "samples": 4
+    },
+    "measured_tool_map_x_m": {
+      "minimum": 0.732797,
+      "maximum": 0.735543,
+      "mean": 0.733699,
+      "samples": 4
+    }
+  },
+  "regression": {
+    "full": [
+      4,
+      4
+    ],
+    "placement": [
+      4,
+      4
+    ],
+    "first_bottom_cm": {
+      "minimum": 3.811,
+      "maximum": 3.811,
+      "mean": 3.811,
+      "samples": 1
+    },
+    "final_bottom_cm": {
+      "minimum": 3.813,
+      "maximum": 3.813,
+      "mean": 3.813,
+      "samples": 1
+    },
+    "first_geometry_pass": [
+      1,
+      1
+    ],
+    "final_geometry_pass": [
+      1,
+      1
+    ],
+    "pose_max_age_s": 0.0645,
+    "wrist_mechanical_stage_margin_rad": {
+      "minimum": -9e-06,
+      "maximum": 0.004447,
+      "mean": 0.002144,
+      "samples": 4
+    },
+    "wrist_effective_tracking_margin_rad": {
+      "minimum": 0.216107,
+      "maximum": 0.280206,
+      "mean": 0.252125,
+      "samples": 4
+    },
+    "nav_collisions": 0,
+    "gripper_environment_contacts": 0,
+    "back_from_goal_cm": {
+      "minimum": 1.79,
+      "maximum": 4.798,
+      "mean": 3.763,
+      "samples": 4
+    },
+    "left_from_goal_cm": {
+      "minimum": 4.285,
+      "maximum": 5.647,
+      "mean": 4.98825,
+      "samples": 4
+    },
+    "measured_tool_map_x_m": {
+      "minimum": 0.697573,
+      "maximum": 0.733498,
+      "mean": 0.71482,
+      "samples": 4
+    }
+  },
+  "A_by_seed": {
+    "42": {
+      "full": [
+        2,
+        3
+      ],
+      "placement": [
+        2,
+        2
+      ],
+      "first_bottom_cm": {
+        "minimum": -0.949,
+        "maximum": -0.413,
+        "mean": -0.681,
+        "samples": 2
+      },
+      "final_bottom_cm": {
+        "minimum": -1.019,
+        "maximum": -0.516,
+        "mean": -0.7675,
+        "samples": 2
+      },
+      "first_geometry_pass": [
+        0,
+        2
+      ],
+      "final_geometry_pass": [
+        0,
+        2
+      ],
+      "pose_max_age_s": 0.1172,
+      "wrist_mechanical_stage_margin_rad": {
+        "minimum": 0.001883,
+        "maximum": 0.003489,
+        "mean": 0.002686,
+        "samples": 2
+      },
+      "wrist_effective_tracking_margin_rad": {
+        "minimum": 0.192397,
+        "maximum": 0.194801,
+        "mean": 0.193599,
+        "samples": 2
+      },
+      "nav_collisions": 0,
+      "gripper_environment_contacts": 0,
+      "back_from_goal_cm": {
+        "minimum": 3.446,
+        "maximum": 4.14,
+        "mean": 3.793,
+        "samples": 2
+      },
+      "left_from_goal_cm": {
+        "minimum": 3.308,
+        "maximum": 3.497,
+        "mean": 3.4025,
+        "samples": 2
+      },
+      "measured_tool_map_x_m": {
+        "minimum": 0.697535,
+        "maximum": 0.698078,
+        "mean": 0.697806,
+        "samples": 2
+      }
+    },
+    "6965": {
+      "full": [
+        3,
+        3
+      ],
+      "placement": [
+        3,
+        3
+      ],
+      "first_bottom_cm": {
+        "minimum": -1.144,
+        "maximum": -0.48,
+        "mean": -0.913667,
+        "samples": 3
+      },
+      "final_bottom_cm": {
+        "minimum": -1.093,
+        "maximum": -0.76,
+        "mean": -0.917,
+        "samples": 3
+      },
+      "first_geometry_pass": [
+        0,
+        3
+      ],
+      "final_geometry_pass": [
+        0,
+        3
+      ],
+      "pose_max_age_s": 0.0631,
+      "wrist_mechanical_stage_margin_rad": {
+        "minimum": -3e-06,
+        "maximum": 0.002181,
+        "mean": 0.001246,
+        "samples": 3
+      },
+      "wrist_effective_tracking_margin_rad": {
+        "minimum": 0.206454,
+        "maximum": 0.233251,
+        "mean": 0.223855,
+        "samples": 3
+      },
+      "nav_collisions": 0,
+      "gripper_environment_contacts": 0,
+      "back_from_goal_cm": {
+        "minimum": 2.758,
+        "maximum": 4.505,
+        "mean": 3.708333,
+        "samples": 3
+      },
+      "left_from_goal_cm": {
+        "minimum": 5.893,
+        "maximum": 6.707,
+        "mean": 6.172333,
+        "samples": 3
+      },
+      "measured_tool_map_x_m": {
+        "minimum": 0.696625,
+        "maximum": 0.699021,
+        "mean": 0.698209,
+        "samples": 3
+      }
+    }
+  },
+  "B_by_seed": {
+    "42": {
+      "full": [
+        1,
+        3
+      ],
+      "placement": [
+        1,
+        2
+      ],
+      "first_bottom_cm": {
+        "minimum": 3.246,
+        "maximum": 4.294,
+        "mean": 3.77,
+        "samples": 2
+      },
+      "final_bottom_cm": {
+        "minimum": 3.252,
+        "maximum": 3.252,
+        "mean": 3.252,
+        "samples": 1
+      },
+      "first_geometry_pass": [
+        2,
+        2
+      ],
+      "final_geometry_pass": [
+        1,
+        1
+      ],
+      "pose_max_age_s": 0.1291,
+      "wrist_mechanical_stage_margin_rad": {
+        "minimum": -8.5e-05,
+        "maximum": 0.006484,
+        "mean": 0.0032,
+        "samples": 2
+      },
+      "wrist_effective_tracking_margin_rad": {
+        "minimum": 0.247097,
+        "maximum": 0.271006,
+        "mean": 0.259051,
+        "samples": 2
+      },
+      "nav_collisions": 0,
+      "gripper_environment_contacts": 0,
+      "back_from_goal_cm": {
+        "minimum": 1.993,
+        "maximum": 5.618,
+        "mean": 3.8055,
+        "samples": 2
+      },
+      "left_from_goal_cm": {
+        "minimum": 1.983,
+        "maximum": 5.906,
+        "mean": 3.9445,
+        "samples": 2
+      },
+      "measured_tool_map_x_m": {
+        "minimum": 0.732797,
+        "maximum": 0.732912,
+        "mean": 0.732854,
+        "samples": 2
+      }
+    },
+    "6965": {
+      "full": [
+        2,
+        3
+      ],
+      "placement": [
+        2,
+        2
+      ],
+      "first_bottom_cm": {
+        "minimum": 2.159,
+        "maximum": 2.779,
+        "mean": 2.469,
+        "samples": 2
+      },
+      "final_bottom_cm": {
+        "minimum": 2.735,
+        "maximum": 2.942,
+        "mean": 2.8385,
+        "samples": 2
+      },
+      "first_geometry_pass": [
+        2,
+        2
+      ],
+      "final_geometry_pass": [
+        2,
+        2
+      ],
+      "pose_max_age_s": 0.0657,
+      "wrist_mechanical_stage_margin_rad": {
+        "minimum": 0.002311,
+        "maximum": 0.004029,
+        "mean": 0.00317,
+        "samples": 2
+      },
+      "wrist_effective_tracking_margin_rad": {
+        "minimum": 0.264515,
+        "maximum": 0.287512,
+        "mean": 0.276014,
+        "samples": 2
+      },
+      "nav_collisions": 0,
+      "gripper_environment_contacts": 0,
+      "back_from_goal_cm": {
+        "minimum": 3.028,
+        "maximum": 4.143,
+        "mean": 3.5855,
+        "samples": 2
+      },
+      "left_from_goal_cm": {
+        "minimum": 5.781,
+        "maximum": 5.885,
+        "mean": 5.833,
+        "samples": 2
+      },
+      "measured_tool_map_x_m": {
+        "minimum": 0.733543,
+        "maximum": 0.735543,
+        "mean": 0.734543,
+        "samples": 2
+      }
+    }
+  },
+  "fixture_configurations_per_target_seed": {
+    "1/42": 1,
+    "1/6965": 1,
+    "3/42": 1,
+    "2/42": 1,
+    "0/42": 1
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "seed": 42,
+      "stage": "A0700",
+      "target": "medicinebottle",
+      "passed": false,
+      "entered_placement": false,
+      "error": "timeout: fresh physical grasp confirmation",
+      "opening_cm": null,
+      "after_cm": null,
+      "wrist_min_mechanical_rad": null,
+      "measured_tool_map_x_m": null,
+      "first_edge": null
+    },
+    {
+      "round": 2,
+      "seed": 6965,
+      "stage": "A0700",
+      "target": "medicinebottle",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": -0.48,
+      "after_cm": -0.76,
+      "wrist_min_mechanical_rad": 0.002181,
+      "measured_tool_map_x_m": 0.696625,
+      "first_edge": "near_x_min"
+    },
+    {
+      "round": 3,
+      "seed": 42,
+      "stage": "A0700",
+      "target": "medicinebottle",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": -0.949,
+      "after_cm": -1.019,
+      "wrist_min_mechanical_rad": 0.003489,
+      "measured_tool_map_x_m": 0.697535,
+      "first_edge": "near_x_min"
+    },
+    {
+      "round": 4,
+      "seed": 6965,
+      "stage": "A0700",
+      "target": "medicinebottle",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": -1.144,
+      "after_cm": -0.898,
+      "wrist_min_mechanical_rad": 0.00156,
+      "measured_tool_map_x_m": 0.698982,
+      "first_edge": "near_x_min"
+    },
+    {
+      "round": 5,
+      "seed": 42,
+      "stage": "A0700",
+      "target": "medicinebottle",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": -0.413,
+      "after_cm": -0.516,
+      "wrist_min_mechanical_rad": 0.001883,
+      "measured_tool_map_x_m": 0.698078,
+      "first_edge": "near_x_min"
+    },
+    {
+      "round": 6,
+      "seed": 6965,
+      "stage": "A0700",
+      "target": "medicinebottle",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": -1.117,
+      "after_cm": -1.093,
+      "wrist_min_mechanical_rad": -3e-06,
+      "measured_tool_map_x_m": 0.699021,
+      "first_edge": "near_x_min"
+    },
+    {
+      "round": 7,
+      "seed": 42,
+      "stage": "B0735",
+      "target": "medicinebottle",
+      "passed": false,
+      "entered_placement": false,
+      "error": "Dynamic path replanning failed 3 consecutive times while blocked: Replan candidate rejected while blocked (candidate_also_blocked).",
+      "opening_cm": null,
+      "after_cm": null,
+      "wrist_min_mechanical_rad": null,
+      "measured_tool_map_x_m": null,
+      "first_edge": null
+    },
+    {
+      "round": 8,
+      "seed": 6965,
+      "stage": "B0735",
+      "target": "medicinebottle",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": 2.779,
+      "after_cm": 2.942,
+      "wrist_min_mechanical_rad": 0.004029,
+      "measured_tool_map_x_m": 0.733543,
+      "first_edge": "near_x_min"
+    },
+    {
+      "round": 9,
+      "seed": 42,
+      "stage": "B0735",
+      "target": "medicinebottle",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": 3.246,
+      "after_cm": 3.252,
+      "wrist_min_mechanical_rad": -8.5e-05,
+      "measured_tool_map_x_m": 0.732797,
+      "first_edge": "near_x_min"
+    },
+    {
+      "round": 10,
+      "seed": 6965,
+      "stage": "B0735",
+      "target": "medicinebottle",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": 2.159,
+      "after_cm": 2.735,
+      "wrist_min_mechanical_rad": 0.002311,
+      "measured_tool_map_x_m": 0.735543,
+      "first_edge": "near_x_min"
+    },
+    {
+      "round": 11,
+      "seed": 42,
+      "stage": "B0735",
+      "target": "medicinebottle",
+      "passed": false,
+      "entered_placement": true,
+      "error": "timeout: fresh physical release confirmation",
+      "opening_cm": 4.294,
+      "after_cm": null,
+      "wrist_min_mechanical_rad": 0.006484,
+      "measured_tool_map_x_m": 0.732912,
+      "first_edge": "far_x_max"
+    },
+    {
+      "round": 12,
+      "seed": 6965,
+      "stage": "B0735",
+      "target": "medicinebottle",
+      "passed": false,
+      "entered_placement": false,
+      "error": "OpenAI grasp canceled while awaiting API response",
+      "opening_cm": null,
+      "after_cm": null,
+      "wrist_min_mechanical_rad": null,
+      "measured_tool_map_x_m": null,
+      "first_edge": null
+    },
+    {
+      "round": 13,
+      "seed": 42,
+      "stage": "reg0735",
+      "target": "milk",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": null,
+      "after_cm": null,
+      "wrist_min_mechanical_rad": -9e-06,
+      "measured_tool_map_x_m": 0.728155,
+      "first_edge": null
+    },
+    {
+      "round": 14,
+      "seed": 42,
+      "stage": "reg0735",
+      "target": "medicinebottle",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": 3.811,
+      "after_cm": 3.813,
+      "wrist_min_mechanical_rad": 0.004447,
+      "measured_tool_map_x_m": 0.733498,
+      "first_edge": "near_x_min"
+    },
+    {
+      "round": 15,
+      "seed": 42,
+      "stage": "reg0735",
+      "target": "medicinebox",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": null,
+      "after_cm": null,
+      "wrist_min_mechanical_rad": 0.002083,
+      "measured_tool_map_x_m": 0.700053,
+      "first_edge": null
+    },
+    {
+      "round": 16,
+      "seed": 42,
+      "stage": "reg0735",
+      "target": "cup",
+      "passed": true,
+      "entered_placement": true,
+      "error": null,
+      "opening_cm": null,
+      "after_cm": null,
+      "wrist_min_mechanical_rad": 0.002054,
+      "measured_tool_map_x_m": 0.697573,
+      "first_edge": null
+    }
+  ],
+  "decisions": {
+    "bottle_only_change_m": [
+      0.7,
+      0.735
+    ],
+    "fallback_triggered": false,
+    "bottle_return_goal_map_m_rad": [
+      0.42,
+      2.05,
+      0.0
+    ],
+    "formal_runs_utc": [
+      "2026-12-08T12:28:30.089Z",
+      "2026-12-08T13:24:53.473Z"
+    ],
+    "configured_geometry_clearance_cm": 1.5,
+    "release_confirmation_timeout_round": 11,
+    "geometry_measurement": "Passively recorded full Pose. Apply q_live * inverse(q0) to calibrated collider vertices, align the rotated AABB center to the live Pose center and measure the lowest mesh band against all four tray edges.",
+    "final_pose_gate": "First valid measured release receipt after withdrawal. A round without a receipt has no stable post-withdrawal value.",
+    "placement_success_definition": "Unity and ROS complete the task in a round that entered releasing.",
+    "only_overlay_difference": "medicinebottle tool_map_x in workflow/placement.py"
+  },
+  "round_11_at_failed_release_confirmation": {
+    "delivery_distance_m": 0.01,
+    "delivery_supported": false,
+    "target_held": false,
+    "target_jaw_contact": false,
+    "target_tilt_deg": 86.9,
+    "target_speed_mps": 0,
+    "target_angular_speed_radps": 0,
+    "delivery_actuation_settled": true
+  },
+  "source_files": {
+    "summary.json": {
+      "bytes": 5415,
+      "sha256": "a936e752cbe87604b588d80dad9c56424151d6fca40cd175516b5ae4df7ae618"
+    },
+    "results.json": {
+      "bytes": 63736,
+      "sha256": "f266a7b0f28e45a81e5058c40e28a968d30997e1ec7e5d6b0eabf4ba324ced45"
+    },
+    "progress.jsonl": {
+      "bytes": 10554,
+      "sha256": "9b10f226d4acc1419a3fea0aab83c00edcbd218388c680b15517849c50e8b3d3"
+    },
+    "delivery.log": {
+      "bytes": 206328,
+      "sha256": "33740e12c2059ec72a39882ada07fbfcc42a963227248019ddf15feeaa776905"
+    },
+    "services.log": {
+      "bytes": 470277,
+      "sha256": "7d8fde1b7cd21362d322997f102bbd1386c5fc4dd26a6a7117025b2f25fc565f"
+    },
+    "detector.log": {
+      "bytes": 48,
+      "sha256": "82591753aedb5328fdd56ffc29442f8cc9e68dfec6ff4960a9b84e7bb7cd6245"
+    },
+    "player.log": {
+      "bytes": 3301824,
+      "sha256": "614f13650ede735a31483ecb3eed2ba5781f7a3a5162805a946fa6a364d3746f"
+    },
+    "player_ready_A0700.json": {
+      "bytes": 2999,
+      "sha256": "108ed15ee446b60739705b31e5dde3e9819826e3256dd9136cb8fae495ea6d71"
+    },
+    "player_ready_B0735.json": {
+      "bytes": 3023,
+      "sha256": "5a4a70deceee6dcfbc314467f7b252591bc327e666c9b14b5d1bba020b2cc0a4"
+    },
+    "player_ready_reg0735.json": {
+      "bytes": 3023,
+      "sha256": "fbf621da4954380cab8e9875d726a1ef4471211fab8c65fe17cfa42ce7f1f4d6"
+    },
+    "rounds/01-A0700-medicinebottle-s42/submission.json": {
+      "bytes": 1335,
+      "sha256": "6d93955f5501daff391478cb9a1dee32c66724dc843d2085e15838fdfef07635"
+    },
+    "rounds/01-A0700-medicinebottle-s42/result.json": {
+      "bytes": 19584,
+      "sha256": "cc1faa075c9387c6661b34eed32e61f4b26d334a33c1a9170d3c4d4e811c675c"
+    },
+    "rounds/01-A0700-medicinebottle-s42/verification.json": {
+      "bytes": 1270,
+      "sha256": "2578574b09b7b8bb64f12e8bb4c2184e23cdd398483aa2a0d9a6a4f2a0cbe0f5"
+    },
+    "rounds/02-A0700-medicinebottle-s6965/submission.json": {
+      "bytes": 1456,
+      "sha256": "292ffd4160bca32a105db72244ee6082c07a1deb62c788dc7cfed0275d8df883"
+    },
+    "rounds/02-A0700-medicinebottle-s6965/result.json": {
+      "bytes": 20055,
+      "sha256": "5151f942a3eab42036160901744e762c59fbf10e7173e0f8a7befe924fe91265"
+    },
+    "rounds/02-A0700-medicinebottle-s6965/verification.json": {
+      "bytes": 4814,
+      "sha256": "f7ac6a8ec7fe26685491c778ef35fda52b1c364d512ca78688d246a8d7ccd8ad"
+    },
+    "rounds/03-A0700-medicinebottle-s42/submission.json": {
+      "bytes": 1337,
+      "sha256": "39e567675964f28dbd900159b283f08ec15b540f93371ddb23ee59fe80ed7662"
+    },
+    "rounds/03-A0700-medicinebottle-s42/result.json": {
+      "bytes": 20043,
+      "sha256": "ff40c857304f313416c0e46e5b8193fde71b368fd2f227af3ddd46901b76a3df"
+    },
+    "rounds/03-A0700-medicinebottle-s42/verification.json": {
+      "bytes": 4818,
+      "sha256": "d1b015d8c6ce3359fe5572d2d02d40426d01cfc5cabe96222576eac95e71b358"
+    },
+    "rounds/04-A0700-medicinebottle-s6965/submission.json": {
+      "bytes": 1458,
+      "sha256": "2fafa6a2145c66ade5527d4148b5b12eae2c71bd483fc7eb1428d25850e352e1"
+    },
+    "rounds/04-A0700-medicinebottle-s6965/result.json": {
+      "bytes": 20050,
+      "sha256": "79d054cc00a114cafa8f0a65801aed4ab18c9e76455241f2051c60f495f1f090"
+    },
+    "rounds/04-A0700-medicinebottle-s6965/verification.json": {
+      "bytes": 4820,
+      "sha256": "39ff938774bc987a53c947272e1a48d080f64526ad15e27ee79475a0b05c49e3"
+    },
+    "rounds/05-A0700-medicinebottle-s42/submission.json": {
+      "bytes": 1337,
+      "sha256": "74f3458d22dbd6e8c20fd98924c12e27b047658da5f4f08cd3a892e30bb18055"
+    },
+    "rounds/05-A0700-medicinebottle-s42/result.json": {
+      "bytes": 20057,
+      "sha256": "18b800527ac96036e1c6a73f37e1010c261aa155fab6f3d91b3c8baaa216b340"
+    },
+    "rounds/05-A0700-medicinebottle-s42/verification.json": {
+      "bytes": 4821,
+      "sha256": "2beebc1eed1db8cbf1a79340d7409ee4dbff01ed0b6813419d11ef4306cc756a"
+    },
+    "rounds/06-A0700-medicinebottle-s6965/submission.json": {
+      "bytes": 1458,
+      "sha256": "ea0751f1183b061a4fcf7c9fa2ae068ef3fd6167fd2c247298383556efbeef18"
+    },
+    "rounds/06-A0700-medicinebottle-s6965/result.json": {
+      "bytes": 20049,
+      "sha256": "26e33af24a9c1872da3a40dc984e43c3640f21429a436875eec022790997c504"
+    },
+    "rounds/06-A0700-medicinebottle-s6965/verification.json": {
+      "bytes": 4827,
+      "sha256": "158a3f9b585c0092ee6800be0e6adad5c55fc304f8c3a5e0c93e05e91f4b4472"
+    },
+    "rounds/07-B0735-medicinebottle-s42/submission.json": {
+      "bytes": 1337,
+      "sha256": "e89def101ae9292893c6d9e53a909bbbb676eeedfcd2564ad5c3a024f2708672"
+    },
+    "rounds/07-B0735-medicinebottle-s42/result.json": {
+      "bytes": 19749,
+      "sha256": "acfc42c87d954766e34a439130f9f1332896fe7dbd29d1fef34529a4ffacf846"
+    },
+    "rounds/07-B0735-medicinebottle-s42/verification.json": {
+      "bytes": 1359,
+      "sha256": "9719f6425a6a2ba8c8f72fa2d497d13274954ac60f060d7e6c33c6d8798f2d56"
+    },
+    "rounds/08-B0735-medicinebottle-s6965/submission.json": {
+      "bytes": 1458,
+      "sha256": "866471825bc12086b2c306bab4d3dc7e7ee5a7209ea54c499844629d431d8657"
+    },
+    "rounds/08-B0735-medicinebottle-s6965/result.json": {
+      "bytes": 20044,
+      "sha256": "3ed74dd7ea366c164569022e3f5009cc7d70227608b0f76f6895709ef620c2b6"
+    },
+    "rounds/08-B0735-medicinebottle-s6965/verification.json": {
+      "bytes": 4814,
+      "sha256": "0b293a3b9c2b9da153fe3e31cfe6a3ec8ffc22f54c1c8b4f6fc99c23fb35d3bd"
+    },
+    "rounds/09-B0735-medicinebottle-s42/submission.json": {
+      "bytes": 1337,
+      "sha256": "1d6602bf547dae12aa5ce3da6af8ad6f45f541253e6ee0c8ceff2ec7611a3eda"
+    },
+    "rounds/09-B0735-medicinebottle-s42/result.json": {
+      "bytes": 20060,
+      "sha256": "ae96be7ffcbcd7347fe6d6fe0b18a8d8223d87527232a1517d176b09ab0e1792"
+    },
+    "rounds/09-B0735-medicinebottle-s42/verification.json": {
+      "bytes": 4820,
+      "sha256": "fecffd99f09b0640b04393fc70655070ba1c3d2a0d2430f6059ba621f163ea38"
+    },
+    "rounds/10-B0735-medicinebottle-s6965/submission.json": {
+      "bytes": 1460,
+      "sha256": "4df127ff80b19309c8e321e00a8fd51e6c6fdb79b7c8d63effd3d6130c72819e"
+    },
+    "rounds/10-B0735-medicinebottle-s6965/result.json": {
+      "bytes": 20067,
+      "sha256": "2e59b62f2654464cede90113d265f69cd6deec9779496e37dd1a4bfa68f62ba0"
+    },
+    "rounds/10-B0735-medicinebottle-s6965/verification.json": {
+      "bytes": 4811,
+      "sha256": "a56980039c5ff80aaa410b884e4fbfb8dd71652c96ccd2447c2bfa17499e9ee3"
+    },
+    "rounds/11-B0735-medicinebottle-s42/submission.json": {
+      "bytes": 1337,
+      "sha256": "011dc45fcd3ba657386d6f622a1d7b47fb312404f84b899bb13239741f35c457"
+    },
+    "rounds/11-B0735-medicinebottle-s42/result.json": {
+      "bytes": 19880,
+      "sha256": "032e21f8ab4f7623e5b5bb163cafbeb0ea09a13c686dae8d873637edc5d98c98"
+    },
+    "rounds/11-B0735-medicinebottle-s42/verification.json": {
+      "bytes": 3993,
+      "sha256": "6bcbe3514408d3fa4e260a5c4eae8f01277dbbfacb103c51a00b7bd030eb8f2d"
+    },
+    "rounds/12-B0735-medicinebottle-s6965/submission.json": {
+      "bytes": 1460,
+      "sha256": "47af12da588e48ec7b150b1e4d8b5e2ca19f383a742569906482216445d29fd4"
+    },
+    "rounds/12-B0735-medicinebottle-s6965/result.json": {
+      "bytes": 15602,
+      "sha256": "1b41d05de13c2d6813c67e2b4383c27bf0becaaea260df8c556ff539879a36c4"
+    },
+    "rounds/12-B0735-medicinebottle-s6965/verification.json": {
+      "bytes": 1287,
+      "sha256": "ad555e92b74a36d23489778dbbd6c80784b6895349f84238a528a7cabcd3fe84"
+    },
+    "rounds/13-reg0735-milk-s42/submission.json": {
+      "bytes": 1338,
+      "sha256": "6a1faf2a73dc36d7c82eb462b956ae280720cd41a951f98c3fdb41557a8f847b"
+    },
+    "rounds/13-reg0735-milk-s42/result.json": {
+      "bytes": 19960,
+      "sha256": "04385a6d30d7ed49ccb3bc00ecd05e87a45f2ec9fcdcebde5a7609d46d980ccf"
+    },
+    "rounds/13-reg0735-milk-s42/verification.json": {
+      "bytes": 2692,
+      "sha256": "d5b94b7b2e554e2057f7b917f42293b3b19d17f057768af7d98c87993a9a599d"
+    },
+    "rounds/14-reg0735-medicinebottle-s42/submission.json": {
+      "bytes": 1326,
+      "sha256": "f7fd61e3af60cf950844fa334396a71684a507707ff1d258de42ad1f1321c259"
+    },
+    "rounds/14-reg0735-medicinebottle-s42/result.json": {
+      "bytes": 20060,
+      "sha256": "eac480b37410b1b16de7fcb46802aa41001ebd81224c53949c3b19f2c1d2af95"
+    },
+    "rounds/14-reg0735-medicinebottle-s42/verification.json": {
+      "bytes": 4817,
+      "sha256": "3bfe793fb3eb8b43e7951a6e8f9788bb5706a1a7824ed84e33da1df639973769"
+    },
+    "rounds/15-reg0735-medicinebox-s42/submission.json": {
+      "bytes": 1344,
+      "sha256": "e34ce4232779226a9cc8bf8afbdcef2f29f5aad56febc55eca471232efb70ab4"
+    },
+    "rounds/15-reg0735-medicinebox-s42/result.json": {
+      "bytes": 20042,
+      "sha256": "dc142945b9342eb47239e70d5ba8d571489ccb5a46f24ecb067c5ccd8557cf5a"
+    },
+    "rounds/15-reg0735-medicinebox-s42/verification.json": {
+      "bytes": 2705,
+      "sha256": "e58caa5993f6886a0b208fc6579d1a6e21fe9cc0460814e644b9d90605d19d0c"
+    },
+    "rounds/16-reg0735-cup-s42/submission.json": {
+      "bytes": 1338,
+      "sha256": "b16ff528e33ff1080f07e4ba6d80a8b959f9695091f319153b42c602a494328e"
+    },
+    "rounds/16-reg0735-cup-s42/result.json": {
+      "bytes": 24719,
+      "sha256": "2565cc6595f5c32c2560f10f935e400f4decae9a3a1d7420d66eda51cd93d0c0"
+    },
+    "rounds/16-reg0735-cup-s42/verification.json": {
+      "bytes": 2687,
+      "sha256": "3842b604ccbabf17b7af860d716fdb65af1c79075f676d4c1cc9142a8361c652"
+    }
+  }
+}

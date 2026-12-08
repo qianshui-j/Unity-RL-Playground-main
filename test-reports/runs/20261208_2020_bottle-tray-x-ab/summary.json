@@ -1,0 +1,210 @@
+{
+  "batch": "20261208_2020_bottle-tray-x-ab",
+  "started_at_utc": "2026-12-08T12:26:58.275Z",
+  "updated_at_utc": "2026-12-08T13:25:05.593Z",
+  "complete": true,
+  "fatal": null,
+  "active_round": null,
+  "grasp_backend": "openai",
+  "model": "gpt-4o",
+  "ros_domain_id": 70,
+  "tabletop_distractors_enabled": true,
+  "bottle_dock_goal_map_m_rad": [
+    0.42,
+    2.05,
+    0
+  ],
+  "control_x_m": 0.7,
+  "candidate_x_m": 0.735,
+  "fallback_reason": null,
+  "total_rounds": 16,
+  "passed_rounds": 12,
+  "comparison": {
+    "control": {
+      "full_task": {
+        "passed": 5,
+        "attempted": 6
+      },
+      "placement": {
+        "passed": 5,
+        "entered": 5
+      },
+      "geometric_passed": 0,
+      "geometry_measurable": 5,
+      "most_constrained_measured_at_over_tray_confirmation_rad": 0.192397,
+      "collision_count": 0,
+      "gripper_environment_contacts": 0,
+      "by_seed": {
+        "42": {
+          "full_task": {
+            "passed": 2,
+            "attempted": 3
+          },
+          "placement": {
+            "passed": 2,
+            "entered": 2
+          },
+          "geometric_passed": 0,
+          "geometry_measurable": 2,
+          "most_constrained_measured_at_over_tray_confirmation_rad": 0.192397,
+          "collision_count": 0,
+          "gripper_environment_contacts": 0
+        },
+        "6965": {
+          "full_task": {
+            "passed": 3,
+            "attempted": 3
+          },
+          "placement": {
+            "passed": 3,
+            "entered": 3
+          },
+          "geometric_passed": 0,
+          "geometry_measurable": 3,
+          "most_constrained_measured_at_over_tray_confirmation_rad": 0.206454,
+          "collision_count": 0,
+          "gripper_environment_contacts": 0
+        }
+      }
+    },
+    "candidate": {
+      "full_task": {
+        "passed": 3,
+        "attempted": 6
+      },
+      "placement": {
+        "passed": 3,
+        "entered": 4
+      },
+      "geometric_passed": 3,
+      "geometry_measurable": 4,
+      "most_constrained_measured_at_over_tray_confirmation_rad": 0.247097,
+      "collision_count": 0,
+      "gripper_environment_contacts": 0,
+      "by_seed": {
+        "42": {
+          "full_task": {
+            "passed": 1,
+            "attempted": 3
+          },
+          "placement": {
+            "passed": 1,
+            "entered": 2
+          },
+          "geometric_passed": 1,
+          "geometry_measurable": 2,
+          "most_constrained_measured_at_over_tray_confirmation_rad": 0.247097,
+          "collision_count": 0,
+          "gripper_environment_contacts": 0
+        },
+        "6965": {
+          "full_task": {
+            "passed": 2,
+            "attempted": 3
+          },
+          "placement": {
+            "passed": 2,
+            "entered": 2
+          },
+          "geometric_passed": 2,
+          "geometry_measurable": 2,
+          "most_constrained_measured_at_over_tray_confirmation_rad": 0.264515,
+          "collision_count": 0,
+          "gripper_environment_contacts": 0
+        }
+      }
+    }
+  },
+  "discarded_candidate_diagnostics": {
+    "full_task": {
+      "passed": 0,
+      "attempted": 0
+    },
+    "placement": {
+      "passed": 0,
+      "entered": 0
+    },
+    "geometric_passed": 0,
+    "geometry_measurable": 0,
+    "most_constrained_measured_at_over_tray_confirmation_rad": null,
+    "collision_count": 0,
+    "gripper_environment_contacts": 0
+  },
+  "four_item_regression": {
+    "full_task": {
+      "passed": 4,
+      "attempted": 4
+    },
+    "placement": {
+      "passed": 4,
+      "entered": 4
+    },
+    "geometric_passed": 1,
+    "geometry_measurable": 1,
+    "most_constrained_measured_at_over_tray_confirmation_rad": 0.216107,
+    "collision_count": 0,
+    "gripper_environment_contacts": 0,
+    "by_target": {
+      "cup": {
+        "full_task": {
+          "passed": 1,
+          "attempted": 1
+        },
+        "placement": {
+          "passed": 1,
+          "entered": 1
+        },
+        "geometric_passed": 0,
+        "geometry_measurable": 0,
+        "most_constrained_measured_at_over_tray_confirmation_rad": 0.263732,
+        "collision_count": 0,
+        "gripper_environment_contacts": 0
+      },
+      "medicinebottle": {
+        "full_task": {
+          "passed": 1,
+          "attempted": 1
+        },
+        "placement": {
+          "passed": 1,
+          "entered": 1
+        },
+        "geometric_passed": 1,
+        "geometry_measurable": 1,
+        "most_constrained_measured_at_over_tray_confirmation_rad": 0.280206,
+        "collision_count": 0,
+        "gripper_environment_contacts": 0
+      },
+      "medicinebox": {
+        "full_task": {
+          "passed": 1,
+          "attempted": 1
+        },
+        "placement": {
+          "passed": 1,
+          "entered": 1
+        },
+        "geometric_passed": 0,
+        "geometry_measurable": 0,
+        "most_constrained_measured_at_over_tray_confirmation_rad": 0.216107,
+        "collision_count": 0,
+        "gripper_environment_contacts": 0
+      },
+      "milk": {
+        "full_task": {
+          "passed": 1,
+          "attempted": 1
+        },
+        "placement": {
+          "passed": 1,
+          "entered": 1
+        },
+        "geometric_passed": 0,
+        "geometry_measurable": 0,
+        "most_constrained_measured_at_over_tray_confirmation_rad": 0.248456,
+        "collision_count": 0,
+        "gripper_environment_contacts": 0
+      }
+    }
+  }
+}

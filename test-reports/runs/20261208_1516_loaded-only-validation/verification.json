@@ -1,0 +1,219 @@
+{
+  "batch": "20261208_1516_loaded-only-validation",
+  "stage": "existing empty approach with loaded-only XY candidate validation",
+  "formal_regression": false,
+  "grasp_backend": "openai",
+  "openai_model": "gpt-4o",
+  "tabletop_distractors_enabled": true,
+  "full_task": {
+    "total": 4,
+    "passed": 3,
+    "failed": 1,
+    "failed_round": 3,
+    "failed_target": "medicinebottle",
+    "failed_seed": 6965,
+    "error": "supported_but_unsettled: bottle did not settle at locked depth",
+    "failure_stage": "before_opening",
+    "count_as_full_task_failure": true
+  },
+  "loaded_navigation_contract": {
+    "total": 4,
+    "passed": 4,
+    "evidence": "navigation/verification.json",
+    "scope": "Loaded return continuous arrival only; not the empty approach or full delivery task.",
+    "radial_xy_error_m_min": 0.02161920393703464,
+    "radial_xy_error_m_max": 0.0375261120928708,
+    "radial_xy_error_m_mean": 0.027842972189110676
+  },
+  "prior_return_evidence": {
+    "file": "prior-return/verification.json",
+    "source_batch": "20261208_1028_openai-forward-adjust-16rounds",
+    "preserved_source_records": 28,
+    "empty_records": 16,
+    "loaded_records": 12,
+    "statistics_filter": {
+      "profile": "loaded"
+    },
+    "excluded_original_rounds": {
+      "5": "Return not completed",
+      "6": "Did not enter return",
+      "10": "Did not enter return",
+      "15": "Did not enter return"
+    },
+    "sha256": "247D073728B90B0C7282CAA90AA76FA3FFE8CE6FFF82455370F8E09C6B6F7C60"
+  },
+  "navigation_verification_sha256": "A77A30662BAEC88D44A2065E45064A79D4747260438983734C941F4D90500A7E",
+  "cleanup": {
+    "completed": true,
+    "evidence": "progress.jsonl",
+    "scope": "Runner-owned Linux launcher identities and Windows child handles."
+  },
+  "limitations": [
+    "This four-round pilot is separate from the planned formal 24-round regression.",
+    "Navigation success does not convert the bottle's pre-opening failure into full-task success.",
+    "Prior return statistics use only the 12 loaded records; the preserved source file also contains empty-approach samples."
+  ],
+  "archive_checks": {
+    "source_file_count": 23,
+    "source_total_bytes": 1231692,
+    "largest_source_file_bytes": 831364,
+    "max_single_file_bytes": 5000000,
+    "max_batch_bytes": 20000000,
+    "api_key_matches": 0,
+    "bearer_secret_matches": 0,
+    "data_image_matches": 0,
+    "long_base64_matches": 0,
+    "raw_events_archived": false,
+    "scripts_or_pid_files_archived": false
+  },
+  "arrival_models": {
+    "empty": {},
+    "loaded": {
+      "validated": true,
+      "calibration_id": "20261208_1352_visible-loaded-candidate-v2",
+      "bias_xy_m": [
+        -0.0065,
+        0.037
+      ],
+      "velocity_gain_s": [
+        0,
+        0
+      ],
+      "velocity_min_mps": [
+        -0.08,
+        -0.22
+      ],
+      "velocity_max_mps": [
+        0.25,
+        0.22
+      ],
+      "max_yaw_rate_radps": 0.3,
+      "uncertainty_xy_m": [
+        0.019,
+        0.017
+      ],
+      "capture_xy_tolerance_m": [
+        0.05,
+        0.045
+      ],
+      "max_tail_m": 0.08
+    }
+  },
+  "copied_files": [
+    {
+      "path": "delivery.log",
+      "bytes": 86110,
+      "sha256": "D7AA7FE992DE26EC8FDA88C7905ED99E2D537D3826AE158F41DC393678B1965D"
+    },
+    {
+      "path": "detector.log",
+      "bytes": 48,
+      "sha256": "82591753AEDB5328FDD56FFC29442F8CC9E68DFEC6FF4960A9B84E7BB7CD6245"
+    },
+    {
+      "path": "player_ready_preflight.json",
+      "bytes": 3018,
+      "sha256": "DD736A4570C38C441571D304F09E225389CDC553D352ADFA9378223D65555BC5"
+    },
+    {
+      "path": "player.log",
+      "bytes": 831364,
+      "sha256": "2238366434E7127B1FBB36E51C610A24D7788E0C1D69ECFB2A4126C2B59276BD"
+    },
+    {
+      "path": "progress.jsonl",
+      "bytes": 5554,
+      "sha256": "42C427211EB724BA5A3E5BBCF4CB326CF6304A5FE9DAEE4E7789730203541E24"
+    },
+    {
+      "path": "readiness.log",
+      "bytes": 2471,
+      "sha256": "49F7861983371CE991085181A60E8EFAD474AE028DC83F916B02D7DFEE84AFFF"
+    },
+    {
+      "path": "results.json",
+      "bytes": 4389,
+      "sha256": "13D28BAB9D0F81A1BB8FE5289460CBA28CD89B37FDE8E15332F0E0F6BEB8F855"
+    },
+    {
+      "path": "services.log",
+      "bytes": 140300,
+      "sha256": "CFFC0413FD03B94AAB5ABDB5AF956B3150BE065ABC7BBB05C58AB3A0AF0A1B91"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 841,
+      "sha256": "C390E48D838261CB8EA86CA12844307D5AA5FBB29C85E403E63D1CEE7ACC8A84"
+    },
+    {
+      "path": "rounds/01-dist-milk-s87/result.json",
+      "bytes": 24484,
+      "sha256": "039FBFB1F4333F409452EB0239469C4F9AAEED9F5998CDA4A8734E41DBDCF899"
+    },
+    {
+      "path": "rounds/01-dist-milk-s87/submission.json",
+      "bytes": 1360,
+      "sha256": "CC5C10FF5A64CDC27289F5FB59C1647D96130F056BA71DFCEE78967CD65C2B78"
+    },
+    {
+      "path": "rounds/01-dist-milk-s87/verification.json",
+      "bytes": 986,
+      "sha256": "B17CDB952588099D154DE0DEB1E95278D692D7F3F61163E30B9A7D224BE417EC"
+    },
+    {
+      "path": "rounds/02-dist-cup-s801/result.json",
+      "bytes": 24620,
+      "sha256": "8B1D5E3D6A70C44B280F37A39FF965AFBFF8700CCDCFAA7F48644EF4694A2027"
+    },
+    {
+      "path": "rounds/02-dist-cup-s801/submission.json",
+      "bytes": 1371,
+      "sha256": "7D643C1396C1E4DFA7814D6FDC042581E403FDF96E4828AE67247ECBF512B09A"
+    },
+    {
+      "path": "rounds/02-dist-cup-s801/verification.json",
+      "bytes": 983,
+      "sha256": "2B5B0193FFABF229DE970C24FB96E1CF1EF3E1341E16EDCF77FD6BD3CB33D2ED"
+    },
+    {
+      "path": "rounds/03-dist-medicinebottle-s6965/result.json",
+      "bytes": 29726,
+      "sha256": "B46C300420047207731C75C37E2D4FAA8FE8864E6945A0C90BAEF1205D87BAD0"
+    },
+    {
+      "path": "rounds/03-dist-medicinebottle-s6965/submission.json",
+      "bytes": 1458,
+      "sha256": "4394792E8381EDF3FB125F8E2C015AC28D2436E36141F98EA80CCC9BCAB39BBE"
+    },
+    {
+      "path": "rounds/03-dist-medicinebottle-s6965/verification.json",
+      "bytes": 1109,
+      "sha256": "5049927604704CAB44BEA7712E2CA8DED9AA29F3B706F3BD1D8ECDBB3F5CB269"
+    },
+    {
+      "path": "rounds/04-dist-medicinebox-s6965/result.json",
+      "bytes": 36431,
+      "sha256": "7636392EBE2D9C6A5A41BA851B446EF29A31F74495BED6A8739FC878C6EA78B2"
+    },
+    {
+      "path": "rounds/04-dist-medicinebox-s6965/submission.json",
+      "bytes": 1462,
+      "sha256": "9C01D69E9272B03132A0C6880E6D0F1DF081D4288989537D4F4CF74AB1274F0A"
+    },
+    {
+      "path": "rounds/04-dist-medicinebox-s6965/verification.json",
+      "bytes": 1008,
+      "sha256": "80239DA1C79CF62CF7E43B1D1CE256985A9A63928513F1F466881C3C33D7BCE4"
+    },
+    {
+      "path": "navigation/verification.json",
+      "bytes": 16685,
+      "sha256": "A77A30662BAEC88D44A2065E45064A79D4747260438983734C941F4D90500A7E"
+    },
+    {
+      "path": "prior-return/verification.json",
+      "bytes": 15914,
+      "sha256": "247D073728B90B0C7282CAA90AA76FA3FFE8CE6FFF82455370F8E09C6B6F7C60"
+    }
+  ]
+}

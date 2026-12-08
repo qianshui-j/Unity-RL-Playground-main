@@ -1,0 +1,106 @@
+{
+  "stage": "visible Player calibration",
+  "formal_regression": false,
+  "arrival_models": {
+    "empty": {},
+    "loaded": {}
+  },
+  "player_visible": true,
+  "grasp_backend": "openai",
+  "model": "gpt-4o",
+  "with_distractors": true,
+  "bottle_support_lock": true,
+  "bottle_still_timeout_sec": 3.0,
+  "unit_checks": {
+    "full_package": 1679,
+    "latest_placement": 65,
+    "latest_nav": 735,
+    "latest_coordinator_carry": 177
+  },
+  "offline_candidate_validation": {
+    "models": {
+      "empty": {
+        "validated": true,
+        "calibration_id": "20261208_1352_visible-empty-candidate-v1",
+        "bias_xy_m": [
+          -0.001,
+          0.026
+        ],
+        "velocity_gain_s": [
+          0,
+          0
+        ],
+        "velocity_min_mps": [
+          -0.12,
+          -0.25
+        ],
+        "velocity_max_mps": [
+          0.28,
+          0.25
+        ],
+        "max_yaw_rate_radps": 0.35,
+        "uncertainty_xy_m": [
+          0.03,
+          0.027
+        ],
+        "capture_xy_tolerance_m": [
+          0.045,
+          0.045
+        ],
+        "max_tail_m": 0.08
+      },
+      "loaded": {
+        "validated": true,
+        "calibration_id": "20261208_1352_visible-loaded-candidate-v1",
+        "bias_xy_m": [
+          -0.0065,
+          0.037
+        ],
+        "velocity_gain_s": [
+          0,
+          0
+        ],
+        "velocity_min_mps": [
+          -0.08,
+          -0.22
+        ],
+        "velocity_max_mps": [
+          0.25,
+          0.22
+        ],
+        "max_yaw_rate_radps": 0.3,
+        "uncertainty_xy_m": [
+          0.019,
+          0.017
+        ],
+        "capture_xy_tolerance_m": [
+          0.035,
+          0.035
+        ],
+        "max_tail_m": 0.08
+      }
+    },
+    "unique_source_windows": {
+      "empty": 177,
+      "loaded": 292
+    },
+    "invalid_observations": 0,
+    "domain_violations": 0,
+    "rotated_uncertainty_violations": 0,
+    "historical_plus_current_tail_count": {
+      "empty": 20,
+      "loaded": 16
+    },
+    "maximum_absolute_tail_residual_m": {
+      "empty": [
+        0.024043,
+        0.02169
+      ],
+      "loaded": [
+        0.013401,
+        0.011685
+      ]
+    },
+    "note": "Offline coverage only; physical closed-loop candidate validation remains pending. Historical velocity estimates and slow hidden batch excluded from velocity-domain fit."
+  }
+}

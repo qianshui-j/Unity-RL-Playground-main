@@ -1,0 +1,467 @@
+{
+  "schema_version": 1,
+  "batch": "20261208_1532_openai-hardening-24rounds",
+  "scope": "Historical frozen experiment configuration; not a claim that these candidates remain deployed after rollback.",
+  "frozen_record": {
+    "batch": "20261208_1532_openai-hardening-24rounds",
+    "frozen_at": "2026-12-08T15:32:11.1110931+08:00",
+    "full_tests": {
+      "passed": 1698,
+      "seconds": 59.84
+    },
+    "sdk_files_verified": 105,
+    "simulation_resources_verified": 10,
+    "source_hashes": [
+      {
+        "path": "eldercare_delivery/__init__.py",
+        "sha256": "2f2a5acba445382537b8c26f05ee8516924107a7fc9462d696072e19702358e6"
+      },
+      {
+        "path": "eldercare_delivery/navigation/__init__.py",
+        "sha256": "c555772d8c45ef9f22bf6f1767ad84d657e017d1542b5f1e4b899d27d2d04e08"
+      },
+      {
+        "path": "eldercare_delivery/navigation/arrival_prediction.py",
+        "sha256": "c68b095b28b88e8bf469546ce806a88a61d592239f8e4bc78f7ba97e7dab584d"
+      },
+      {
+        "path": "eldercare_delivery/navigation/demo.py",
+        "sha256": "955b7a52ac9bd64bf15c8b40d37fc37680128ea08695fda6bd6a81903b1329d8"
+      },
+      {
+        "path": "eldercare_delivery/navigation/executor.py",
+        "sha256": "7111dd1591b6b1b83fbfb5ad340595f3b65faae2ca3c4abb8ed0d9032032af3a"
+      },
+      {
+        "path": "eldercare_delivery/navigation/localization_initializer.py",
+        "sha256": "4af78d66aac5958f70e4d4326bd20c3b2689b4f53fa57a658dbb17fe02cc5f75"
+      },
+      {
+        "path": "eldercare_delivery/navigation/localization_input.py",
+        "sha256": "f0556ecd0796eda4f26ea9a6159b0ca781efbf87905f6d3ed6fb6f15ee4cea06"
+      },
+      {
+        "path": "eldercare_delivery/navigation/parking_region.py",
+        "sha256": "97fbc70da690e689e0e2af006b0fa4d6bc0d5b3d9984b72a8e9ad9fad73fc7ca"
+      },
+      {
+        "path": "eldercare_delivery/navigation/pause_clock.py",
+        "sha256": "6483e06e78252679d62b25f8434093722fdb3d51416539898ceb1c94f70a6229"
+      },
+      {
+        "path": "eldercare_delivery/navigation/precision_motion.py",
+        "sha256": "3a7d818945b03fffcdb5edbf10e0d88683896f878a74d2f9beb27b452e997f79"
+      },
+      {
+        "path": "eldercare_delivery/navigation/startup_gate.py",
+        "sha256": "5509057da91f52f167f43a951911e77699c3d4e9bab84a98701d64c7ba58c9d8"
+      },
+      {
+        "path": "eldercare_delivery/navigation/teleop.py",
+        "sha256": "e313924bb81118d823485bd6a368fe427a40ae54d07ba755d8d8d9f2217bcc81"
+      },
+      {
+        "path": "eldercare_delivery/navigation/tf_clock.py",
+        "sha256": "e13c2bc0d1db5040806bbd7253b37e910b145b85fa259b60a90fde7ed1a4aad0"
+      },
+      {
+        "path": "eldercare_delivery/navigation/turn_hold.py",
+        "sha256": "21237bf35bb7fde8d594a3bf2e169d379692349a9b7c6a5f785f022ef964e778"
+      },
+      {
+        "path": "eldercare_delivery/navigation/velocity_bridge.py",
+        "sha256": "98983a12acd627b16d86450475e75d314982d73646f1578bf945b0c938876833"
+      },
+      {
+        "path": "eldercare_delivery/operator/__init__.py",
+        "sha256": "82fc96c6d9586ad6e1b6b5be6e4ad0fe0aec7ef50208e06561d7518032ba57bb"
+      },
+      {
+        "path": "eldercare_delivery/operator/coordinator.py",
+        "sha256": "dbb20fb49620a4921be5762bd9d473d57755088c75f3185656ff55cb88034e31"
+      },
+      {
+        "path": "eldercare_delivery/operator/readiness.py",
+        "sha256": "8363c33ff6719227ef1d4c25140eb63d17bffd8a2269a3777af58f312bc3815b"
+      },
+      {
+        "path": "eldercare_delivery/perception/__init__.py",
+        "sha256": "2d6c68486e1eecda075b6bf8a240f43aaba11e2a483d09b64a6aef236f6f51ec"
+      },
+      {
+        "path": "eldercare_delivery/perception/detector.py",
+        "sha256": "209820b9052fcaeded3814e10e08aff1f17ce31d013024d2e445124b475f5f7b"
+      },
+      {
+        "path": "eldercare_delivery/perception/image_qos.py",
+        "sha256": "736b240ee615af91fcebc62a0e6aea49b953800fec1895cbebf4c51f838efb12"
+      },
+      {
+        "path": "eldercare_delivery/perception/local_vision.py",
+        "sha256": "06b9586c3b1dfb70a494ccb3d016a107d709714bcfd2c424dcd4da62d2e63945"
+      },
+      {
+        "path": "eldercare_delivery/perception/targets.py",
+        "sha256": "d777bc8232501b1d101f2acd1ba997e804219e3a7659e4f9cebfabe6ec427883"
+      },
+      {
+        "path": "eldercare_delivery/runtime/__init__.py",
+        "sha256": "b80d330284c13e736e75bb19027c2ad14434a385c004c1415adfdf9e0d31b212"
+      },
+      {
+        "path": "eldercare_delivery/runtime/command.py",
+        "sha256": "e03a59ff7b203b3a44c67e4eb3ba92d5b9fb0cdfd582068fc99315c90df24c40"
+      },
+      {
+        "path": "eldercare_delivery/runtime/joint_feedback.py",
+        "sha256": "069313aa7d76dfecfe14e0f9d6544e15931949ad13afe2d2c771b31e00c500de"
+      },
+      {
+        "path": "eldercare_delivery/runtime/local_domain.py",
+        "sha256": "a7d9dd7d0e63f45bbd83540bb45be66c592fef1f83b822140b0bee192f333784"
+      },
+      {
+        "path": "eldercare_delivery/runtime/observation.py",
+        "sha256": "3217ff8160e6fa28a5065988e40d8a8efb35c5fb1ff3643861ad3829ab108367"
+      },
+      {
+        "path": "eldercare_delivery/runtime/paths.py",
+        "sha256": "cb8ca8d4b597f012e4eaec5c440f087f8c7371b1304cde945110f26dadcc6411"
+      },
+      {
+        "path": "eldercare_delivery/runtime/player_ready.py",
+        "sha256": "37a95d8249e5a17904ffea52bdf2ec61761af4e5524cb7198d1542aac438c36f"
+      },
+      {
+        "path": "eldercare_delivery/runtime/player.py",
+        "sha256": "527f745bcb0f228935078d01121dcabb65a7331b3119188c19e496bec849b5df"
+      },
+      {
+        "path": "eldercare_delivery/runtime/supervisor.py",
+        "sha256": "fcadfa67b6a71ea0e0adf5f670dffdb6f80632528fa4ff2670729fa8f784823a"
+      },
+      {
+        "path": "eldercare_delivery/safety/__init__.py",
+        "sha256": "638b9a3e720e8191c09923f22ae24d6a897fc66ac81973150779cbdedfad3028"
+      },
+      {
+        "path": "eldercare_delivery/safety/stability.py",
+        "sha256": "322427e849ced0153d4e45bf6cbb25c3933274aafb17e1325f7df2cd838e5f49"
+      },
+      {
+        "path": "eldercare_delivery/workflow/__init__.py",
+        "sha256": "88e893b5d110ee6d026433d4566dec6c35de9c724deb930c7d1aa18b5a1aa910"
+      },
+      {
+        "path": "eldercare_delivery/workflow/carry.py",
+        "sha256": "9bb09552dc3cdcb6f712aaa5bb2c4c3e0fc43ea771e7cdd579bddb264f0e2fd2"
+      },
+      {
+        "path": "eldercare_delivery/workflow/claw_hold.py",
+        "sha256": "0acdd67989f4b9d83ae6ae354b2fb8c442145e4fb0e083e52fabd401cd6e6a19"
+      },
+      {
+        "path": "eldercare_delivery/workflow/delivery.py",
+        "sha256": "257198626935ca0ca4ca2cf5f77c535feff433a7db0d65c98444c68a5df7caed"
+      },
+      {
+        "path": "eldercare_delivery/workflow/grasp_adapter.py",
+        "sha256": "5216892bf99b565f73a526d05478b32aedfa1a4609005d03916e17a285b1aa94"
+      },
+      {
+        "path": "eldercare_delivery/workflow/grasp_profile.py",
+        "sha256": "2cfd46e4e9e77423e81874a9282c133beef055a3c4c92e7d1f94c80a343ca208"
+      },
+      {
+        "path": "eldercare_delivery/workflow/handoff.py",
+        "sha256": "b831f74c637c3bd997e229e04b0f02b0af45983ef03c43d6590ff510e70d1b14"
+      },
+      {
+        "path": "eldercare_delivery/workflow/head_search.py",
+        "sha256": "92dd072bf41f9f8d1f6cdf2ea2fc68c739c34f1f0b5519c6d594a48d8ce8c249"
+      },
+      {
+        "path": "eldercare_delivery/workflow/llm_grasp_agent.py",
+        "sha256": "c3fe1bc70938fa25620913d4ff38cc452883c212dc75c6f7cb85172086a52f96"
+      },
+      {
+        "path": "eldercare_delivery/workflow/llm_grasp_tools.py",
+        "sha256": "1f2408fb486ba0175aeea8e2255f0797844d69c2fabc29db7741d42e346387d1"
+      },
+      {
+        "path": "eldercare_delivery/workflow/placement.py",
+        "sha256": "38b909a07ebfaa8615ca89018252f7594f38ff04f6f99d803787f3f86ea950bb"
+      },
+      {
+        "path": "eldercare_delivery/workflow/upper_body_teleop.py",
+        "sha256": "99bce0cb68c79a715dbfc280b6e002038d705925773f54b6b66441981598b774"
+      },
+      {
+        "path": "config/runtime.json",
+        "sha256": "0741fdf11de0fe21509fdb8cab5c04f210139411676d0d82da9a862129d4eba4"
+      },
+      {
+        "path": "config/grasp/baseline.yaml",
+        "sha256": "831cc581f5c62c16ae7a4928b0b1efab18b40f0a9a8dc23bed8f921c3353ed27"
+      },
+      {
+        "path": "config/grasp/handoff.json",
+        "sha256": "3be532c01a170b79aad80442a35bb5371fdef9e4fda50a8e58e6bf60ae31d0c5"
+      },
+      {
+        "path": "config/grasp/override.yaml",
+        "sha256": "13ef69ed268b38fce80afb096cdb7817ad838faf56e5499b6f5f302423757d3d"
+      },
+      {
+        "path": "config/grasp/calibration/forward_heading_hold.json",
+        "sha256": "9f828fc895789f1c31adbdc2f65f9ce522888251da9c8cc77d2364444b4e8540"
+      },
+      {
+        "path": "config/grasp/calibration/lateral_heading_hold.json",
+        "sha256": "0abdf187f4eb5d47a2788d95dbc03dbe471d9469a26fcce2ba529dcc9c265db8"
+      },
+      {
+        "path": "config/grasp/calibration/open12.json",
+        "sha256": "68ac80e266481eb419dcd9e699d791ade6d9123968094cc995d0197d958034b3"
+      },
+      {
+        "path": "config/grasp/calibration/open13.json",
+        "sha256": "7c3bb1753b1e8cb6c71aa75209d413427c3f62942a38776f67d4c8f844dbce1b"
+      },
+      {
+        "path": "config/grasp/calibration/open14.json",
+        "sha256": "c6ea0db92a4dbd50ed74ae5c0c0737fa3bac2c56b289a59e72c627dee8b7541b"
+      },
+      {
+        "path": "config/grasp/calibration/open15.json",
+        "sha256": "0e25c494d5dcd14ccbd7bacd3575e928ceb8e7686536ee8c7c5bc57268f882cd"
+      },
+      {
+        "path": "config/grasp/calibration/open16.json",
+        "sha256": "f37c6394a37403e4ffe2348f62799857d7a3e4e1267d59124d9e7cf44e22675c"
+      },
+      {
+        "path": "config/navigation/baseline.yaml",
+        "sha256": "fb9142eafcbae53b213d4d03860886e8e053b16942364bcc6952a4d6d9152522"
+      },
+      {
+        "path": "config/navigation/nav2.yaml",
+        "sha256": "61c568835d8daa9426c1b456135e5056592ad19da9a8bd6da196f60a6a731be4"
+      },
+      {
+        "path": "config/navigation/override.yaml",
+        "sha256": "c7e69cf5de99ba01a4a28ae1d7c3a6ce4feb2bedb4f36220f900a2adbbf472f4"
+      },
+      {
+        "path": "config/perception/offline_grounding.json",
+        "sha256": "301a822ee4988e2ea7dfff0e18e65e4a9be68efd3201224749dc13e603f3e59e"
+      }
+    ],
+    "models": {
+      "empty": {},
+      "loaded": {
+        "validated": true,
+        "calibration_id": "20261208_1352_visible-loaded-candidate-v2",
+        "bias_xy_m": [
+          -0.0065,
+          0.037
+        ],
+        "velocity_gain_s": [
+          0,
+          0
+        ],
+        "velocity_min_mps": [
+          -0.08,
+          -0.22
+        ],
+        "velocity_max_mps": [
+          0.25,
+          0.22
+        ],
+        "max_yaw_rate_radps": 0.3,
+        "uncertainty_xy_m": [
+          0.019,
+          0.017
+        ],
+        "capture_xy_tolerance_m": [
+          0.05,
+          0.045
+        ],
+        "max_tail_m": 0.08
+      }
+    },
+    "rounds": [
+      [
+        "cup",
+        0,
+        87,
+        true
+      ],
+      [
+        "medicinebottle",
+        1,
+        87,
+        true
+      ],
+      [
+        "medicinebox",
+        2,
+        87,
+        true
+      ],
+      [
+        "milk",
+        3,
+        87,
+        true
+      ],
+      [
+        "cup",
+        0,
+        87,
+        true
+      ],
+      [
+        "medicinebottle",
+        1,
+        87,
+        true
+      ],
+      [
+        "medicinebox",
+        2,
+        87,
+        true
+      ],
+      [
+        "milk",
+        3,
+        87,
+        true
+      ],
+      [
+        "cup",
+        0,
+        801,
+        true
+      ],
+      [
+        "medicinebottle",
+        1,
+        801,
+        true
+      ],
+      [
+        "medicinebox",
+        2,
+        801,
+        true
+      ],
+      [
+        "milk",
+        3,
+        801,
+        true
+      ],
+      [
+        "cup",
+        0,
+        801,
+        true
+      ],
+      [
+        "medicinebottle",
+        1,
+        801,
+        true
+      ],
+      [
+        "medicinebox",
+        2,
+        801,
+        true
+      ],
+      [
+        "milk",
+        3,
+        801,
+        true
+      ],
+      [
+        "cup",
+        0,
+        6965,
+        true
+      ],
+      [
+        "medicinebottle",
+        1,
+        6965,
+        true
+      ],
+      [
+        "medicinebox",
+        2,
+        6965,
+        true
+      ],
+      [
+        "milk",
+        3,
+        6965,
+        true
+      ],
+      [
+        "cup",
+        0,
+        6965,
+        true
+      ],
+      [
+        "medicinebottle",
+        1,
+        6965,
+        true
+      ],
+      [
+        "medicinebox",
+        2,
+        6965,
+        true
+      ],
+      [
+        "milk",
+        3,
+        6965,
+        true
+      ]
+    ],
+    "player_sha256": "61e7d9c78f0c3fff027d0c3139b1e53775100776ea8dc8511921ca23cefaf0d2"
+  },
+  "independent_checks": {
+    "formal_manifest_matches_frozen": true,
+    "arrival_models_match_frozen": true,
+    "seeds": [
+      87,
+      801,
+      6965
+    ],
+    "rounds_per_seed": 8,
+    "per_target_per_seed": 2,
+    "all_distractors_enabled": true,
+    "source_inputs": [
+      {
+        "file": "frozen-config-verification.json",
+        "sha256": "d77cd9738c400f31344907e408e8f565bc4237deebd37c9cf5edf6a0436960b8"
+      },
+      {
+        "file": "arrival-models.json",
+        "sha256": "3dad1840b93088907b6726bd8c7056fc49e7b6cb1dabd1006744332d2ba2f032"
+      },
+      {
+        "file": "formal-24-rounds.json",
+        "sha256": "8d3eddb63a6048a5b6cde19da554b452413d1bde4fb7a9882c91c693a770efce"
+      }
+    ]
+  }
+}

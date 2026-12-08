@@ -1,0 +1,470 @@
+{
+  "schema_version": 1,
+  "verified_at": "2026-12-08T17:01:39.4696404+08:00",
+  "scope": "Restore this round only to b53b9fe; retain all reports and pre-existing changes. Not a rollback to the first milestone.",
+  "workspace": {
+    "completed_at": "2026-12-08T16:58:05.2491654+08:00",
+    "base_commit": "b53b9fe66a731d9d60ebd60920c759b457c6a543",
+    "tracked_files_restored": [
+      "Sim2Real/sim/docs/configuration.md",
+      "Sim2Real/sim/docs/interfaces/navigation.md",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/README.md",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/config/navigation/baseline.yaml",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/config/navigation/override.yaml",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/navigation/executor.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/operator/coordinator.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/workflow/carry.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/workflow/delivery.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/workflow/llm_grasp_agent.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/workflow/llm_grasp_tools.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/workflow/placement.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/test/navigation/test_eldercare_navigation_executor.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/test/test_carry.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/test/test_claw_hold.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/test/test_coordinator.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/test/test_llm_grasp.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/test/test_placement.py"
+    ],
+    "created_files_removed": [
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/navigation/arrival_prediction.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/navigation/precision_motion.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/test/navigation/test_arrival_prediction.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/test/navigation/test_precision_stop.py",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/test/test_llm_grasp_motion.py"
+    ],
+    "runtime_artifacts_removed": [
+      ".ruff_cache/",
+      "Sim2Real/sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/navigation/__pycache__/arrival_prediction.cpython-310.pyc"
+    ],
+    "source_diff_empty": true,
+    "source_untracked_empty": true,
+    "external_candidate_backup": "E:\\X02Run\\20261208_1655_hardening-rollback-record",
+    "external_experiment_data_deleted": false,
+    "runtime_deployment_rollback": "completed"
+  },
+  "runtime": {
+    "restored_file_checks": [
+      {
+        "path": "config/grasp/baseline.yaml",
+        "sha256": "831cc581f5c62c16ae7a4928b0b1efab18b40f0a9a8dc23bed8f921c3353ed27",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/grasp/calibration/forward_heading_hold.json",
+        "sha256": "9f828fc895789f1c31adbdc2f65f9ce522888251da9c8cc77d2364444b4e8540",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/grasp/calibration/lateral_heading_hold.json",
+        "sha256": "0abdf187f4eb5d47a2788d95dbc03dbe471d9469a26fcce2ba529dcc9c265db8",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/grasp/calibration/open12.json",
+        "sha256": "68ac80e266481eb419dcd9e699d791ade6d9123968094cc995d0197d958034b3",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/grasp/calibration/open13.json",
+        "sha256": "7c3bb1753b1e8cb6c71aa75209d413427c3f62942a38776f67d4c8f844dbce1b",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/grasp/calibration/open14.json",
+        "sha256": "c6ea0db92a4dbd50ed74ae5c0c0737fa3bac2c56b289a59e72c627dee8b7541b",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/grasp/calibration/open15.json",
+        "sha256": "0e25c494d5dcd14ccbd7bacd3575e928ceb8e7686536ee8c7c5bc57268f882cd",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/grasp/calibration/open16.json",
+        "sha256": "f37c6394a37403e4ffe2348f62799857d7a3e4e1267d59124d9e7cf44e22675c",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/grasp/handoff.json",
+        "sha256": "3be532c01a170b79aad80442a35bb5371fdef9e4fda50a8e58e6bf60ae31d0c5",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/grasp/override.yaml",
+        "sha256": "13ef69ed268b38fce80afb096cdb7817ad838faf56e5499b6f5f302423757d3d",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/navigation/baseline.yaml",
+        "sha256": "c3e2272d0700ff47e7e1478fafa052f26c60718fb12c813d02520bff65b48a3e",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/navigation/nav2.yaml",
+        "sha256": "61c568835d8daa9426c1b456135e5056592ad19da9a8bd6da196f60a6a731be4",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/navigation/override.yaml",
+        "sha256": "eb03f44b53faac29dba87641408fd48078b811d1e9801b0b39e9482ea18e11e0",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/perception/offline_grounding.json",
+        "sha256": "301a822ee4988e2ea7dfff0e18e65e4a9be68efd3201224749dc13e603f3e59e",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "config/runtime.json",
+        "sha256": "0741fdf11de0fe21509fdb8cab5c04f210139411676d0d82da9a862129d4eba4",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/__init__.py",
+        "sha256": "2f2a5acba445382537b8c26f05ee8516924107a7fc9462d696072e19702358e6",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/__init__.py",
+        "sha256": "c555772d8c45ef9f22bf6f1767ad84d657e017d1542b5f1e4b899d27d2d04e08",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/demo.py",
+        "sha256": "955b7a52ac9bd64bf15c8b40d37fc37680128ea08695fda6bd6a81903b1329d8",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/executor.py",
+        "sha256": "7477fe4c0675b218efbe439d18f1be62b2e2c34473f1cfcaba6784522b06b471",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/localization_initializer.py",
+        "sha256": "4af78d66aac5958f70e4d4326bd20c3b2689b4f53fa57a658dbb17fe02cc5f75",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/localization_input.py",
+        "sha256": "f0556ecd0796eda4f26ea9a6159b0ca781efbf87905f6d3ed6fb6f15ee4cea06",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/parking_region.py",
+        "sha256": "97fbc70da690e689e0e2af006b0fa4d6bc0d5b3d9984b72a8e9ad9fad73fc7ca",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/pause_clock.py",
+        "sha256": "6483e06e78252679d62b25f8434093722fdb3d51416539898ceb1c94f70a6229",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/startup_gate.py",
+        "sha256": "5509057da91f52f167f43a951911e77699c3d4e9bab84a98701d64c7ba58c9d8",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/teleop.py",
+        "sha256": "e313924bb81118d823485bd6a368fe427a40ae54d07ba755d8d8d9f2217bcc81",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/tf_clock.py",
+        "sha256": "e13c2bc0d1db5040806bbd7253b37e910b145b85fa259b60a90fde7ed1a4aad0",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/turn_hold.py",
+        "sha256": "21237bf35bb7fde8d594a3bf2e169d379692349a9b7c6a5f785f022ef964e778",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/navigation/velocity_bridge.py",
+        "sha256": "98983a12acd627b16d86450475e75d314982d73646f1578bf945b0c938876833",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/operator/__init__.py",
+        "sha256": "82fc96c6d9586ad6e1b6b5be6e4ad0fe0aec7ef50208e06561d7518032ba57bb",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/operator/coordinator.py",
+        "sha256": "4ebabe8c1adabf08c38273254e6bfd85182ce5964abf9b40aca0e8edb2a6cdec",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/operator/readiness.py",
+        "sha256": "8363c33ff6719227ef1d4c25140eb63d17bffd8a2269a3777af58f312bc3815b",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/perception/__init__.py",
+        "sha256": "2d6c68486e1eecda075b6bf8a240f43aaba11e2a483d09b64a6aef236f6f51ec",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/perception/detector.py",
+        "sha256": "209820b9052fcaeded3814e10e08aff1f17ce31d013024d2e445124b475f5f7b",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/perception/image_qos.py",
+        "sha256": "736b240ee615af91fcebc62a0e6aea49b953800fec1895cbebf4c51f838efb12",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/perception/local_vision.py",
+        "sha256": "06b9586c3b1dfb70a494ccb3d016a107d709714bcfd2c424dcd4da62d2e63945",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/perception/targets.py",
+        "sha256": "d777bc8232501b1d101f2acd1ba997e804219e3a7659e4f9cebfabe6ec427883",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/runtime/__init__.py",
+        "sha256": "b80d330284c13e736e75bb19027c2ad14434a385c004c1415adfdf9e0d31b212",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/runtime/command.py",
+        "sha256": "e03a59ff7b203b3a44c67e4eb3ba92d5b9fb0cdfd582068fc99315c90df24c40",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/runtime/joint_feedback.py",
+        "sha256": "069313aa7d76dfecfe14e0f9d6544e15931949ad13afe2d2c771b31e00c500de",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/runtime/local_domain.py",
+        "sha256": "a7d9dd7d0e63f45bbd83540bb45be66c592fef1f83b822140b0bee192f333784",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/runtime/observation.py",
+        "sha256": "3217ff8160e6fa28a5065988e40d8a8efb35c5fb1ff3643861ad3829ab108367",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/runtime/paths.py",
+        "sha256": "cb8ca8d4b597f012e4eaec5c440f087f8c7371b1304cde945110f26dadcc6411",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/runtime/player.py",
+        "sha256": "527f745bcb0f228935078d01121dcabb65a7331b3119188c19e496bec849b5df",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/runtime/player_ready.py",
+        "sha256": "37a95d8249e5a17904ffea52bdf2ec61761af4e5524cb7198d1542aac438c36f",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/runtime/supervisor.py",
+        "sha256": "fcadfa67b6a71ea0e0adf5f670dffdb6f80632528fa4ff2670729fa8f784823a",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/safety/__init__.py",
+        "sha256": "638b9a3e720e8191c09923f22ae24d6a897fc66ac81973150779cbdedfad3028",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/safety/stability.py",
+        "sha256": "322427e849ced0153d4e45bf6cbb25c3933274aafb17e1325f7df2cd838e5f49",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/__init__.py",
+        "sha256": "88e893b5d110ee6d026433d4566dec6c35de9c724deb930c7d1aa18b5a1aa910",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/carry.py",
+        "sha256": "2bbb632bc9e73a0f0d82821993f3088778ebd7ee28712c41bec2da927b6d5475",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/claw_hold.py",
+        "sha256": "0acdd67989f4b9d83ae6ae354b2fb8c442145e4fb0e083e52fabd401cd6e6a19",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/delivery.py",
+        "sha256": "3b7a39699462ea298175d82fc0836da142e1c05cc6c70ef1b00601f95239d7e6",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/grasp_adapter.py",
+        "sha256": "5216892bf99b565f73a526d05478b32aedfa1a4609005d03916e17a285b1aa94",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/grasp_profile.py",
+        "sha256": "2cfd46e4e9e77423e81874a9282c133beef055a3c4c92e7d1f94c80a343ca208",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/handoff.py",
+        "sha256": "b831f74c637c3bd997e229e04b0f02b0af45983ef03c43d6590ff510e70d1b14",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/head_search.py",
+        "sha256": "92dd072bf41f9f8d1f6cdf2ea2fc68c739c34f1f0b5519c6d594a48d8ce8c249",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/llm_grasp_agent.py",
+        "sha256": "12ee7ed85f4a812c0552b90fbc9299f836f0c802226ee106e4cb8b944631fe78",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/llm_grasp_tools.py",
+        "sha256": "1b15b049af8b389e21c63ffe4148f1a043bbf4926c0518f83bafc83ba18602a1",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/placement.py",
+        "sha256": "8794ee01e88b2216d7a0a64b5c44707911931a41e5449ab58deac649a2914ca4",
+        "source_matches": true,
+        "installed_matches": true
+      },
+      {
+        "path": "eldercare_delivery/workflow/upper_body_teleop.py",
+        "sha256": "99bce0cb68c79a715dbfc280b6e002038d705925773f54b6b66441981598b774",
+        "source_matches": true,
+        "installed_matches": true
+      }
+    ],
+    "source_and_installed_match": true,
+    "checked_files": 59,
+    "sdk_manifest_files_verified": 105,
+    "simulation_resources_verified": 10,
+    "build_passed": true,
+    "physical_regression_after_rollback": false,
+    "new_experiments_started": false
+  },
+  "runtime_candidate_files_retained": [
+    {
+      "original": "/home/ubuntu-22/x02-sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/navigation/arrival_prediction.py",
+      "retained_at": "/mnt/e/X02Run/20261208_1655_hardening-rollback-record/wsl-deployment-candidate/src/eldercare_delivery/eldercare_delivery/navigation/arrival_prediction.py",
+      "sha256": "c68b095b28b88e8bf469546ce806a88a61d592239f8e4bc78f7ba97e7dab584d"
+    },
+    {
+      "original": "/home/ubuntu-22/x02-sim/example/ros2_ws/install/eldercare_delivery/local/lib/python3.10/dist-packages/eldercare_delivery/navigation/arrival_prediction.py",
+      "retained_at": "/mnt/e/X02Run/20261208_1655_hardening-rollback-record/wsl-deployment-candidate/install/eldercare_delivery/local/lib/python3.10/dist-packages/eldercare_delivery/navigation/arrival_prediction.py",
+      "sha256": "c68b095b28b88e8bf469546ce806a88a61d592239f8e4bc78f7ba97e7dab584d"
+    },
+    {
+      "original": "/home/ubuntu-22/x02-sim/example/ros2_ws/src/eldercare_delivery/eldercare_delivery/navigation/precision_motion.py",
+      "retained_at": "/mnt/e/X02Run/20261208_1655_hardening-rollback-record/wsl-deployment-candidate/src/eldercare_delivery/eldercare_delivery/navigation/precision_motion.py",
+      "sha256": "3a7d818945b03fffcdb5edbf10e0d88683896f878a74d2f9beb27b452e997f79"
+    },
+    {
+      "original": "/home/ubuntu-22/x02-sim/example/ros2_ws/install/eldercare_delivery/local/lib/python3.10/dist-packages/eldercare_delivery/navigation/precision_motion.py",
+      "retained_at": "/mnt/e/X02Run/20261208_1655_hardening-rollback-record/wsl-deployment-candidate/install/eldercare_delivery/local/lib/python3.10/dist-packages/eldercare_delivery/navigation/precision_motion.py",
+      "sha256": "3a7d818945b03fffcdb5edbf10e0d88683896f878a74d2f9beb27b452e997f79"
+    },
+    {
+      "original": "/home/ubuntu-22/x02-sim/example/ros2_ws/src/eldercare_delivery/test/navigation/test_arrival_prediction.py",
+      "retained_at": "/mnt/e/X02Run/20261208_1655_hardening-rollback-record/wsl-deployment-candidate/src/eldercare_delivery/test/navigation/test_arrival_prediction.py",
+      "sha256": "1582ae798f7230546d840ca1226b8b4a4a550a49ffd51c30d12924d775d87aca"
+    },
+    {
+      "original": "/home/ubuntu-22/x02-sim/example/ros2_ws/src/eldercare_delivery/test/navigation/test_precision_stop.py",
+      "retained_at": "/mnt/e/X02Run/20261208_1655_hardening-rollback-record/wsl-deployment-candidate/src/eldercare_delivery/test/navigation/test_precision_stop.py",
+      "sha256": "efb89d50e98063283456402f55525f88a9846190734a27f99d847958a1da9680"
+    },
+    {
+      "original": "/home/ubuntu-22/x02-sim/example/ros2_ws/src/eldercare_delivery/test/test_llm_grasp_motion.py",
+      "retained_at": "/mnt/e/X02Run/20261208_1655_hardening-rollback-record/wsl-deployment-candidate/src/eldercare_delivery/test/test_llm_grasp_motion.py",
+      "sha256": "7ee87ad237103d7478aca4015bb731c8d7ea31f4f0befb655a09bff753485a5e"
+    },
+    {
+      "original": "/home/ubuntu-22/x02-sim/example/ros2_ws/install/eldercare_delivery/local/lib/python3.10/dist-packages/eldercare_delivery/navigation/__pycache__/arrival_prediction.cpython-310.pyc",
+      "retained_at": "/mnt/e/X02Run/20261208_1655_hardening-rollback-record/wsl-deployment-candidate/install/eldercare_delivery/local/lib/python3.10/dist-packages/eldercare_delivery/navigation/__pycache__/arrival_prediction.cpython-310.pyc",
+      "sha256": "8c4e67e86025f88fcc922c71837e6953873894f6ecbe686fb0217dbf0ca49efc"
+    },
+    {
+      "original": "/home/ubuntu-22/x02-sim/example/ros2_ws/install/eldercare_delivery/local/lib/python3.10/dist-packages/eldercare_delivery/navigation/__pycache__/precision_motion.cpython-310.pyc",
+      "retained_at": "/mnt/e/X02Run/20261208_1655_hardening-rollback-record/wsl-deployment-candidate/install/eldercare_delivery/local/lib/python3.10/dist-packages/eldercare_delivery/navigation/__pycache__/precision_motion.cpython-310.pyc",
+      "sha256": "816d22b38b280155730db395fce0655c880e13a74f3e2edd294598cc27a68cef"
+    }
+  ],
+  "checks": {
+    "git_non_report_diff_empty": true,
+    "git_non_report_untracked_empty": true,
+    "new_runtime_artifacts_absent": true,
+    "test_reports_preserved": true,
+    "prior_1028_report_and_batch_preserved": true,
+    "external_experiment_data_deleted": false,
+    "physical_regression_after_rollback": false
+  },
+  "limitations_zh": [
+    "1698项测试属于已撤回候选版本；回滚后验证为版本/哈希一致、构建与SDK资源完整性，不冒称重新跑过24轮。",
+    "b53b9fe的既有前移工具与其他已提交行为恢复；本轮前移禁用、XY补偿、携物恢复及药瓶释放门禁均不再作为当前源码功能。"
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "round": 13,
+  "stage": "reg0735",
+  "variant": "x0735",
+  "tool_x_m": 0.73,
+  "target": "milk",
+  "target_index": 3,
+  "seed": 42,
+  "episode": 13,
+  "entered_placement": true,
+  "passed": true,
+  "geometric_passed": null,
+  "tabletop_distractors_enabled": true,
+  "obstacle_layout_valid": true,
+  "distractor_count": 5,
+  "collision_count": 0,
+  "llm_turns": 3,
+  "unity_state": "stopped",
+  "elapsed_sec": 185.185791,
+  "wall_seconds": 188.091,
+  "error": null,
+  "cleanup_error": null,
+  "raw_run": "20261208_211143_158031_milk",
+  "audit": {
+    "episode": 13,
+    "entered_placement": true,
+    "actual_return_stop": {
+      "wall": 87029.508269439,
+      "request_id": 735504,
+      "goal_map_m_rad": [
+        0.4,
+        2.05,
+        0
+      ],
+      "pose_map_m_rad": [
+        0.35201984646359985,
+        2.0960919856999953,
+        0.020404279985438582
+      ],
+      "back_cm": 4.798,
+      "left_cm": 4.609,
+      "gait_amplitude": 0
+    },
+    "first_opening_command_wall": 87041.589854024,
+    "unity_release_commanded_first_wall": 87041.624829742,
+    "withdrawal_confirmation_wall": 87048.073411544,
+    "upright_reference": null,
+    "first_opening_geometry": null,
+    "post_withdrawal_geometry": null,
+    "pose_measurement_error": null,
+    "over_tray_right_wrist_pitch": {
+      "joint": "right_wrist_pitch_joint",
+      "effective_limits_rad": [
+        -0.538,
+        0.538
+      ],
+      "mechanical_limits_rad": [
+        -0.558,
+        0.558
+      ],
+      "sample_window_wall_s": [
+        87033.957019822,
+        87039.545187477
+      ],
+      "measured": {
+        "samples": 243,
+        "observed_range_rad": [
+          0.2901296317577362,
+          0.558009147644043
+        ],
+        "minimum_margin_to_effective_limit_rad": -0.020009,
+        "minimum_margin_to_mechanical_limit_rad": -0.000009
+      },
+      "commanded_including_stage_entry": {
+        "samples": 280,
+        "observed_range_rad": [
+          0.2882303228166585,
+          0.538
+        ],
+        "minimum_margin_to_effective_limit_rad": 0,
+        "minimum_margin_to_mechanical_limit_rad": 0.02
+      },
+      "measured_at_tracking_confirmation": {
+        "samples": 1,
+        "observed_range_rad": [
+          0.2895435094833374,
+          0.2895435094833374
+        ],
+        "minimum_margin_to_effective_limit_rad": 0.248456,
+        "minimum_margin_to_mechanical_limit_rad": 0.268456
+      }
+    },
+    "supports_after_open_count": 70,
+    "gripper_environment_contacts": 0,
+    "end_delivery_supported": true,
+    "measure_method": "relative q_live * inverse(q0), align rotated mesh AABB to published center, use bottom mesh vertices"
+  },
+  "audit_error": null
+}

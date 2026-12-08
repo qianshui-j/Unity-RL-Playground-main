@@ -1,0 +1,29 @@
+{
+  "batch": "20261208_1828_medicinebottle-dock-2cm",
+  "target": "medicinebottle",
+  "seed": 6965,
+  "tabletop_distractors_enabled": true,
+  "grasp_backend": "openai",
+  "model": "gpt-4o",
+  "return_goal_map": [
+    0.42,
+    2.05,
+    0
+  ],
+  "total_rounds": 3,
+  "passed_rounds": 1,
+  "pass_rate": 33.33,
+  "return_stop_comparison": {
+    "historical_stop_sample_count": 1,
+    "physical_stop_sample_count": 2,
+    "mean_advance_vs_historical_stop_cm": 2.1397,
+    "mean_back_from_original_goal_cm": 1.9327,
+    "mean_back_from_new_goal_cm": 3.9326,
+    "historical_reference": "20261208_1028_openai-forward-adjust-16rounds/rounds/round-14-s6965-medicinebottle",
+    "historical_stop_pose_map_m_rad": [
+      0.35927748674840143,
+      2.1093084812283296,
+      -0.021371881245971978
+    ]
+  }
+}

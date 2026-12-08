@@ -230,7 +230,7 @@ def place(node):
         -math.pi / 2 + (math.radians(0) if target_index == 3 else 0.07),
         -1.8852721048860168,
     ]
-    tool_map_x = 0.73 if target_index == 3 else 0.700
+    tool_map_x = 0.730 if target_index == 3 else 0.735
     goal = base_from_map * np.array([tool_map_x, 1.75, 0.865 + clearance])
     high = max(float(xyz[2]), float(goal[2]) + (0.09 if target_index == 3 else 0.06))
     transit_rpy = placement_rpy

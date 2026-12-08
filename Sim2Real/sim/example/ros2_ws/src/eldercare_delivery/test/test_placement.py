@@ -123,10 +123,11 @@ def test_release_rejects_invalid_actual_hand_openings():
 
 
 @pytest.mark.parametrize(
-    'target_index,measured_opening', [(1, 0.4), (2, 0.15), (2, 0.4), (3, 0.15), (3, 0.4)]
+    'target_index,measured_opening,expected_tool_x',
+    [(1, 0.4, 0.735), (2, 0.15, 0.735), (2, 0.4, 0.735), (3, 0.15, 0.730), (3, 0.4, 0.730)],
 )
 def test_profile_release_reads_real_joint_state_and_preserves_target_release_order(
-    monkeypatch, target_index, measured_opening
+    monkeypatch, target_index, measured_opening, expected_tool_x
 ):
     module = PROFILE_MODULE
     desired = module.np.asarray([0.1] * 14)
@@ -188,7 +189,7 @@ def test_profile_release_reads_real_joint_state_and_preserves_target_release_ord
         if parent == 'base_link'
         else module.pin.SE3(
             module.np.eye(3),
-            module.np.asarray([0.73 if target_index == 3 else 0.7, 1.75, 0.94]),
+            module.np.asarray([expected_tool_x, 1.75, 0.94]),
         ),
     )
     module.place(node)
@@ -205,12 +206,21 @@ def test_profile_release_reads_real_joint_state_and_preserves_target_release_ord
     ]
     assert len(openings) > 4
     if target_index == 1:
+        planned_points = [call.args[1][:3] for call in solver.solve_6d.call_args_list]
+        assert any(
+            point == pytest.approx([expected_tool_x, 1.75, 0.930]) for point in planned_points
+        )
+        assert planned_points[-1] == pytest.approx([expected_tool_x - 0.060, 1.75, 1.010])
         assert sum(call.args[2] for call in opening_commands[:4]) == pytest.approx(2.4)
         assert openings[0] >= min(1.0, 2.0 * measured_opening)
     assert all(a <= b for a, b in zip(openings, openings[1:]))
     if target_index == 1:
         assert all(value == 1.0 for value in openings[3:])
     elif target_index == 2:
+        planned_points = [call.args[1][:3] for call in solver.solve_6d.call_args_list]
+        assert any(
+            point == pytest.approx([expected_tool_x, 1.75, 0.940]) for point in planned_points
+        )
         assert opening_commands[0].args[2] == 0.8
         assert len(set(openings[:-1])) == 1 and openings[-1] == 1.0
         assert openings[0] == max(0.45, min(1.0, 2.0 * measured_opening + 0.02))
@@ -277,3 +287,60 @@ def test_supported_sideways_target_may_open_but_unsupported_target_may_not():
     assert not MODULE.supported_held_target(dict(metrics, delivery_supported=False))
     assert not MODULE.supported_held_target(dict(metrics, target_held=False))
     assert not MODULE.supported_held_target({})
+
+
+def test_cup_placement_uses_inward_tool_x_and_relative_withdrawal(monkeypatch):
+    module = PROFILE_MODULE
+    desired = module.np.asarray([0.1] * 14)
+    solver = SimpleNamespace(
+        fk_xyz=lambda side, q: [0.25, -0.23, 0.33],
+        fk_rpy=lambda side, q: [math.pi, -math.pi / 2, 0.0],
+        solve_6d=Mock(return_value=SimpleNamespace(success=True, arm_pos=desired)),
+        clip_arm_pos=lambda positions: positions,
+        solve_position=Mock(return_value=SimpleNamespace(success=True, arm_pos=desired)),
+    )
+    node = SimpleNamespace(
+        latest={
+            'control': {'standing': True},
+            'competition': {
+                'target_index': 0,
+                'state': 'running',
+                'judge_metrics': {'target_held': True},
+            },
+        },
+        received={'joints': module.time.monotonic()},
+        q=lambda: [0.0] * 14,
+        wait_for_arm_positions=Mock(
+            side_effect=[
+                dict.fromkeys(module.ARM_POS_ORDER, 0.0),
+                dict.fromkeys(module.ARM_POS_ORDER, 0.02),
+            ]
+        ),
+        wait_for_hand_openings=Mock(return_value=[0.0, 0.5]),
+        command=SimpleNamespace(execute_arm=Mock()),
+        wait=Mock(),
+        phase=Mock(),
+        mode=Mock(),
+        service=Mock(),
+        healthy=lambda: True,
+    )
+    monkeypatch.setattr(module, 'NativeX2ArmIKSolver', lambda config: solver)
+    monkeypatch.setattr(module, 'wait_arm_tracking', Mock())
+    monkeypatch.setattr(
+        module,
+        'wait_for_release_observation',
+        Mock(return_value={'passed': True, 'first_released_at': 0.0, 'completed_at': 1.0}),
+    )
+    monkeypatch.setattr(
+        module,
+        'transform',
+        lambda node, parent, child: module.pin.SE3.Identity()
+        if parent == 'base_link'
+        else module.pin.SE3(module.np.eye(3), module.np.asarray([0.735, 1.75, 0.94])),
+    )
+    module.place(node)
+    planned_points = [call.args[1][:3] for call in solver.solve_6d.call_args_list]
+    assert any(point == pytest.approx([0.735, 1.75, 0.940]) for point in planned_points)
+    assert planned_points[-1] == pytest.approx([0.735 - 0.060, 1.75, 0.980])
+    node.wait_for_hand_openings.assert_not_called()
+    node.phase.assert_called_with('finished')

@@ -1,0 +1,26 @@
+[INFO] [launch]: All log files can be found below /home/ubuntu-22/.ros/log/2026-12-08-15-02-41-998258-LAPTOP-ICLG4PG3-696
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [ros2-1]: process started with pid [718]
+[ros2-1] Unity confirmed stable Ready; starting delivery observer
+[INFO] [ros2-1]: process has finished cleanly [pid 718]
+[INFO] [ros2-2]: process started with pid [746]
+[ros2-2] [INFO] [1796713364.940473751] [eldercare_delivery]: Delivery observer ready; waiting for a running Unity episode
+[ros2-2] INITIAL_OBJECT_HEIGHT 0.8018300533294678
+[ros2-2] {"phase": "preparing", "wall": 64737.992768773, "sim": 16.82144260059605}
+[ros2-2] ARM {'frames_requested': 101, 'frames_published': 101, 'deadline_misses': 0, 'max_lateness_ms': 0.309825, 'elapsed_seconds': 2.000192633, 'hold_published': False}
+[ros2-2] {"phase": "navigating", "wall": 64741.081579166, "sim": 19.90153010059605}
+[ros2-2] NAV 713364 1 Direct ROS odometry motion accepted.
+[ros2-2] NAV 713364 2 Direct ROS odometry motion is active.
+[ros2-2] NAV 713364 3 Withdrawal clearance reached; continuing without a physical stop wait.
+[ros2-2] NAV 713365 1 Nav2 accepted the path planning request.
+[ros2-2] NAV 713365 2 Nav2 is planning the requested path.
+[ros2-2] NAV 713365 2 Nav2 path ready; ROS odometry path following started.
+[ros2-2] NAV 713365 2 Stopping after failure: Lateral arrival lacks forward stopping room or a fresh clear corridor.; precision_motion={"request_id":713365,"start_pose":[0.25748577675370565,-1.0718278884110775,-1.2158238942654707],"final_pose":[0.5965908763386572,-1.199159622554681,-0.07399767812972954],"peak_forward_m":0.2409662935431935,"peak_reverse_m":0.0,"peak_lateral_m":0.2771686989580947,"peak_displacement_m":0.3622231896007449,"peak_yaw_rad":1.141826216135741,"stop_confirmed":false,"stop_unconfirmed":false}
+[ros2-2] NAV 713365 5 Lateral arrival lacks forward stopping room or a fresh clear corridor.; precision_motion={"request_id":713365,"start_pose":[0.25748577675370565,-1.0718278884110775,-1.2158238942654707],"final_pose":[0.6300233602168134,-1.1725754737818468,-0.04333750604792895],"peak_forward_m":0.24439265020308654,"peak_reverse_m":0.0,"peak_lateral_m":0.32837873910597626,"peak_displacement_m":0.39797570656899306,"peak_yaw_rad":1.1727682767507235,"stop_confirmed":true,"stop_unconfirmed":false}
+[ros2-2] {"phase": "failed", "wall": 64792.0176563, "sim": 70.89799500059605}
+[ros2-2] [INFO] [1796713432.403778168] [eldercare_delivery]: Task result: /home/ubuntu-22/x02-sim/validation/20261208_1501_milk-corridor/20261208_150257_248372_milk/result.json
+[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[INFO] [ros2-2]: sending signal 'SIGINT' to process[ros2-2]
+[ERROR] [ros2-2]: process[ros2-2] failed to terminate '5' seconds after receiving 'SIGINT', escalating to 'SIGTERM'
+[INFO] [ros2-2]: sending signal 'SIGTERM' to process[ros2-2]
+[ERROR] [ros2-2]: process has died [pid 746, exit code -15, cmd 'ros2 run eldercare_delivery delivery_coordinator --output-root /home/ubuntu-22/x02-sim/validation/20261208_1501_milk-corridor --worker-port 18766 --grasp-backend openai --openai-model gpt-4o'].

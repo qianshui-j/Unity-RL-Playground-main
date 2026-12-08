@@ -1,0 +1,21 @@
+{"time":"2026-12-08T06:54:28.902Z","event":"launched","name":"detector","pid":5292}
+{"time":"2026-12-08T06:54:41.023Z","event":"detector_ready"}
+{"time":"2026-12-08T06:54:41.053Z","event":"launched","name":"services","pid":7600}
+{"time":"2026-12-08T06:54:57.636Z","event":"services_ready"}
+{"time":"2026-12-08T06:54:57.657Z","event":"launched","name":"player-process","pid":9344}
+{"time":"2026-12-08T06:55:05.381Z","event":"player_ready"}
+{"time":"2026-12-08T06:55:05.400Z","event":"launched","name":"delivery","pid":30640}
+{"time":"2026-12-08T06:55:09.941Z","event":"delivery_ready","grasp_backend":"openai","model":"gpt-4o"}
+{"time":"2026-12-08T06:55:11.341Z","event":"player_ready_verified","episode":1,"hardware_ready":true,"owner_empty":true}
+{"time":"2026-12-08T06:55:19.494Z","event":"readiness_checked"}
+{"time":"2026-12-08T06:55:20.854Z","event":"arrival_models_set","result":"Both arrival models set and read back successfully","models":{"empty":{"validated":true,"calibration_id":"20261208_1352_visible-empty-candidate-v2","bias_xy_m":[-0.001,0.026],"velocity_gain_s":[0,0],"velocity_min_mps":[-0.12,-0.25],"velocity_max_mps":[0.28,0.25],"max_yaw_rate_radps":0.35,"uncertainty_xy_m":[0.03,0.027],"capture_xy_tolerance_m":[0.06,0.06],"max_tail_m":0.08},"loaded":{"validated":true,"calibration_id":"20261208_1352_visible-loaded-candidate-v2","bias_xy_m":[-0.0065,0.037],"velocity_gain_s":[0,0],"velocity_min_mps":[-0.08,-0.22],"velocity_max_mps":[0.25,0.22],"max_yaw_rate_radps":0.3,"uncertainty_xy_m":[0.019,0.017],"capture_xy_tolerance_m":[0.05,0.045],"max_tail_m":0.08}}}
+{"time":"2026-12-08T06:55:21.000Z","event":"started","round":1,"target":"milk","episode":1,"seed":87,"distractors":true,"distractor_count":5}
+{"time":"2026-12-08T06:59:22.925Z","event":"finished","round":1,"tag":"dist","target":"milk","seed":87,"passed":false,"elapsed_sec":null,"llm_turns":null,"llm_grasp_sec":null,"error":"Error: round 1 terminal process exited 4294967295"}
+{"time":"2026-12-08T06:59:22.925Z","event":"batch_aborted","round":1,"reason":"Error: round 1 terminal process exited 4294967295"}
+{"time":"2026-12-08T06:59:22.926Z","event":"fatal","error":"Error: Round 1 cannot be reset safely: Error: round 1 terminal process exited 4294967295","stack":"Error: Round 1 cannot be reset safely: Error: round 1 terminal process exited 4294967295\n    at main (file:///E:/X02Run/20261208_1325_delivery-hardening/run-regression.mjs:477:13)\n    at async file:///E:/X02Run/20261208_1325_delivery-hardening/run-regression.mjs:526:7"}
+{"time":"2026-12-08T06:59:23.155Z","event":"stop_confirmed","name":"delivery","exited":true,"linux":{"exited":true,"pid":699,"reason":"owned_process_already_exited"},"wrapper":{"name":"delivery-wsl-wrapper","pid":30640,"exited":true,"reason":"already_exited"}}
+{"time":"2026-12-08T06:59:23.371Z","event":"stop_confirmed","name":"services","exited":true,"linux":{"exited":true,"pid":429,"reason":"owned_process_already_exited"},"wrapper":{"name":"services-wsl-wrapper","pid":7600,"exited":true,"reason":"already_exited"}}
+{"time":"2026-12-08T06:59:23.372Z","event":"stop_sent","name":"detector","pid":5292}
+{"time":"2026-12-08T06:59:23.373Z","event":"stop_confirmed","name":"detector","pid":5292,"exited":true,"reason":"exit_verified"}
+{"time":"2026-12-08T06:59:23.374Z","event":"cleanup_complete","processes":[{"name":"delivery","exited":true,"linux":{"exited":true,"pid":699,"reason":"owned_process_already_exited"},"wrapper":{"name":"delivery-wsl-wrapper","pid":30640,"exited":true,"reason":"already_exited"}},{"name":"player","pid":9344,"exited":true,"reason":"already_exited"},{"name":"services","exited":true,"linux":{"exited":true,"pid":429,"reason":"owned_process_already_exited"},"wrapper":{"name":"services-wsl-wrapper","pid":7600,"exited":true,"reason":"already_exited"}},{"name":"detector","pid":5292,"exited":true,"reason":"exit_verified"}],"scope":"Only this runner-owned Linux launcher identities and Windows child handles."}
+{"time":"2026-12-08T07:01:40.926Z","event":"infrastructure_interruption_classified","round":1,"classification":"infrastructure_failure_incomplete_pilot","component":"services","detail":"Original runner error retained; operator intervention stopped verified owned delivery and Player after services exited. No reset or new round."}

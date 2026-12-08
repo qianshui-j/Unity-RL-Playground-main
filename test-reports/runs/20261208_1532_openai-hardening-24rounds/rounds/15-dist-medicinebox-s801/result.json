@@ -1,0 +1,2759 @@
+{
+  "passed": false,
+  "target": "medicinebox",
+  "seed": 801,
+  "grasp_backend": "openai",
+  "full_task_evaluated": true,
+  "start": {
+    "schema_version": 1,
+    "mode": "grasp_bench_diagnostic",
+    "episode_id": 15,
+    "state": "ready",
+    "pose_revision": 0,
+    "requested_pose": [],
+    "root_immovable": false,
+    "root_torque_assist_enabled": false,
+    "kinematic_base_enabled": false,
+    "center_of_mass_unity": [
+      -1.743269443511963,
+      0.7098455429077148,
+      0.5192891359329224
+    ],
+    "support_center_unity": [
+      -1.7429910898208618,
+      -0.004999962635338306,
+      0.5259644985198975
+    ],
+    "ankle_torque_nm": [
+      -4.129236221313477,
+      -0.16312968730926514
+    ],
+    "robot_mass_kg": 44.5810661315918,
+    "legs": [
+      {
+        "name": "right_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.001291335211135447,
+        "velocity_radps": 0.00013556859630625695,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 1.0216679573059082
+      },
+      {
+        "name": "right_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.00012171823618700728,
+        "velocity_radps": -0.000009315393981523812,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -0.0963987186551094
+      },
+      {
+        "name": "right_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": -0.000021664100131602027,
+        "velocity_radps": 0.000024701192160136998,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 0.014565400779247284
+      },
+      {
+        "name": "right_knee_link",
+        "drive_type": "Force",
+        "position_rad": -0.000001749516968629905,
+        "velocity_radps": -0.00083031045505777,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 0.06169275566935539
+      },
+      {
+        "name": "right_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.012621922418475151,
+        "velocity_radps": 0.0005061010015197098,
+        "target_deg": -0.295735239982605,
+        "measured_drive_torque_nm": 5.831822872161865
+      },
+      {
+        "name": "right_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.00012500349839683622,
+        "velocity_radps": 0.00023135278024710715,
+        "target_deg": -0.011670524254441261,
+        "measured_drive_torque_nm": -0.13409748673439026
+      },
+      {
+        "name": "left_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.0012875973479822278,
+        "velocity_radps": 0.00010204203863395378,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 1.021654486656189
+      },
+      {
+        "name": "left_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.00012444281310308725,
+        "velocity_radps": 0.00001186470763059333,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -0.10026776790618896
+      },
+      {
+        "name": "left_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": 0.0000210578855330823,
+        "velocity_radps": -0.000016615851563983597,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -0.018506240099668503
+      },
+      {
+        "name": "left_knee_link",
+        "drive_type": "Force",
+        "position_rad": -0.000001818960186028562,
+        "velocity_radps": -0.0008252679836004972,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 0.06195618957281113
+      },
+      {
+        "name": "left_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.012627250514924526,
+        "velocity_radps": 0.0007657294627279043,
+        "target_deg": -0.2957347631454468,
+        "measured_drive_torque_nm": 5.822328567504883
+      },
+      {
+        "name": "left_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.00012649765994865447,
+        "velocity_radps": 0.00008712083217687905,
+        "target_deg": -0.01168330293148756,
+        "measured_drive_torque_nm": -0.0316380150616169
+      }
+    ],
+    "bootstrap_enabled": false,
+    "apriltag_fixtures": false,
+    "camera_async_readback": true,
+    "camera_capture_main_thread_ms": 1.240099999904487,
+    "sim_time": 1868.3725767988499,
+    "error": ""
+  },
+  "table": {
+    "schema_version": 1,
+    "mode": "grasp_bench_diagnostic",
+    "episode_id": 15,
+    "state": "running",
+    "pose_revision": 0,
+    "requested_pose": [],
+    "root_immovable": false,
+    "root_torque_assist_enabled": false,
+    "kinematic_base_enabled": false,
+    "center_of_mass_unity": [
+      2.11603045463562,
+      0.7037233114242554,
+      0.04138597100973129
+    ],
+    "support_center_unity": [
+      2.1139039993286133,
+      -0.005002550780773163,
+      0.02159169316291809
+    ],
+    "ankle_torque_nm": [
+      -12.148212432861328,
+      -1.4895460605621338
+    ],
+    "robot_mass_kg": 44.5810661315918,
+    "legs": [
+      {
+        "name": "right_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.2782467305660248,
+        "velocity_radps": -0.0008632279932498932,
+        "target_deg": -16,
+        "measured_drive_torque_nm": -0.7403810620307922
+      },
+      {
+        "name": "right_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.017046276479959488,
+        "velocity_radps": 0.0008316383464261889,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 13.566996574401855
+      },
+      {
+        "name": "right_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": 0.011653623543679714,
+        "velocity_radps": 0.0005382931558415294,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -9.29777717590332
+      },
+      {
+        "name": "right_knee_link",
+        "drive_type": "Force",
+        "position_rad": 0.5769279599189758,
+        "velocity_radps": 0.002130283275619149,
+        "target_deg": 32,
+        "measured_drive_torque_nm": -14.861130714416504
+      },
+      {
+        "name": "right_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.29637396335601807,
+        "velocity_radps": 0.0028894194401800632,
+        "target_deg": -16.868331909179688,
+        "measured_drive_torque_nm": 1.9307504892349243
+      },
+      {
+        "name": "right_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.011068901978433132,
+        "velocity_radps": -0.005573713686317205,
+        "target_deg": -0.11931747943162918,
+        "measured_drive_torque_nm": -9.9276123046875
+      },
+      {
+        "name": "left_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.27540668845176697,
+        "velocity_radps": 0.0020724858622998,
+        "target_deg": -16,
+        "measured_drive_torque_nm": -3.249074935913086
+      },
+      {
+        "name": "left_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.016903283074498177,
+        "velocity_radps": -0.0009517483413219452,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -13.420711517333984
+      },
+      {
+        "name": "left_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": -0.013204528018832207,
+        "velocity_radps": 0.0035996190272271633,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 10.396049499511719
+      },
+      {
+        "name": "left_knee_link",
+        "drive_type": "Force",
+        "position_rad": 0.5773114562034607,
+        "velocity_radps": -0.0015552715631201863,
+        "target_deg": 32,
+        "measured_drive_torque_nm": -14.924116134643555
+      },
+      {
+        "name": "left_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.2993326783180237,
+        "velocity_radps": -0.005981448572129011,
+        "target_deg": -16.870052337646484,
+        "measured_drive_torque_nm": 4.258059501647949
+      },
+      {
+        "name": "left_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.01751064322888851,
+        "velocity_radps": 0.015919668599963188,
+        "target_deg": -0.10668087750673294,
+        "measured_drive_torque_nm": 9.303216934204102
+      }
+    ],
+    "bootstrap_enabled": false,
+    "apriltag_fixtures": false,
+    "camera_async_readback": true,
+    "camera_capture_main_thread_ms": 1.7299999999522697,
+    "sim_time": 1931.9392509988502,
+    "error": ""
+  },
+  "error": "OpenAI grasp did not establish physical hold within 10 turns",
+  "competition": {
+    "episode_id": 15,
+    "state": "running",
+    "pause_requested": false,
+    "delivery_completed": false,
+    "elapsed_sec": 98.557,
+    "target_index": 2,
+    "seed": 801,
+    "tabletop_distractors_enabled": true,
+    "tabletop_distractor_count": 5,
+    "detail": "running",
+    "navigation_metrics": {
+      "path_length_m": 9.517,
+      "unsafe_command_sec": 3.28,
+      "limiter_interventions": 149,
+      "collision_count": 0,
+      "collision_blocked_sec": 0,
+      "penalty_sec": 16.4,
+      "adjusted_time_sec": 114.957
+    },
+    "judge_metrics": {
+      "target_lifted": false,
+      "target_held": false,
+      "release_commanded": false,
+      "delivery_distance_m": 3.863,
+      "delivery_supported": false,
+      "target_jaw_contact": false,
+      "delivery_actuation_settled": true,
+      "gripper_environment_monitor_ready": true,
+      "gripper_environment_contact_count": 0,
+      "delivery_radius_m": 0.5,
+      "delivery_required_stable_sec": 1,
+      "target_displaced_for_delivery": false,
+      "delivery_ready": false,
+      "delivery_stable_sec": 0,
+      "target_speed_mps": 0,
+      "target_angular_speed_radps": 0,
+      "target_displacement_m": 0,
+      "target_vertical_displacement_m": 0,
+      "target_max_vertical_displacement_m": 0,
+      "target_tilt_deg": 0,
+      "max_non_target_displacement_m": 0,
+      "max_non_target_tilt_deg": 0,
+      "narrow_contact_distance_m": 0.237,
+      "wide_contact_distance_m": 0.237,
+      "narrow_contact_offset_unity": [
+        -0.042,
+        -0.016,
+        -0.233
+      ],
+      "wide_contact_offset_unity": [
+        -0.041,
+        -0.015,
+        -0.233
+      ]
+    }
+  },
+  "bench": {
+    "schema_version": 1,
+    "mode": "grasp_bench_diagnostic",
+    "episode_id": 15,
+    "state": "running",
+    "pose_revision": 0,
+    "requested_pose": [],
+    "root_immovable": false,
+    "root_torque_assist_enabled": false,
+    "kinematic_base_enabled": false,
+    "center_of_mass_unity": [
+      2.116051435470581,
+      0.7039703726768494,
+      0.04147585853934288
+    ],
+    "support_center_unity": [
+      2.1139039993286133,
+      -0.005002439953386784,
+      0.021591581404209137
+    ],
+    "ankle_torque_nm": [
+      -12.187780380249023,
+      -1.4678491353988647
+    ],
+    "robot_mass_kg": 44.5810661315918,
+    "legs": [
+      {
+        "name": "right_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.27820461988449097,
+        "velocity_radps": -0.0009830164490267634,
+        "target_deg": -16,
+        "measured_drive_torque_nm": -0.7656844258308411
+      },
+      {
+        "name": "right_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.017060324549674988,
+        "velocity_radps": 0.0007914432208053768,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 13.57541275024414
+      },
+      {
+        "name": "right_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": 0.011664181016385555,
+        "velocity_radps": 0.00044715305557474494,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -9.303496360778809
+      },
+      {
+        "name": "right_knee_link",
+        "drive_type": "Force",
+        "position_rad": 0.5769566893577576,
+        "velocity_radps": 0.0020264172926545143,
+        "target_deg": 32,
+        "measured_drive_torque_nm": -14.87760066986084
+      },
+      {
+        "name": "right_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.2963874936103821,
+        "velocity_radps": 0.002980107208713889,
+        "target_deg": -16.871185302734375,
+        "measured_drive_torque_nm": 1.9021985530853271
+      },
+      {
+        "name": "right_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.011023723520338535,
+        "velocity_radps": -0.005055386107414961,
+        "target_deg": -0.1178077757358551,
+        "measured_drive_torque_nm": -9.91893482208252
+      },
+      {
+        "name": "left_hip_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.27537935972213745,
+        "velocity_radps": 0.0022903024218976498,
+        "target_deg": -16,
+        "measured_drive_torque_nm": -3.2711684703826904
+      },
+      {
+        "name": "left_hip_roll_link",
+        "drive_type": "Force",
+        "position_rad": 0.016876960173249245,
+        "velocity_radps": -0.0004977491335012019,
+        "target_deg": 0,
+        "measured_drive_torque_nm": -13.439035415649414
+      },
+      {
+        "name": "left_hip_yaw_link",
+        "drive_type": "Force",
+        "position_rad": -0.013193580321967602,
+        "velocity_radps": 0.0038602249696850777,
+        "target_deg": 0,
+        "measured_drive_torque_nm": 10.381081581115723
+      },
+      {
+        "name": "left_knee_link",
+        "drive_type": "Force",
+        "position_rad": 0.5773764848709106,
+        "velocity_radps": -0.0017444280674681067,
+        "target_deg": 32,
+        "measured_drive_torque_nm": -14.970037460327148
+      },
+      {
+        "name": "left_ankle_pitch_link",
+        "drive_type": "Force",
+        "position_rad": -0.29936686158180237,
+        "velocity_radps": -0.008344466798007488,
+        "target_deg": -16.87288475036621,
+        "measured_drive_torque_nm": 4.234297275543213
+      },
+      {
+        "name": "left_ankle_roll_link",
+        "drive_type": "Force",
+        "position_rad": -0.017454400658607483,
+        "velocity_radps": 0.013690306805074215,
+        "target_deg": -0.10512695461511612,
+        "measured_drive_torque_nm": 9.305819511413574
+      }
+    ],
+    "bootstrap_enabled": false,
+    "apriltag_fixtures": false,
+    "camera_async_readback": true,
+    "camera_capture_main_thread_ms": 1.5250000001287844,
+    "sim_time": 1966.9446976988502,
+    "error": ""
+  },
+  "phases": [
+    {
+      "phase": "preparing",
+      "wall": 68932.742242458,
+      "sim": 1868.3725767988499
+    },
+    {
+      "phase": "navigating",
+      "wall": 68935.834561338,
+      "sim": 1871.47124079885
+    },
+    {
+      "phase": "arrived",
+      "wall": 68996.236932419,
+      "sim": 1931.9392509988502
+    },
+    {
+      "phase": "picking",
+      "wall": 68996.236952381,
+      "sim": 1931.9392509988502
+    },
+    {
+      "phase": "failed",
+      "wall": 69030.223848946,
+      "sim": 1965.95769719885
+    }
+  ],
+  "grasp_action": {
+    "success": false,
+    "backend": "openai",
+    "model": "gpt-4o",
+    "turns": 10,
+    "elapsed_sec": 31.681,
+    "error": "OpenAI grasp did not establish physical hold within 10 turns",
+    "error_code": "tool_or_agent_error",
+    "usage": {
+      "prompt_tokens": 31079,
+      "completion_tokens": 254,
+      "total_tokens": 31333
+    },
+    "usage_complete": false,
+    "trace": [
+      {
+        "turn": 1,
+        "api_latency_s": 1.747,
+        "tool": "look",
+        "args": {},
+        "result": {
+          "success": true,
+          "image_width": 640,
+          "image_height": 360,
+          "grid_step_px": 80,
+          "target": "medicinebox",
+          "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+          "arm_state": "folded",
+          "right_ee_xyz_base_link": [
+            0.0602,
+            -0.2199,
+            0.1595
+          ],
+          "gripper_openings": {
+            "left": 0,
+            "right": 0
+          },
+          "right_gripper_holding": false,
+          "right_gripper_fault": false
+        }
+      },
+      {
+        "turn": 2,
+        "api_latency_s": 2.826,
+        "tool": "grasp",
+        "args": {
+          "u": 480,
+          "v": 160,
+          "bbox": [
+            440,
+            120,
+            520,
+            200
+          ]
+        },
+        "result": {
+          "success": false,
+          "moved_forward": false,
+          "adjustment": {
+            "direction": "forward",
+            "trigger": {
+              "branch": "far_reach",
+              "uv": [
+                480,
+                160
+              ],
+              "raw_grasp_x": 0.3810594734961089,
+              "planned_ee_xyz": [
+                0.3810594734961089,
+                -0.2668394192205087,
+                0.14523001108115546
+              ]
+            },
+            "requested_distance_m": 0.05605947349610896,
+            "attempted": false,
+            "stop_confirmed": false,
+            "episode_id": 15,
+            "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+            "error_code": "precision_translation_unavailable",
+            "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+          },
+          "target_3d_base_link": [
+            0.4811,
+            -0.2668,
+            0.1622
+          ],
+          "planned_ee_xyz": [
+            0.3811,
+            -0.2668,
+            0.1452
+          ],
+          "error": "Target too far for right-arm reach (grasp_x=0.381 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+        }
+      },
+      {
+        "turn": 3,
+        "api_latency_s": 2.782,
+        "tool": "look",
+        "args": {},
+        "result": {
+          "success": true,
+          "image_width": 640,
+          "image_height": 360,
+          "grid_step_px": 80,
+          "target": "medicinebox",
+          "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+          "arm_state": "folded",
+          "right_ee_xyz_base_link": [
+            0.0602,
+            -0.2199,
+            0.1596
+          ],
+          "gripper_openings": {
+            "left": 0,
+            "right": 0
+          },
+          "right_gripper_holding": false,
+          "right_gripper_fault": false
+        }
+      },
+      {
+        "turn": 4,
+        "api_latency_s": 3.344,
+        "tool": "grasp",
+        "args": {
+          "u": 480,
+          "v": 160,
+          "bbox": [
+            440,
+            120,
+            520,
+            200
+          ],
+          "x_offset_m": 0.05
+        },
+        "result": {
+          "success": false,
+          "moved_forward": false,
+          "adjustment": {
+            "direction": "forward",
+            "trigger": {
+              "branch": "far_reach",
+              "uv": [
+                480,
+                160
+              ],
+              "raw_grasp_x": 0.43105944509504407,
+              "planned_ee_xyz": [
+                0.43105944509504407,
+                -0.2668390771025881,
+                0.14523001108115546
+              ]
+            },
+            "requested_distance_m": 0.10605944509504411,
+            "attempted": false,
+            "stop_confirmed": false,
+            "episode_id": 15,
+            "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+            "error_code": "precision_translation_unavailable",
+            "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+          },
+          "target_3d_base_link": [
+            0.4811,
+            -0.2668,
+            0.1622
+          ],
+          "planned_ee_xyz": [
+            0.4311,
+            -0.2668,
+            0.1452
+          ],
+          "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+        }
+      },
+      {
+        "turn": 5,
+        "api_latency_s": 2.948,
+        "tool": "look",
+        "args": {},
+        "result": {
+          "success": true,
+          "image_width": 640,
+          "image_height": 360,
+          "grid_step_px": 80,
+          "target": "medicinebox",
+          "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+          "arm_state": "folded",
+          "right_ee_xyz_base_link": [
+            0.0602,
+            -0.2199,
+            0.1596
+          ],
+          "gripper_openings": {
+            "left": 0,
+            "right": 0
+          },
+          "right_gripper_holding": false,
+          "right_gripper_fault": false
+        }
+      },
+      {
+        "turn": 6,
+        "api_latency_s": 3.31,
+        "tool": "grasp",
+        "args": {
+          "u": 480,
+          "v": 160,
+          "bbox": [
+            440,
+            120,
+            520,
+            200
+          ],
+          "x_offset_m": 0.05
+        },
+        "result": {
+          "success": false,
+          "moved_forward": false,
+          "adjustment": {
+            "direction": "forward",
+            "trigger": {
+              "branch": "far_reach",
+              "uv": [
+                480,
+                160
+              ],
+              "raw_grasp_x": 0.43105953261652624,
+              "planned_ee_xyz": [
+                0.43105953261652624,
+                -0.2668391350170131,
+                0.14523001108115546
+              ]
+            },
+            "requested_distance_m": 0.10605953261652629,
+            "attempted": false,
+            "stop_confirmed": false,
+            "episode_id": 15,
+            "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+            "error_code": "precision_translation_unavailable",
+            "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+          },
+          "target_3d_base_link": [
+            0.4811,
+            -0.2668,
+            0.1622
+          ],
+          "planned_ee_xyz": [
+            0.4311,
+            -0.2668,
+            0.1452
+          ],
+          "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+        }
+      },
+      {
+        "turn": 8,
+        "api_latency_s": 4.127,
+        "tool": "look",
+        "args": {},
+        "result": {
+          "success": true,
+          "image_width": 640,
+          "image_height": 360,
+          "grid_step_px": 80,
+          "target": "medicinebox",
+          "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+          "arm_state": "folded",
+          "right_ee_xyz_base_link": [
+            0.0602,
+            -0.2199,
+            0.1596
+          ],
+          "gripper_openings": {
+            "left": 0,
+            "right": 0
+          },
+          "right_gripper_holding": false,
+          "right_gripper_fault": false
+        }
+      },
+      {
+        "turn": 9,
+        "api_latency_s": 3.629,
+        "tool": "grasp",
+        "args": {
+          "u": 480,
+          "v": 160,
+          "bbox": [
+            440,
+            120,
+            520,
+            200
+          ],
+          "x_offset_m": 0.05
+        },
+        "result": {
+          "success": false,
+          "moved_forward": false,
+          "adjustment": {
+            "direction": "forward",
+            "trigger": {
+              "branch": "far_reach",
+              "uv": [
+                480,
+                160
+              ],
+              "raw_grasp_x": 0.4310594956513007,
+              "planned_ee_xyz": [
+                0.4310594956513007,
+                -0.2668395091443778,
+                0.14523001108115546
+              ]
+            },
+            "requested_distance_m": 0.10605949565130074,
+            "attempted": false,
+            "stop_confirmed": false,
+            "episode_id": 15,
+            "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+            "error_code": "precision_translation_unavailable",
+            "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+          },
+          "target_3d_base_link": [
+            0.4811,
+            -0.2668,
+            0.1622
+          ],
+          "planned_ee_xyz": [
+            0.4311,
+            -0.2668,
+            0.1452
+          ],
+          "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+        }
+      }
+    ],
+    "requests": [
+      {
+        "request_id": "1933a77ee4da4292bc2c7fe0ffd346cc",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 1,
+        "started_at": 68998.541818159,
+        "deadline": 69018.541818159,
+        "status": "completed",
+        "wait_elapsed_sec": 1.747114,
+        "attempts_observed": 1
+      },
+      {
+        "request_id": "da2f77c4c07542159dbcfcc80d14c870",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 2,
+        "started_at": 69000.29658379,
+        "deadline": 69020.29658379,
+        "status": "completed",
+        "wait_elapsed_sec": 2.825465,
+        "attempts_observed": 1
+      },
+      {
+        "request_id": "0261e7103f09419b86f0314a2ef0c5af",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 3,
+        "started_at": 69003.126683257,
+        "deadline": 69023.126683257,
+        "status": "completed",
+        "wait_elapsed_sec": 2.782209,
+        "attempts_observed": 1
+      },
+      {
+        "request_id": "a6cf0dfd07274730a1be186d07d0d917",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 4,
+        "started_at": 69005.918470222,
+        "deadline": 69025.918470222,
+        "status": "completed",
+        "wait_elapsed_sec": 3.343719,
+        "attempts_observed": 1
+      },
+      {
+        "request_id": "868745b68f9c4c5883ec006dd767ce6f",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 5,
+        "started_at": 69009.265751487,
+        "deadline": 69029.265751487,
+        "status": "completed",
+        "wait_elapsed_sec": 2.948393,
+        "attempts_observed": 1
+      },
+      {
+        "request_id": "0d518155be514a2b9afced6217e6ccc6",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 6,
+        "started_at": 69012.223174195,
+        "deadline": 69032.223174195,
+        "status": "completed",
+        "wait_elapsed_sec": 3.309962,
+        "attempts_observed": 1
+      },
+      {
+        "request_id": "b3063a03a47745a3b94cbf7cf00b45f5",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 7,
+        "started_at": 69015.535936449,
+        "deadline": 69035.535936449,
+        "status": "completed",
+        "wait_elapsed_sec": 3.579939,
+        "attempts_observed": 1
+      },
+      {
+        "request_id": "ef3f898abcce4c44af5fc073ece8bb06",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 8,
+        "started_at": 69019.116062341,
+        "deadline": 69039.116062341,
+        "status": "completed",
+        "wait_elapsed_sec": 4.126574,
+        "attempts_observed": 1
+      },
+      {
+        "request_id": "7f3bb0f9869941fcb56acd6136089c90",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 9,
+        "started_at": 69023.254055542,
+        "deadline": 69043.254055542,
+        "status": "completed",
+        "wait_elapsed_sec": 3.628672,
+        "attempts_observed": 1
+      },
+      {
+        "request_id": "30f0ebc950464980b915093ca75abeae",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 10,
+        "started_at": 69026.886888148,
+        "deadline": 69046.886888148,
+        "status": "completed",
+        "wait_elapsed_sec": 3.335328,
+        "attempts_observed": 1
+      }
+    ],
+    "pending_tool": null
+  },
+  "grasp_feedback": [
+    {
+      "wall": 68998.541914239,
+      "stage": "llm",
+      "detail": {
+        "request_id": "1933a77ee4da4292bc2c7fe0ffd346cc",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 1,
+        "started_at": 68998.541818159,
+        "deadline": 69018.541818159,
+        "status": "pending",
+        "event": "http_request_started"
+      }
+    },
+    {
+      "wall": 69000.289010644,
+      "stage": "llm",
+      "detail": {
+        "request_id": "1933a77ee4da4292bc2c7fe0ffd346cc",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 1,
+        "started_at": 68998.541818159,
+        "deadline": 69018.541818159,
+        "status": "completed",
+        "wait_elapsed_sec": 1.747114,
+        "attempts_observed": 1,
+        "event": "http_request_finished"
+      }
+    },
+    {
+      "wall": 69000.296491074,
+      "stage": "llm",
+      "detail": {
+        "turn": 1,
+        "api_latency_s": 1.747,
+        "tool": "look",
+        "args": {},
+        "result": {
+          "success": true,
+          "image_width": 640,
+          "image_height": 360,
+          "grid_step_px": 80,
+          "target": "medicinebox",
+          "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+          "arm_state": "folded",
+          "right_ee_xyz_base_link": [
+            0.0602,
+            -0.2199,
+            0.1595
+          ],
+          "gripper_openings": {
+            "left": 0,
+            "right": 0
+          },
+          "right_gripper_holding": false,
+          "right_gripper_fault": false
+        }
+      }
+    },
+    {
+      "wall": 69000.29665552,
+      "stage": "llm",
+      "detail": {
+        "request_id": "da2f77c4c07542159dbcfcc80d14c870",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 2,
+        "started_at": 69000.29658379,
+        "deadline": 69020.29658379,
+        "status": "pending",
+        "event": "http_request_started"
+      }
+    },
+    {
+      "wall": 69003.122083721,
+      "stage": "llm",
+      "detail": {
+        "request_id": "da2f77c4c07542159dbcfcc80d14c870",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 2,
+        "started_at": 69000.29658379,
+        "deadline": 69020.29658379,
+        "status": "completed",
+        "wait_elapsed_sec": 2.825465,
+        "attempts_observed": 1,
+        "event": "http_request_finished"
+      }
+    },
+    {
+      "wall": 69003.12658489,
+      "stage": "llm",
+      "detail": {
+        "turn": 2,
+        "api_latency_s": 2.826,
+        "tool": "grasp",
+        "args": {
+          "u": 480,
+          "v": 160,
+          "bbox": [
+            440,
+            120,
+            520,
+            200
+          ]
+        },
+        "result": {
+          "success": false,
+          "moved_forward": false,
+          "adjustment": {
+            "direction": "forward",
+            "trigger": {
+              "branch": "far_reach",
+              "uv": [
+                480,
+                160
+              ],
+              "raw_grasp_x": 0.3810594734961089,
+              "planned_ee_xyz": [
+                0.3810594734961089,
+                -0.2668394192205087,
+                0.14523001108115546
+              ]
+            },
+            "requested_distance_m": 0.05605947349610896,
+            "attempted": false,
+            "stop_confirmed": false,
+            "episode_id": 15,
+            "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+            "error_code": "precision_translation_unavailable",
+            "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+          },
+          "target_3d_base_link": [
+            0.4811,
+            -0.2668,
+            0.1622
+          ],
+          "planned_ee_xyz": [
+            0.3811,
+            -0.2668,
+            0.1452
+          ],
+          "error": "Target too far for right-arm reach (grasp_x=0.381 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+        }
+      }
+    },
+    {
+      "wall": 69003.126751754,
+      "stage": "llm",
+      "detail": {
+        "request_id": "0261e7103f09419b86f0314a2ef0c5af",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 3,
+        "started_at": 69003.126683257,
+        "deadline": 69023.126683257,
+        "status": "pending",
+        "event": "http_request_started"
+      }
+    },
+    {
+      "wall": 69005.908970976,
+      "stage": "llm",
+      "detail": {
+        "request_id": "0261e7103f09419b86f0314a2ef0c5af",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 3,
+        "started_at": 69003.126683257,
+        "deadline": 69023.126683257,
+        "status": "completed",
+        "wait_elapsed_sec": 2.782209,
+        "attempts_observed": 1,
+        "event": "http_request_finished"
+      }
+    },
+    {
+      "wall": 69005.918378352,
+      "stage": "llm",
+      "detail": {
+        "turn": 3,
+        "api_latency_s": 2.782,
+        "tool": "look",
+        "args": {},
+        "result": {
+          "success": true,
+          "image_width": 640,
+          "image_height": 360,
+          "grid_step_px": 80,
+          "target": "medicinebox",
+          "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+          "arm_state": "folded",
+          "right_ee_xyz_base_link": [
+            0.0602,
+            -0.2199,
+            0.1596
+          ],
+          "gripper_openings": {
+            "left": 0,
+            "right": 0
+          },
+          "right_gripper_holding": false,
+          "right_gripper_fault": false
+        }
+      }
+    },
+    {
+      "wall": 69005.918540221,
+      "stage": "llm",
+      "detail": {
+        "request_id": "a6cf0dfd07274730a1be186d07d0d917",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 4,
+        "started_at": 69005.918470222,
+        "deadline": 69025.918470222,
+        "status": "pending",
+        "event": "http_request_started"
+      }
+    },
+    {
+      "wall": 69009.262319292,
+      "stage": "llm",
+      "detail": {
+        "request_id": "a6cf0dfd07274730a1be186d07d0d917",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 4,
+        "started_at": 69005.918470222,
+        "deadline": 69025.918470222,
+        "status": "completed",
+        "wait_elapsed_sec": 3.343719,
+        "attempts_observed": 1,
+        "event": "http_request_finished"
+      }
+    },
+    {
+      "wall": 69009.265641444,
+      "stage": "llm",
+      "detail": {
+        "turn": 4,
+        "api_latency_s": 3.344,
+        "tool": "grasp",
+        "args": {
+          "u": 480,
+          "v": 160,
+          "bbox": [
+            440,
+            120,
+            520,
+            200
+          ],
+          "x_offset_m": 0.05
+        },
+        "result": {
+          "success": false,
+          "moved_forward": false,
+          "adjustment": {
+            "direction": "forward",
+            "trigger": {
+              "branch": "far_reach",
+              "uv": [
+                480,
+                160
+              ],
+              "raw_grasp_x": 0.43105944509504407,
+              "planned_ee_xyz": [
+                0.43105944509504407,
+                -0.2668390771025881,
+                0.14523001108115546
+              ]
+            },
+            "requested_distance_m": 0.10605944509504411,
+            "attempted": false,
+            "stop_confirmed": false,
+            "episode_id": 15,
+            "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+            "error_code": "precision_translation_unavailable",
+            "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+          },
+          "target_3d_base_link": [
+            0.4811,
+            -0.2668,
+            0.1622
+          ],
+          "planned_ee_xyz": [
+            0.4311,
+            -0.2668,
+            0.1452
+          ],
+          "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+        }
+      }
+    },
+    {
+      "wall": 69009.265829577,
+      "stage": "llm",
+      "detail": {
+        "request_id": "868745b68f9c4c5883ec006dd767ce6f",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 5,
+        "started_at": 69009.265751487,
+        "deadline": 69029.265751487,
+        "status": "pending",
+        "event": "http_request_started"
+      }
+    },
+    {
+      "wall": 69012.214191062,
+      "stage": "llm",
+      "detail": {
+        "request_id": "868745b68f9c4c5883ec006dd767ce6f",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 5,
+        "started_at": 69009.265751487,
+        "deadline": 69029.265751487,
+        "status": "completed",
+        "wait_elapsed_sec": 2.948393,
+        "attempts_observed": 1,
+        "event": "http_request_finished"
+      }
+    },
+    {
+      "wall": 69012.222899602,
+      "stage": "llm",
+      "detail": {
+        "turn": 5,
+        "api_latency_s": 2.948,
+        "tool": "look",
+        "args": {},
+        "result": {
+          "success": true,
+          "image_width": 640,
+          "image_height": 360,
+          "grid_step_px": 80,
+          "target": "medicinebox",
+          "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+          "arm_state": "folded",
+          "right_ee_xyz_base_link": [
+            0.0602,
+            -0.2199,
+            0.1596
+          ],
+          "gripper_openings": {
+            "left": 0,
+            "right": 0
+          },
+          "right_gripper_holding": false,
+          "right_gripper_fault": false
+        }
+      }
+    },
+    {
+      "wall": 69012.223318654,
+      "stage": "llm",
+      "detail": {
+        "request_id": "0d518155be514a2b9afced6217e6ccc6",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 6,
+        "started_at": 69012.223174195,
+        "deadline": 69032.223174195,
+        "status": "pending",
+        "event": "http_request_started"
+      }
+    },
+    {
+      "wall": 69015.533202411,
+      "stage": "llm",
+      "detail": {
+        "request_id": "0d518155be514a2b9afced6217e6ccc6",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 6,
+        "started_at": 69012.223174195,
+        "deadline": 69032.223174195,
+        "status": "completed",
+        "wait_elapsed_sec": 3.309962,
+        "attempts_observed": 1,
+        "event": "http_request_finished"
+      }
+    },
+    {
+      "wall": 69015.535810697,
+      "stage": "llm",
+      "detail": {
+        "turn": 6,
+        "api_latency_s": 3.31,
+        "tool": "grasp",
+        "args": {
+          "u": 480,
+          "v": 160,
+          "bbox": [
+            440,
+            120,
+            520,
+            200
+          ],
+          "x_offset_m": 0.05
+        },
+        "result": {
+          "success": false,
+          "moved_forward": false,
+          "adjustment": {
+            "direction": "forward",
+            "trigger": {
+              "branch": "far_reach",
+              "uv": [
+                480,
+                160
+              ],
+              "raw_grasp_x": 0.43105953261652624,
+              "planned_ee_xyz": [
+                0.43105953261652624,
+                -0.2668391350170131,
+                0.14523001108115546
+              ]
+            },
+            "requested_distance_m": 0.10605953261652629,
+            "attempted": false,
+            "stop_confirmed": false,
+            "episode_id": 15,
+            "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+            "error_code": "precision_translation_unavailable",
+            "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+          },
+          "target_3d_base_link": [
+            0.4811,
+            -0.2668,
+            0.1622
+          ],
+          "planned_ee_xyz": [
+            0.4311,
+            -0.2668,
+            0.1452
+          ],
+          "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+        }
+      }
+    },
+    {
+      "wall": 69015.536030888,
+      "stage": "llm",
+      "detail": {
+        "request_id": "b3063a03a47745a3b94cbf7cf00b45f5",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 7,
+        "started_at": 69015.535936449,
+        "deadline": 69035.535936449,
+        "status": "pending",
+        "event": "http_request_started"
+      }
+    },
+    {
+      "wall": 69019.115967892,
+      "stage": "llm",
+      "detail": {
+        "request_id": "b3063a03a47745a3b94cbf7cf00b45f5",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 7,
+        "started_at": 69015.535936449,
+        "deadline": 69035.535936449,
+        "status": "completed",
+        "wait_elapsed_sec": 3.579939,
+        "attempts_observed": 1,
+        "event": "http_request_finished"
+      }
+    },
+    {
+      "wall": 69019.116043203,
+      "stage": "llm",
+      "detail": {
+        "turn": 7,
+        "latency_s": 3.58,
+        "assistant_text": "The target object \"medicinebox\" is currently out of reach for the right arm. It seems to be positioned too far forward on the table. Please adjust the object's position closer to the robot or reposition the robot itself to allow for successful grasping."
+      }
+    },
+    {
+      "wall": 69019.116131463,
+      "stage": "llm",
+      "detail": {
+        "request_id": "ef3f898abcce4c44af5fc073ece8bb06",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 8,
+        "started_at": 69019.116062341,
+        "deadline": 69039.116062341,
+        "status": "pending",
+        "event": "http_request_started"
+      }
+    },
+    {
+      "wall": 69023.242833026,
+      "stage": "llm",
+      "detail": {
+        "request_id": "ef3f898abcce4c44af5fc073ece8bb06",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 8,
+        "started_at": 69019.116062341,
+        "deadline": 69039.116062341,
+        "status": "completed",
+        "wait_elapsed_sec": 4.126574,
+        "attempts_observed": 1,
+        "event": "http_request_finished"
+      }
+    },
+    {
+      "wall": 69023.253957206,
+      "stage": "llm",
+      "detail": {
+        "turn": 8,
+        "api_latency_s": 4.127,
+        "tool": "look",
+        "args": {},
+        "result": {
+          "success": true,
+          "image_width": 640,
+          "image_height": 360,
+          "grid_step_px": 80,
+          "target": "medicinebox",
+          "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+          "arm_state": "folded",
+          "right_ee_xyz_base_link": [
+            0.0602,
+            -0.2199,
+            0.1596
+          ],
+          "gripper_openings": {
+            "left": 0,
+            "right": 0
+          },
+          "right_gripper_holding": false,
+          "right_gripper_fault": false
+        }
+      }
+    },
+    {
+      "wall": 69023.2541433,
+      "stage": "llm",
+      "detail": {
+        "request_id": "7f3bb0f9869941fcb56acd6136089c90",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 9,
+        "started_at": 69023.254055542,
+        "deadline": 69043.254055542,
+        "status": "pending",
+        "event": "http_request_started"
+      }
+    },
+    {
+      "wall": 69026.88284003,
+      "stage": "llm",
+      "detail": {
+        "request_id": "7f3bb0f9869941fcb56acd6136089c90",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 9,
+        "started_at": 69023.254055542,
+        "deadline": 69043.254055542,
+        "status": "completed",
+        "wait_elapsed_sec": 3.628672,
+        "attempts_observed": 1,
+        "event": "http_request_finished"
+      }
+    },
+    {
+      "wall": 69026.8867997,
+      "stage": "llm",
+      "detail": {
+        "turn": 9,
+        "api_latency_s": 3.629,
+        "tool": "grasp",
+        "args": {
+          "u": 480,
+          "v": 160,
+          "bbox": [
+            440,
+            120,
+            520,
+            200
+          ],
+          "x_offset_m": 0.05
+        },
+        "result": {
+          "success": false,
+          "moved_forward": false,
+          "adjustment": {
+            "direction": "forward",
+            "trigger": {
+              "branch": "far_reach",
+              "uv": [
+                480,
+                160
+              ],
+              "raw_grasp_x": 0.4310594956513007,
+              "planned_ee_xyz": [
+                0.4310594956513007,
+                -0.2668395091443778,
+                0.14523001108115546
+              ]
+            },
+            "requested_distance_m": 0.10605949565130074,
+            "attempted": false,
+            "stop_confirmed": false,
+            "episode_id": 15,
+            "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+            "error_code": "precision_translation_unavailable",
+            "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+          },
+          "target_3d_base_link": [
+            0.4811,
+            -0.2668,
+            0.1622
+          ],
+          "planned_ee_xyz": [
+            0.4311,
+            -0.2668,
+            0.1452
+          ],
+          "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+        }
+      }
+    },
+    {
+      "wall": 69026.886958125,
+      "stage": "llm",
+      "detail": {
+        "request_id": "30f0ebc950464980b915093ca75abeae",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 10,
+        "started_at": 69026.886888148,
+        "deadline": 69046.886888148,
+        "status": "pending",
+        "event": "http_request_started"
+      }
+    },
+    {
+      "wall": 69030.222303849,
+      "stage": "llm",
+      "detail": {
+        "request_id": "30f0ebc950464980b915093ca75abeae",
+        "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+        "episode_token": [
+          "8a495533b13f4e4781a69ef0bc9c8ad9",
+          15,
+          15
+        ],
+        "turn": 10,
+        "started_at": 69026.886888148,
+        "deadline": 69046.886888148,
+        "status": "completed",
+        "wait_elapsed_sec": 3.335328,
+        "attempts_observed": 1,
+        "event": "http_request_finished"
+      }
+    },
+    {
+      "wall": 69030.222333588,
+      "stage": "llm",
+      "detail": {
+        "turn": 10,
+        "latency_s": 3.335,
+        "assistant_text": "The target \"medicinebox\" remains out of reach. Please adjust its position closer to the robot or reposition the robot itself to enable successful grasping."
+      }
+    },
+    {
+      "wall": 69030.223104775,
+      "stage": "llm",
+      "detail": {
+        "success": false,
+        "backend": "openai",
+        "model": "gpt-4o",
+        "turns": 10,
+        "elapsed_sec": 31.681,
+        "error": "OpenAI grasp did not establish physical hold within 10 turns",
+        "error_code": "tool_or_agent_error",
+        "usage": {
+          "prompt_tokens": 31079,
+          "completion_tokens": 254,
+          "total_tokens": 31333
+        },
+        "usage_complete": false,
+        "trace": [
+          {
+            "turn": 1,
+            "api_latency_s": 1.747,
+            "tool": "look",
+            "args": {},
+            "result": {
+              "success": true,
+              "image_width": 640,
+              "image_height": 360,
+              "grid_step_px": 80,
+              "target": "medicinebox",
+              "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+              "arm_state": "folded",
+              "right_ee_xyz_base_link": [
+                0.0602,
+                -0.2199,
+                0.1595
+              ],
+              "gripper_openings": {
+                "left": 0,
+                "right": 0
+              },
+              "right_gripper_holding": false,
+              "right_gripper_fault": false
+            }
+          },
+          {
+            "turn": 2,
+            "api_latency_s": 2.826,
+            "tool": "grasp",
+            "args": {
+              "u": 480,
+              "v": 160,
+              "bbox": [
+                440,
+                120,
+                520,
+                200
+              ]
+            },
+            "result": {
+              "success": false,
+              "moved_forward": false,
+              "adjustment": {
+                "direction": "forward",
+                "trigger": {
+                  "branch": "far_reach",
+                  "uv": [
+                    480,
+                    160
+                  ],
+                  "raw_grasp_x": 0.3810594734961089,
+                  "planned_ee_xyz": [
+                    0.3810594734961089,
+                    -0.2668394192205087,
+                    0.14523001108115546
+                  ]
+                },
+                "requested_distance_m": 0.05605947349610896,
+                "attempted": false,
+                "stop_confirmed": false,
+                "episode_id": 15,
+                "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+                "error_code": "precision_translation_unavailable",
+                "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+              },
+              "target_3d_base_link": [
+                0.4811,
+                -0.2668,
+                0.1622
+              ],
+              "planned_ee_xyz": [
+                0.3811,
+                -0.2668,
+                0.1452
+              ],
+              "error": "Target too far for right-arm reach (grasp_x=0.381 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+            }
+          },
+          {
+            "turn": 3,
+            "api_latency_s": 2.782,
+            "tool": "look",
+            "args": {},
+            "result": {
+              "success": true,
+              "image_width": 640,
+              "image_height": 360,
+              "grid_step_px": 80,
+              "target": "medicinebox",
+              "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+              "arm_state": "folded",
+              "right_ee_xyz_base_link": [
+                0.0602,
+                -0.2199,
+                0.1596
+              ],
+              "gripper_openings": {
+                "left": 0,
+                "right": 0
+              },
+              "right_gripper_holding": false,
+              "right_gripper_fault": false
+            }
+          },
+          {
+            "turn": 4,
+            "api_latency_s": 3.344,
+            "tool": "grasp",
+            "args": {
+              "u": 480,
+              "v": 160,
+              "bbox": [
+                440,
+                120,
+                520,
+                200
+              ],
+              "x_offset_m": 0.05
+            },
+            "result": {
+              "success": false,
+              "moved_forward": false,
+              "adjustment": {
+                "direction": "forward",
+                "trigger": {
+                  "branch": "far_reach",
+                  "uv": [
+                    480,
+                    160
+                  ],
+                  "raw_grasp_x": 0.43105944509504407,
+                  "planned_ee_xyz": [
+                    0.43105944509504407,
+                    -0.2668390771025881,
+                    0.14523001108115546
+                  ]
+                },
+                "requested_distance_m": 0.10605944509504411,
+                "attempted": false,
+                "stop_confirmed": false,
+                "episode_id": 15,
+                "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+                "error_code": "precision_translation_unavailable",
+                "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+              },
+              "target_3d_base_link": [
+                0.4811,
+                -0.2668,
+                0.1622
+              ],
+              "planned_ee_xyz": [
+                0.4311,
+                -0.2668,
+                0.1452
+              ],
+              "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+            }
+          },
+          {
+            "turn": 5,
+            "api_latency_s": 2.948,
+            "tool": "look",
+            "args": {},
+            "result": {
+              "success": true,
+              "image_width": 640,
+              "image_height": 360,
+              "grid_step_px": 80,
+              "target": "medicinebox",
+              "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+              "arm_state": "folded",
+              "right_ee_xyz_base_link": [
+                0.0602,
+                -0.2199,
+                0.1596
+              ],
+              "gripper_openings": {
+                "left": 0,
+                "right": 0
+              },
+              "right_gripper_holding": false,
+              "right_gripper_fault": false
+            }
+          },
+          {
+            "turn": 6,
+            "api_latency_s": 3.31,
+            "tool": "grasp",
+            "args": {
+              "u": 480,
+              "v": 160,
+              "bbox": [
+                440,
+                120,
+                520,
+                200
+              ],
+              "x_offset_m": 0.05
+            },
+            "result": {
+              "success": false,
+              "moved_forward": false,
+              "adjustment": {
+                "direction": "forward",
+                "trigger": {
+                  "branch": "far_reach",
+                  "uv": [
+                    480,
+                    160
+                  ],
+                  "raw_grasp_x": 0.43105953261652624,
+                  "planned_ee_xyz": [
+                    0.43105953261652624,
+                    -0.2668391350170131,
+                    0.14523001108115546
+                  ]
+                },
+                "requested_distance_m": 0.10605953261652629,
+                "attempted": false,
+                "stop_confirmed": false,
+                "episode_id": 15,
+                "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+                "error_code": "precision_translation_unavailable",
+                "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+              },
+              "target_3d_base_link": [
+                0.4811,
+                -0.2668,
+                0.1622
+              ],
+              "planned_ee_xyz": [
+                0.4311,
+                -0.2668,
+                0.1452
+              ],
+              "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+            }
+          },
+          {
+            "turn": 8,
+            "api_latency_s": 4.127,
+            "tool": "look",
+            "args": {},
+            "result": {
+              "success": true,
+              "image_width": 640,
+              "image_height": 360,
+              "grid_step_px": 80,
+              "target": "medicinebox",
+              "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+              "arm_state": "folded",
+              "right_ee_xyz_base_link": [
+                0.0602,
+                -0.2199,
+                0.1596
+              ],
+              "gripper_openings": {
+                "left": 0,
+                "right": 0
+              },
+              "right_gripper_holding": false,
+              "right_gripper_fault": false
+            }
+          },
+          {
+            "turn": 9,
+            "api_latency_s": 3.629,
+            "tool": "grasp",
+            "args": {
+              "u": 480,
+              "v": 160,
+              "bbox": [
+                440,
+                120,
+                520,
+                200
+              ],
+              "x_offset_m": 0.05
+            },
+            "result": {
+              "success": false,
+              "moved_forward": false,
+              "adjustment": {
+                "direction": "forward",
+                "trigger": {
+                  "branch": "far_reach",
+                  "uv": [
+                    480,
+                    160
+                  ],
+                  "raw_grasp_x": 0.4310594956513007,
+                  "planned_ee_xyz": [
+                    0.4310594956513007,
+                    -0.2668395091443778,
+                    0.14523001108115546
+                  ]
+                },
+                "requested_distance_m": 0.10605949565130074,
+                "attempted": false,
+                "stop_confirmed": false,
+                "episode_id": 15,
+                "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+                "error_code": "precision_translation_unavailable",
+                "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+              },
+              "target_3d_base_link": [
+                0.4811,
+                -0.2668,
+                0.1622
+              ],
+              "planned_ee_xyz": [
+                0.4311,
+                -0.2668,
+                0.1452
+              ],
+              "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+            }
+          }
+        ],
+        "requests": [
+          {
+            "request_id": "1933a77ee4da4292bc2c7fe0ffd346cc",
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "turn": 1,
+            "started_at": 68998.541818159,
+            "deadline": 69018.541818159,
+            "status": "completed",
+            "wait_elapsed_sec": 1.747114,
+            "attempts_observed": 1
+          },
+          {
+            "request_id": "da2f77c4c07542159dbcfcc80d14c870",
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "turn": 2,
+            "started_at": 69000.29658379,
+            "deadline": 69020.29658379,
+            "status": "completed",
+            "wait_elapsed_sec": 2.825465,
+            "attempts_observed": 1
+          },
+          {
+            "request_id": "0261e7103f09419b86f0314a2ef0c5af",
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "turn": 3,
+            "started_at": 69003.126683257,
+            "deadline": 69023.126683257,
+            "status": "completed",
+            "wait_elapsed_sec": 2.782209,
+            "attempts_observed": 1
+          },
+          {
+            "request_id": "a6cf0dfd07274730a1be186d07d0d917",
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "turn": 4,
+            "started_at": 69005.918470222,
+            "deadline": 69025.918470222,
+            "status": "completed",
+            "wait_elapsed_sec": 3.343719,
+            "attempts_observed": 1
+          },
+          {
+            "request_id": "868745b68f9c4c5883ec006dd767ce6f",
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "turn": 5,
+            "started_at": 69009.265751487,
+            "deadline": 69029.265751487,
+            "status": "completed",
+            "wait_elapsed_sec": 2.948393,
+            "attempts_observed": 1
+          },
+          {
+            "request_id": "0d518155be514a2b9afced6217e6ccc6",
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "turn": 6,
+            "started_at": 69012.223174195,
+            "deadline": 69032.223174195,
+            "status": "completed",
+            "wait_elapsed_sec": 3.309962,
+            "attempts_observed": 1
+          },
+          {
+            "request_id": "b3063a03a47745a3b94cbf7cf00b45f5",
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "turn": 7,
+            "started_at": 69015.535936449,
+            "deadline": 69035.535936449,
+            "status": "completed",
+            "wait_elapsed_sec": 3.579939,
+            "attempts_observed": 1
+          },
+          {
+            "request_id": "ef3f898abcce4c44af5fc073ece8bb06",
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "turn": 8,
+            "started_at": 69019.116062341,
+            "deadline": 69039.116062341,
+            "status": "completed",
+            "wait_elapsed_sec": 4.126574,
+            "attempts_observed": 1
+          },
+          {
+            "request_id": "7f3bb0f9869941fcb56acd6136089c90",
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "turn": 9,
+            "started_at": 69023.254055542,
+            "deadline": 69043.254055542,
+            "status": "completed",
+            "wait_elapsed_sec": 3.628672,
+            "attempts_observed": 1
+          },
+          {
+            "request_id": "30f0ebc950464980b915093ca75abeae",
+            "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+            "episode_token": [
+              "8a495533b13f4e4781a69ef0bc9c8ad9",
+              15,
+              15
+            ],
+            "turn": 10,
+            "started_at": 69026.886888148,
+            "deadline": 69046.886888148,
+            "status": "completed",
+            "wait_elapsed_sec": 3.335328,
+            "attempts_observed": 1
+          }
+        ],
+        "pending_tool": null,
+        "event": "grasp_failed"
+      }
+    }
+  ],
+  "failure_snapshot": {
+    "wall": 69030.223128545,
+    "phase": "picking",
+    "stop_requested": false,
+    "stop_reason": null,
+    "pause_requested": false,
+    "task_episode": [
+      "8a495533b13f4e4781a69ef0bc9c8ad9",
+      15
+    ],
+    "topic_receipt_age_sec": {
+      "competition": 0.11279674200341105,
+      "control": 0.05586952599696815,
+      "arm_joints": 0.027985923996311612,
+      "joints": 0.027755627990700305,
+      "hands": 0.003451186988968402,
+      "claw_servo": 0.006444774990086444,
+      "odom": 0.00434022699482739,
+      "rgb": 0.22299784199276473,
+      "depth": 0.20889900499605574
+    },
+    "competition": {
+      "episode_id": 15,
+      "state": "running",
+      "pause_requested": false,
+      "delivery_completed": false
+    },
+    "control": {
+      "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+      "episode_id": 15,
+      "state": "running",
+      "standing": true,
+      "hardware_ready": true,
+      "owner": ""
+    },
+    "hold": {
+      "target_held": false,
+      "target_jaw_contact": false,
+      "delivery_supported": false
+    },
+    "claw": {
+      "enabled": true,
+      "holding": false,
+      "ready": false,
+      "fault": false,
+      "mode": "following"
+    },
+    "arm_source_age_sec": 0.02789891168823244,
+    "carry_feedback_fault": null,
+    "carry_recovery_attempts": 0,
+    "error_type": "OpenAIGraspFailure",
+    "grasp_action": {
+      "success": false,
+      "backend": "openai",
+      "model": "gpt-4o",
+      "turns": 10,
+      "elapsed_sec": 31.681,
+      "error": "OpenAI grasp did not establish physical hold within 10 turns",
+      "error_code": "tool_or_agent_error",
+      "usage": {
+        "prompt_tokens": 31079,
+        "completion_tokens": 254,
+        "total_tokens": 31333
+      },
+      "usage_complete": false,
+      "trace": [
+        {
+          "turn": 1,
+          "api_latency_s": 1.747,
+          "tool": "look",
+          "args": {},
+          "result": {
+            "success": true,
+            "image_width": 640,
+            "image_height": 360,
+            "grid_step_px": 80,
+            "target": "medicinebox",
+            "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+            "arm_state": "folded",
+            "right_ee_xyz_base_link": [
+              0.0602,
+              -0.2199,
+              0.1595
+            ],
+            "gripper_openings": {
+              "left": 0,
+              "right": 0
+            },
+            "right_gripper_holding": false,
+            "right_gripper_fault": false
+          }
+        },
+        {
+          "turn": 2,
+          "api_latency_s": 2.826,
+          "tool": "grasp",
+          "args": {
+            "u": 480,
+            "v": 160,
+            "bbox": [
+              440,
+              120,
+              520,
+              200
+            ]
+          },
+          "result": {
+            "success": false,
+            "moved_forward": false,
+            "adjustment": {
+              "direction": "forward",
+              "trigger": {
+                "branch": "far_reach",
+                "uv": [
+                  480,
+                  160
+                ],
+                "raw_grasp_x": 0.3810594734961089,
+                "planned_ee_xyz": [
+                  0.3810594734961089,
+                  -0.2668394192205087,
+                  0.14523001108115546
+                ]
+              },
+              "requested_distance_m": 0.05605947349610896,
+              "attempted": false,
+              "stop_confirmed": false,
+              "episode_id": 15,
+              "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+              "error_code": "precision_translation_unavailable",
+              "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+            },
+            "target_3d_base_link": [
+              0.4811,
+              -0.2668,
+              0.1622
+            ],
+            "planned_ee_xyz": [
+              0.3811,
+              -0.2668,
+              0.1452
+            ],
+            "error": "Target too far for right-arm reach (grasp_x=0.381 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+          }
+        },
+        {
+          "turn": 3,
+          "api_latency_s": 2.782,
+          "tool": "look",
+          "args": {},
+          "result": {
+            "success": true,
+            "image_width": 640,
+            "image_height": 360,
+            "grid_step_px": 80,
+            "target": "medicinebox",
+            "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+            "arm_state": "folded",
+            "right_ee_xyz_base_link": [
+              0.0602,
+              -0.2199,
+              0.1596
+            ],
+            "gripper_openings": {
+              "left": 0,
+              "right": 0
+            },
+            "right_gripper_holding": false,
+            "right_gripper_fault": false
+          }
+        },
+        {
+          "turn": 4,
+          "api_latency_s": 3.344,
+          "tool": "grasp",
+          "args": {
+            "u": 480,
+            "v": 160,
+            "bbox": [
+              440,
+              120,
+              520,
+              200
+            ],
+            "x_offset_m": 0.05
+          },
+          "result": {
+            "success": false,
+            "moved_forward": false,
+            "adjustment": {
+              "direction": "forward",
+              "trigger": {
+                "branch": "far_reach",
+                "uv": [
+                  480,
+                  160
+                ],
+                "raw_grasp_x": 0.43105944509504407,
+                "planned_ee_xyz": [
+                  0.43105944509504407,
+                  -0.2668390771025881,
+                  0.14523001108115546
+                ]
+              },
+              "requested_distance_m": 0.10605944509504411,
+              "attempted": false,
+              "stop_confirmed": false,
+              "episode_id": 15,
+              "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+              "error_code": "precision_translation_unavailable",
+              "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+            },
+            "target_3d_base_link": [
+              0.4811,
+              -0.2668,
+              0.1622
+            ],
+            "planned_ee_xyz": [
+              0.4311,
+              -0.2668,
+              0.1452
+            ],
+            "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+          }
+        },
+        {
+          "turn": 5,
+          "api_latency_s": 2.948,
+          "tool": "look",
+          "args": {},
+          "result": {
+            "success": true,
+            "image_width": 640,
+            "image_height": 360,
+            "grid_step_px": 80,
+            "target": "medicinebox",
+            "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+            "arm_state": "folded",
+            "right_ee_xyz_base_link": [
+              0.0602,
+              -0.2199,
+              0.1596
+            ],
+            "gripper_openings": {
+              "left": 0,
+              "right": 0
+            },
+            "right_gripper_holding": false,
+            "right_gripper_fault": false
+          }
+        },
+        {
+          "turn": 6,
+          "api_latency_s": 3.31,
+          "tool": "grasp",
+          "args": {
+            "u": 480,
+            "v": 160,
+            "bbox": [
+              440,
+              120,
+              520,
+              200
+            ],
+            "x_offset_m": 0.05
+          },
+          "result": {
+            "success": false,
+            "moved_forward": false,
+            "adjustment": {
+              "direction": "forward",
+              "trigger": {
+                "branch": "far_reach",
+                "uv": [
+                  480,
+                  160
+                ],
+                "raw_grasp_x": 0.43105953261652624,
+                "planned_ee_xyz": [
+                  0.43105953261652624,
+                  -0.2668391350170131,
+                  0.14523001108115546
+                ]
+              },
+              "requested_distance_m": 0.10605953261652629,
+              "attempted": false,
+              "stop_confirmed": false,
+              "episode_id": 15,
+              "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+              "error_code": "precision_translation_unavailable",
+              "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+            },
+            "target_3d_base_link": [
+              0.4811,
+              -0.2668,
+              0.1622
+            ],
+            "planned_ee_xyz": [
+              0.4311,
+              -0.2668,
+              0.1452
+            ],
+            "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+          }
+        },
+        {
+          "turn": 8,
+          "api_latency_s": 4.127,
+          "tool": "look",
+          "args": {},
+          "result": {
+            "success": true,
+            "image_width": 640,
+            "image_height": 360,
+            "grid_step_px": 80,
+            "target": "medicinebox",
+            "target_description": "an upright orange rectangular pill / medicine box (NOT a blue book or teal canister)",
+            "arm_state": "folded",
+            "right_ee_xyz_base_link": [
+              0.0602,
+              -0.2199,
+              0.1596
+            ],
+            "gripper_openings": {
+              "left": 0,
+              "right": 0
+            },
+            "right_gripper_holding": false,
+            "right_gripper_fault": false
+          }
+        },
+        {
+          "turn": 9,
+          "api_latency_s": 3.629,
+          "tool": "grasp",
+          "args": {
+            "u": 480,
+            "v": 160,
+            "bbox": [
+              440,
+              120,
+              520,
+              200
+            ],
+            "x_offset_m": 0.05
+          },
+          "result": {
+            "success": false,
+            "moved_forward": false,
+            "adjustment": {
+              "direction": "forward",
+              "trigger": {
+                "branch": "far_reach",
+                "uv": [
+                  480,
+                  160
+                ],
+                "raw_grasp_x": 0.4310594956513007,
+                "planned_ee_xyz": [
+                  0.4310594956513007,
+                  -0.2668395091443778,
+                  0.14523001108115546
+                ]
+              },
+              "requested_distance_m": 0.10605949565130074,
+              "attempted": false,
+              "stop_confirmed": false,
+              "episode_id": 15,
+              "session_id": "8a495533b13f4e4781a69ef0bc9c8ad9",
+              "error_code": "precision_translation_unavailable",
+              "error": "Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry."
+            },
+            "target_3d_base_link": [
+              0.4811,
+              -0.2668,
+              0.1622
+            ],
+            "planned_ee_xyz": [
+              0.4311,
+              -0.2668,
+              0.1452
+            ],
+            "error": "Target too far for right-arm reach (grasp_x=0.431 > 0.36 m; Automatic forward adjustment is disabled without a validated motion envelope. Re-check the target with look(); do not invent a position offset to hide unreachable geometry.). Re-check the actual target with look(); do not invent an offset to hide unreachable geometry."
+          }
+        }
+      ],
+      "requests": [
+        {
+          "request_id": "1933a77ee4da4292bc2c7fe0ffd346cc",
+          "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+          "episode_token": [
+            "8a495533b13f4e4781a69ef0bc9c8ad9",
+            15,
+            15
+          ],
+          "turn": 1,
+          "started_at": 68998.541818159,
+          "deadline": 69018.541818159,
+          "status": "completed",
+          "wait_elapsed_sec": 1.747114,
+          "attempts_observed": 1
+        },
+        {
+          "request_id": "da2f77c4c07542159dbcfcc80d14c870",
+          "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+          "episode_token": [
+            "8a495533b13f4e4781a69ef0bc9c8ad9",
+            15,
+            15
+          ],
+          "turn": 2,
+          "started_at": 69000.29658379,
+          "deadline": 69020.29658379,
+          "status": "completed",
+          "wait_elapsed_sec": 2.825465,
+          "attempts_observed": 1
+        },
+        {
+          "request_id": "0261e7103f09419b86f0314a2ef0c5af",
+          "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+          "episode_token": [
+            "8a495533b13f4e4781a69ef0bc9c8ad9",
+            15,
+            15
+          ],
+          "turn": 3,
+          "started_at": 69003.126683257,
+          "deadline": 69023.126683257,
+          "status": "completed",
+          "wait_elapsed_sec": 2.782209,
+          "attempts_observed": 1
+        },
+        {
+          "request_id": "a6cf0dfd07274730a1be186d07d0d917",
+          "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+          "episode_token": [
+            "8a495533b13f4e4781a69ef0bc9c8ad9",
+            15,
+            15
+          ],
+          "turn": 4,
+          "started_at": 69005.918470222,
+          "deadline": 69025.918470222,
+          "status": "completed",
+          "wait_elapsed_sec": 3.343719,
+          "attempts_observed": 1
+        },
+        {
+          "request_id": "868745b68f9c4c5883ec006dd767ce6f",
+          "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+          "episode_token": [
+            "8a495533b13f4e4781a69ef0bc9c8ad9",
+            15,
+            15
+          ],
+          "turn": 5,
+          "started_at": 69009.265751487,
+          "deadline": 69029.265751487,
+          "status": "completed",
+          "wait_elapsed_sec": 2.948393,
+          "attempts_observed": 1
+        },
+        {
+          "request_id": "0d518155be514a2b9afced6217e6ccc6",
+          "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+          "episode_token": [
+            "8a495533b13f4e4781a69ef0bc9c8ad9",
+            15,
+            15
+          ],
+          "turn": 6,
+          "started_at": 69012.223174195,
+          "deadline": 69032.223174195,
+          "status": "completed",
+          "wait_elapsed_sec": 3.309962,
+          "attempts_observed": 1
+        },
+        {
+          "request_id": "b3063a03a47745a3b94cbf7cf00b45f5",
+          "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+          "episode_token": [
+            "8a495533b13f4e4781a69ef0bc9c8ad9",
+            15,
+            15
+          ],
+          "turn": 7,
+          "started_at": 69015.535936449,
+          "deadline": 69035.535936449,
+          "status": "completed",
+          "wait_elapsed_sec": 3.579939,
+          "attempts_observed": 1
+        },
+        {
+          "request_id": "ef3f898abcce4c44af5fc073ece8bb06",
+          "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+          "episode_token": [
+            "8a495533b13f4e4781a69ef0bc9c8ad9",
+            15,
+            15
+          ],
+          "turn": 8,
+          "started_at": 69019.116062341,
+          "deadline": 69039.116062341,
+          "status": "completed",
+          "wait_elapsed_sec": 4.126574,
+          "attempts_observed": 1
+        },
+        {
+          "request_id": "7f3bb0f9869941fcb56acd6136089c90",
+          "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+          "episode_token": [
+            "8a495533b13f4e4781a69ef0bc9c8ad9",
+            15,
+            15
+          ],
+          "turn": 9,
+          "started_at": 69023.254055542,
+          "deadline": 69043.254055542,
+          "status": "completed",
+          "wait_elapsed_sec": 3.628672,
+          "attempts_observed": 1
+        },
+        {
+          "request_id": "30f0ebc950464980b915093ca75abeae",
+          "generation": "6b68d209b2f14ce2a4c3edc1e62251af",
+          "episode_token": [
+            "8a495533b13f4e4781a69ef0bc9c8ad9",
+            15,
+            15
+          ],
+          "turn": 10,
+          "started_at": 69026.886888148,
+          "deadline": 69046.886888148,
+          "status": "completed",
+          "wait_elapsed_sec": 3.335328,
+          "attempts_observed": 1
+        }
+      ],
+      "pending_tool": null
+    }
+  },
+  "carry_feedback_events": [],
+  "release_observation": null
+}

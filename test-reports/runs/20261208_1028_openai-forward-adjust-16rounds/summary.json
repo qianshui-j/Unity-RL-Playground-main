@@ -1,0 +1,107 @@
+{
+  "schema_version": 1,
+  "batch": "20261208_1028_openai-forward-adjust-16rounds",
+  "source_commit": "b53b9fe",
+  "grasp_backend": "openai",
+  "model": "gpt-4o",
+  "tabletop_distractors_enabled_all_rounds": true,
+  "test_window_local": {
+    "start": "2026-12-08T10:33:50+08:00",
+    "end": "2026-12-08T11:30:16+08:00"
+  },
+  "random_seeds": [
+    801,
+    6965
+  ],
+  "total_rounds": 16,
+  "passed_rounds": 11,
+  "pass_rate_pct": 68.75,
+  "by_seed": {
+    "87": {
+      "total": 8,
+      "passed": 6,
+      "pass_rate_pct": 75.0
+    },
+    "801": {
+      "total": 4,
+      "passed": 3,
+      "pass_rate_pct": 75.0
+    },
+    "6965": {
+      "total": 4,
+      "passed": 2,
+      "pass_rate_pct": 50.0
+    }
+  },
+  "by_target": {
+    "cup": {
+      "total": 4,
+      "passed": 3,
+      "pass_rate_pct": 75.0
+    },
+    "medicinebottle": {
+      "total": 4,
+      "passed": 2,
+      "pass_rate_pct": 50.0
+    },
+    "medicinebox": {
+      "total": 4,
+      "passed": 3,
+      "pass_rate_pct": 75.0
+    },
+    "milk": {
+      "total": 4,
+      "passed": 3,
+      "pass_rate_pct": 75.0
+    }
+  },
+  "navigation_collision_total": 0.0,
+  "gripper_environment_contact_total": 0,
+  "mean_elapsed_sec_all": 208.61,
+  "max_elapsed_sec_all": 300.03,
+  "mean_elapsed_sec_passed": 180.49,
+  "max_elapsed_sec_passed": 239.47,
+  "measured_grasp_rounds": 13,
+  "mean_grasp_sec_measured": 16.85,
+  "max_grasp_sec_measured": 26.68,
+  "measured_token_rounds": 13,
+  "total_tokens_measured": 68465.0,
+  "mean_tokens_measured": 5266.5,
+  "missing_usage_rounds": [
+    6,
+    10,
+    15
+  ],
+  "detector_log_bytes": 48,
+  "detector_inference_calls_logged": 0,
+  "moved_forward_true_rounds": [],
+  "forward_adjust_failed": {
+    "round": 15,
+    "seed": 6965,
+    "target": "medicinebox",
+    "navigation_request_id": 697273,
+    "requested_distance_m": 0.04,
+    "observed_displacement_m": 0.0904,
+    "navigation_limit_m": 0.08,
+    "error": "Grasp adjustment exceeded its motion limit: 0.090 m.",
+    "tool_result_recorded": false,
+    "pre_grasp_x_m": null,
+    "ik_best_error_m": null,
+    "forward_projection_m": 0.0347,
+    "lateral_projection_m": 0.0834
+  },
+  "beyond_reach_error_rounds": [
+    3,
+    10
+  ],
+  "ik_failed_error_rounds": [],
+  "exact_target_is_too_far_runtime_messages": 0,
+  "failed_rounds": [
+    5,
+    6,
+    10,
+    14,
+    15
+  ],
+  "final_ready_episode_id": 17
+}

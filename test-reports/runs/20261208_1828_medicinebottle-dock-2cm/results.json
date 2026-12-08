@@ -1,0 +1,333 @@
+[
+  {
+    "round": 1,
+    "target": "medicinebottle",
+    "target_index": 1,
+    "episode": 1,
+    "seed": 6965,
+    "grasp_backend": "openai",
+    "openai_model": "gpt-4o",
+    "llm_turns": null,
+    "llm_grasp_sec": null,
+    "llm_total_tokens": null,
+    "tabletop_distractors_enabled": true,
+    "distractor_count": 6,
+    "target_position_unity": [
+      2.372945,
+      0.7229,
+      0.6723868
+    ],
+    "obstacle_layout_valid": true,
+    "passed": false,
+    "elapsed_sec": 300.0138,
+    "wall_seconds": 301.683,
+    "unity_state": "failed",
+    "unity_delivery_completed": false,
+    "ros_passed": false,
+    "full_task_evaluated": true,
+    "collision_count": 0,
+    "report_path": "/home/ubuntu-22/x02-sim/validation/20261208_1828_medicinebottle-dock-2cm/20261208_183041_170888_medicinebottle/result.json",
+    "error": "OpenAI grasp did not establish physical hold within 10 turns",
+    "detail": "running",
+    "return_stop_comparison": {
+      "round": 1,
+      "episode_id": 1,
+      "full_delivery_passed": false,
+      "navigation_stop_confirmed": false,
+      "error": "OpenAI grasp did not establish physical hold within 10 turns",
+      "raw_run": "20261208_183041_170888_medicinebottle",
+      "target": "medicinebottle",
+      "seed": 6965,
+      "grasp_backend": "openai",
+      "target_model": null,
+      "tabletop_distractors_enabled": true,
+      "tabletop_distractor_count": 6,
+      "configured_return_goal_map_m_rad": [
+        0.42,
+        2.05,
+        0.0
+      ],
+      "phases": [
+        "preparing",
+        "navigating",
+        "arrived",
+        "picking",
+        "failed"
+      ],
+      "grasp_adjust_requests": [],
+      "navigation_collision_count": 0,
+      "gripper_environment_contact_count": 0,
+      "delivery_supported_at_task_end": false,
+      "return_requests": []
+    }
+  },
+  {
+    "round": 2,
+    "target": "medicinebottle",
+    "target_index": 1,
+    "episode": 2,
+    "seed": 6965,
+    "grasp_backend": "openai",
+    "openai_model": "gpt-4o",
+    "llm_turns": 3,
+    "llm_grasp_sec": 16.401,
+    "llm_total_tokens": 4321,
+    "tabletop_distractors_enabled": true,
+    "distractor_count": 6,
+    "target_position_unity": [
+      2.372945,
+      0.7229,
+      0.6723868
+    ],
+    "obstacle_layout_valid": true,
+    "passed": false,
+    "elapsed_sec": 153.2887,
+    "wall_seconds": 155.914,
+    "unity_state": "failed",
+    "unity_delivery_completed": false,
+    "ros_passed": false,
+    "full_task_evaluated": true,
+    "collision_count": 0,
+    "report_path": "/home/ubuntu-22/x02-sim/validation/20261208_1828_medicinebottle-dock-2cm/20261208_183544_736450_medicinebottle/result.json",
+    "error": "仿真裁判失败：target dropped: MedicineBottle ；command stream canceled",
+    "detail": "target dropped: MedicineBottle ",
+    "return_stop_comparison": {
+      "round": 2,
+      "episode_id": 2,
+      "full_delivery_passed": false,
+      "navigation_stop_confirmed": true,
+      "error": "仿真裁判失败：target dropped: MedicineBottle ；command stream canceled",
+      "raw_run": "20261208_183544_736450_medicinebottle",
+      "target": "medicinebottle",
+      "seed": 6965,
+      "grasp_backend": "openai",
+      "target_model": "gpt-4o",
+      "tabletop_distractors_enabled": true,
+      "tabletop_distractor_count": 6,
+      "configured_return_goal_map_m_rad": [
+        0.42,
+        2.05,
+        0.0
+      ],
+      "phases": [
+        "preparing",
+        "navigating",
+        "arrived",
+        "picking",
+        "returning",
+        "releasing",
+        "failed"
+      ],
+      "grasp_adjust_requests": [],
+      "navigation_collision_count": 0,
+      "gripper_environment_contact_count": 0,
+      "delivery_supported_at_task_end": false,
+      "return_requests": [
+        {
+          "request_id": 725834,
+          "last_status": {
+            "request_id": 725834,
+            "state": 3,
+            "detail": "Requested pose reached while walking; single physical stop confirmed."
+          }
+        }
+      ],
+      "return_request_id": 725834,
+      "observed_return_goal_map_m_rad": [
+        0.42,
+        2.05,
+        0.0
+      ],
+      "navigation_terminal_status": {
+        "request_id": 725834,
+        "state": 3,
+        "detail": "Requested pose reached while walking; single physical stop confirmed."
+      },
+      "first_stop_command": {
+        "wall_s": 77641.051618841,
+        "pose_map_m_rad": [
+          0.3928211626312428,
+          2.07705688355369,
+          -0.0072808796393661925
+        ],
+        "published_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "standing": false,
+        "gait_amplitude": 40.0,
+        "root_speed_mps": 0.190334290266037,
+        "episode_id": 2
+      },
+      "physical_stop": {
+        "wall_s": 77644.440469758,
+        "pose_map_m_rad": [
+          0.38911539314230276,
+          2.106423139598156,
+          0.006612065825889305
+        ],
+        "published_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "standing": true,
+        "gait_amplitude": 0.0,
+        "root_speed_mps": 0.00026088597951456904,
+        "episode_id": 2
+      },
+      "back_offset_from_requested_goal_cm": 3.0885,
+      "back_offset_from_original_goal_cm": 1.0885,
+      "left_offset_from_goal_cm": 5.6423,
+      "first_release": {
+        "target_aabb_center_map_m": [
+          0.8121556043624878,
+          1.7452207803726196,
+          0.9280182123184204
+        ],
+        "target_pose_sample_delta_s": 0.0005,
+        "target_aabb_center_from_near_tray_edge_cm": 2.3356,
+        "target_tilt_deg": 14.4,
+        "delivery_supported_when_first_opened": false,
+        "delivery_supported_samples_after_open": 31
+      },
+      "advance_vs_historical_stop_cm": 2.9838
+    }
+  },
+  {
+    "round": 3,
+    "target": "medicinebottle",
+    "target_index": 1,
+    "episode": 3,
+    "seed": 6965,
+    "grasp_backend": "openai",
+    "openai_model": "gpt-4o",
+    "llm_turns": 3,
+    "llm_grasp_sec": 14.837,
+    "llm_total_tokens": 4226,
+    "tabletop_distractors_enabled": true,
+    "distractor_count": 6,
+    "target_position_unity": [
+      2.372945,
+      0.7229,
+      0.6723868
+    ],
+    "obstacle_layout_valid": true,
+    "passed": true,
+    "elapsed_sec": 160.439911,
+    "wall_seconds": 162.056,
+    "unity_state": "stopped",
+    "unity_delivery_completed": true,
+    "ros_passed": true,
+    "full_task_evaluated": true,
+    "collision_count": 0,
+    "report_path": "/home/ubuntu-22/x02-sim/validation/20261208_1828_medicinebottle-dock-2cm/20261208_183825_045192_medicinebottle/result.json",
+    "error": null,
+    "detail": "delivery complete",
+    "return_stop_comparison": {
+      "round": 3,
+      "episode_id": 3,
+      "full_delivery_passed": true,
+      "navigation_stop_confirmed": true,
+      "error": null,
+      "raw_run": "20261208_183825_045192_medicinebottle",
+      "target": "medicinebottle",
+      "seed": 6965,
+      "grasp_backend": "openai",
+      "target_model": "gpt-4o",
+      "tabletop_distractors_enabled": true,
+      "tabletop_distractor_count": 6,
+      "configured_return_goal_map_m_rad": [
+        0.42,
+        2.05,
+        0.0
+      ],
+      "phases": [
+        "preparing",
+        "navigating",
+        "arrived",
+        "picking",
+        "returning",
+        "releasing",
+        "judging",
+        "finished"
+      ],
+      "grasp_adjust_requests": [],
+      "navigation_collision_count": 0,
+      "gripper_environment_contact_count": 0,
+      "delivery_supported_at_task_end": true,
+      "return_requests": [
+        {
+          "request_id": 725838,
+          "last_status": {
+            "request_id": 725838,
+            "state": 3,
+            "detail": "Requested pose reached while walking; single physical stop confirmed."
+          }
+        }
+      ],
+      "return_request_id": 725838,
+      "observed_return_goal_map_m_rad": [
+        0.42,
+        2.05,
+        0.0
+      ],
+      "navigation_terminal_status": {
+        "request_id": 725838,
+        "state": 3,
+        "detail": "Requested pose reached while walking; single physical stop confirmed."
+      },
+      "first_stop_command": {
+        "wall_s": 77803.052608395,
+        "pose_map_m_rad": [
+          0.374552011433203,
+          2.068840264797201,
+          -0.00033404737919774354
+        ],
+        "published_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "standing": false,
+        "gait_amplitude": 40.0,
+        "root_speed_mps": 0.2217416614294052,
+        "episode_id": 3
+      },
+      "physical_stop": {
+        "wall_s": 77806.433511397,
+        "pose_map_m_rad": [
+          0.37223219869509716,
+          2.106860160846289,
+          0.014725507060104014
+        ],
+        "published_velocity": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "standing": true,
+        "gait_amplitude": 0.0,
+        "root_speed_mps": 0.0011770762503147125,
+        "episode_id": 3
+      },
+      "back_offset_from_requested_goal_cm": 4.7768,
+      "back_offset_from_original_goal_cm": 2.7768,
+      "left_offset_from_goal_cm": 5.686,
+      "first_release": {
+        "target_aabb_center_map_m": [
+          0.8107411861419678,
+          1.7493451833724976,
+          0.9225624799728394
+        ],
+        "target_pose_sample_delta_s": 0.0002,
+        "target_aabb_center_from_near_tray_edge_cm": 2.1941,
+        "target_tilt_deg": 13.7,
+        "delivery_supported_when_first_opened": false,
+        "delivery_supported_samples_after_open": 52
+      },
+      "advance_vs_historical_stop_cm": 1.2955
+    }
+  }
+]

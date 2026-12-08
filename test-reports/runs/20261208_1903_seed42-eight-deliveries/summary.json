@@ -1,0 +1,65 @@
+{
+  "batch": "20261208_1903_seed42-eight-deliveries",
+  "seed": 42,
+  "tabletop_distractors_enabled": true,
+  "grasp_backend": "openai",
+  "model": "gpt-4o",
+  "return_goals_map_m_rad": {
+    "milk": [
+      0.4,
+      2.05,
+      0
+    ],
+    "medicinebottle": [
+      0.42,
+      2.05,
+      0
+    ],
+    "medicinebox": [
+      0.4,
+      2.05,
+      0
+    ],
+    "cup": [
+      0.37,
+      2.05,
+      0
+    ]
+  },
+  "total_rounds": 8,
+  "passed_rounds": 8,
+  "pass_rate": 100,
+  "by_target": {
+    "milk": {
+      "total": 2,
+      "passed": 2,
+      "physical_stops": 2,
+      "mean_back_from_requested_goal_cm": 4.8088,
+      "mean_left_from_requested_goal_cm": 3.741
+    },
+    "medicinebottle": {
+      "total": 2,
+      "passed": 2,
+      "physical_stops": 2,
+      "mean_back_from_requested_goal_cm": 3.3636,
+      "mean_left_from_requested_goal_cm": 4.1707
+    },
+    "medicinebox": {
+      "total": 2,
+      "passed": 2,
+      "physical_stops": 2,
+      "mean_back_from_requested_goal_cm": 4.9239,
+      "mean_left_from_requested_goal_cm": 4.632
+    },
+    "cup": {
+      "total": 2,
+      "passed": 2,
+      "physical_stops": 2,
+      "mean_back_from_requested_goal_cm": 3.0225,
+      "mean_left_from_requested_goal_cm": 3.0709
+    }
+  },
+  "physical_stops": 8,
+  "navigation_collisions": 0,
+  "gripper_environment_contacts": 0
+}

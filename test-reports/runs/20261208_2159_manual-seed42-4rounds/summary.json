@@ -1,0 +1,155 @@
+{
+  "batch": "20261208_2159_manual-seed42-4rounds",
+  "source_raw_dir": "/home/ubuntu-22/x02-sim/validation/delivery_20261208_215941_588781",
+  "date_cst": "2026-12-08 21:59-22:14",
+  "seed": 42,
+  "grasp_backend": "openai",
+  "model": "gpt-4o",
+  "total_rounds": 4,
+  "passed_rounds": 3,
+  "pass_rate": 0.75,
+  "navigation_collisions": 0,
+  "gripper_environment_contacts": 0,
+  "player_binary_finding": {
+    "detected_build": "pre-stop-fix 2026-12-04 20:01 Player (removed)",
+    "tabletop_distractors_fields_present": false,
+    "initial_ready_seed": 1,
+    "rounds_with_gait_rebound": 4,
+    "stops_with_gait_rebound": 8,
+    "total_main_stops": 8
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "target": "milk",
+      "passed": true,
+      "elapsed_sec": 177.382,
+      "delivery_distance_cm": 2.7,
+      "target_tilt_deg": 0.0,
+      "return_docking": {
+        "goal_xy_yaw_deg": [
+          0.4,
+          2.05,
+          0.0
+        ],
+        "capture_xy_yaw_deg": [
+          0.3552,
+          2.0566,
+          1.82
+        ],
+        "settled_xy_yaw_deg": [
+          0.4178,
+          2.0784,
+          0.17
+        ],
+        "back_cm": -1.78,
+        "left_cm": 2.84,
+        "radial_cm": 3.35,
+        "yaw_err_deg": 0.17,
+        "rebound_min_ga": 0.0,
+        "rebound_peak_ga": 38.0
+      },
+      "table_stop_rebound_peak_ga": 36.58,
+      "failure_detail": null
+    },
+    {
+      "round": 2,
+      "target": "medicinebottle",
+      "passed": false,
+      "elapsed_sec": 159.62,
+      "delivery_distance_cm": 24.2,
+      "target_tilt_deg": 12.7,
+      "return_docking": {
+        "goal_xy_yaw_deg": [
+          0.42,
+          2.05,
+          0.0
+        ],
+        "capture_xy_yaw_deg": [
+          0.3776,
+          2.0656,
+          2.49
+        ],
+        "settled_xy_yaw_deg": [
+          0.4101,
+          2.0944,
+          -18.36
+        ],
+        "back_cm": 0.99,
+        "left_cm": 4.44,
+        "radial_cm": 4.55,
+        "yaw_err_deg": -18.36,
+        "rebound_min_ga": 0.0,
+        "rebound_peak_ga": 36.58
+      },
+      "table_stop_rebound_peak_ga": 19.17,
+      "failure_detail": "Bounded arrival heading recovery exceeded its time, drift or rotation budget."
+    },
+    {
+      "round": 3,
+      "target": "cup",
+      "passed": true,
+      "elapsed_sec": 167.667,
+      "delivery_distance_cm": 5.6,
+      "target_tilt_deg": 0.3,
+      "return_docking": {
+        "goal_xy_yaw_deg": [
+          0.37,
+          2.05,
+          0.0
+        ],
+        "capture_xy_yaw_deg": [
+          0.3215,
+          2.0607,
+          1.75
+        ],
+        "settled_xy_yaw_deg": [
+          0.3214,
+          2.0721,
+          4.66
+        ],
+        "back_cm": 4.86,
+        "left_cm": 2.21,
+        "radial_cm": 5.34,
+        "yaw_err_deg": 4.66,
+        "rebound_min_ga": 0.0,
+        "rebound_peak_ga": 23.25
+      },
+      "table_stop_rebound_peak_ga": 23.75,
+      "failure_detail": null
+    },
+    {
+      "round": 4,
+      "target": "medicinebox",
+      "passed": true,
+      "elapsed_sec": 247.193,
+      "delivery_distance_cm": 6.1,
+      "target_tilt_deg": 8.4,
+      "return_docking": {
+        "goal_xy_yaw_deg": [
+          0.4,
+          2.05,
+          0.0
+        ],
+        "capture_xy_yaw_deg": [
+          0.3509,
+          2.0528,
+          2.03
+        ],
+        "settled_xy_yaw_deg": [
+          0.3408,
+          2.0857,
+          -5.2
+        ],
+        "back_cm": 5.92,
+        "left_cm": 3.57,
+        "radial_cm": 6.91,
+        "yaw_err_deg": -5.2,
+        "rebound_min_ga": 0.0,
+        "rebound_peak_ga": 40.0
+      },
+      "table_stop_rebound_peak_ga": 19.92,
+      "failure_detail": null
+    }
+  ]
+}

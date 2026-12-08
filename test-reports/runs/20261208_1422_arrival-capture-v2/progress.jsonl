@@ -1,0 +1,29 @@
+{"time":"2026-12-08T06:22:41.017Z","event":"launched","name":"detector","pid":22672}
+{"time":"2026-12-08T06:22:51.628Z","event":"detector_ready"}
+{"time":"2026-12-08T06:22:51.665Z","event":"launched","name":"services","pid":24068}
+{"time":"2026-12-08T06:23:06.746Z","event":"services_ready"}
+{"time":"2026-12-08T06:23:06.758Z","event":"launched","name":"player-process","pid":15240}
+{"time":"2026-12-08T06:23:14.492Z","event":"player_ready"}
+{"time":"2026-12-08T06:23:14.509Z","event":"launched","name":"delivery","pid":6732}
+{"time":"2026-12-08T06:23:19.027Z","event":"delivery_ready","grasp_backend":"openai","model":"gpt-4o"}
+{"time":"2026-12-08T06:23:20.414Z","event":"player_ready_verified","episode":1,"hardware_ready":true,"owner_empty":true}
+{"time":"2026-12-08T06:23:28.590Z","event":"readiness_checked"}
+{"time":"2026-12-08T06:23:29.916Z","event":"arrival_models_set","result":"Both arrival models set and read back successfully","models":{"empty":{"validated":true,"calibration_id":"20261208_1352_visible-empty-candidate-v2","bias_xy_m":[-0.001,0.026],"velocity_gain_s":[0,0],"velocity_min_mps":[-0.12,-0.25],"velocity_max_mps":[0.28,0.25],"max_yaw_rate_radps":0.35,"uncertainty_xy_m":[0.03,0.027],"capture_xy_tolerance_m":[0.06,0.06],"max_tail_m":0.08},"loaded":{"validated":true,"calibration_id":"20261208_1352_visible-loaded-candidate-v2","bias_xy_m":[-0.0065,0.037],"velocity_gain_s":[0,0],"velocity_min_mps":[-0.08,-0.22],"velocity_max_mps":[0.25,0.22],"max_yaw_rate_radps":0.3,"uncertainty_xy_m":[0.019,0.017],"capture_xy_tolerance_m":[0.05,0.045],"max_tail_m":0.08}}}
+{"time":"2026-12-08T06:23:30.075Z","event":"started","round":1,"target":"medicinebottle","episode":1,"seed":6965,"distractors":true,"distractor_count":6}
+{"time":"2026-12-08T06:26:21.011Z","event":"finished","round":1,"tag":"dist","target":"medicinebottle","seed":6965,"passed":true,"elapsed_sec":169.698273,"llm_turns":3,"llm_grasp_sec":19.998,"error":null}
+{"time":"2026-12-08T06:26:22.675Z","event":"reset_ready","round":1,"episode":2}
+{"time":"2026-12-08T06:26:22.813Z","event":"started","round":2,"target":"medicinebox","episode":2,"seed":6965,"distractors":true,"distractor_count":6}
+{"time":"2026-12-08T06:30:15.304Z","event":"finished","round":2,"tag":"dist","target":"medicinebox","seed":6965,"passed":true,"elapsed_sec":230.515839,"llm_turns":3,"llm_grasp_sec":18.183,"error":null}
+{"time":"2026-12-08T06:30:17.020Z","event":"reset_ready","round":2,"episode":3}
+{"time":"2026-12-08T06:30:17.243Z","event":"started","round":3,"target":"cup","episode":3,"seed":801,"distractors":true,"distractor_count":5}
+{"time":"2026-12-08T06:32:47.213Z","event":"finished","round":3,"tag":"dist","target":"cup","seed":801,"passed":true,"elapsed_sec":148.601074,"llm_turns":3,"llm_grasp_sec":18.11,"error":null}
+{"time":"2026-12-08T06:32:48.833Z","event":"reset_ready","round":3,"episode":4}
+{"time":"2026-12-08T06:32:48.954Z","event":"started","round":4,"target":"milk","episode":4,"seed":87,"distractors":true,"distractor_count":5}
+{"time":"2026-12-08T06:33:46.938Z","event":"finished","round":4,"tag":"dist","target":"milk","seed":87,"passed":false,"elapsed_sec":57.3651123,"llm_turns":null,"llm_grasp_sec":null,"error":"Arrival capture missed before an uncalibrated direction reversal.; precision_motion={\"request_id\":711010,\"start_pose\":[0.6631411324640549,-1.2994363303231604,-0.7027827961813382],\"final_pose\":[0.9632132649030448,-1.5184354781798075,-0.4390294606287416],\"peak_forward_m\":0.3806424906925656,\"peak_reverse_m\":0.0,\"peak_lateral_m\":0.03525168130959161,\"peak_displacement_m\":0.38225350583602713,\"peak_yaw_rad\":0.2783468913640593,\"stop_confirmed\":true,\"stop_unconfirmed\":false}"}
+{"time":"2026-12-08T06:33:48.647Z","event":"reset_ready","round":4,"episode":5}
+{"time":"2026-12-08T06:33:48.650Z","event":"all_finished","summary":{"batch":"20261208_1422_arrival-capture-v2","grasp_backend":"openai","model":"gpt-4o","total_rounds":4,"passed_rounds":3,"pass_rate":75,"mean_pass_elapsed_sec":182.94,"no_distractor":{"total":0,"passed":0,"pass_rate":0},"with_distractors":{"total":4,"passed":3,"pass_rate":75,"by_seed":{"87":{"total":1,"passed":0},"801":{"total":1,"passed":1},"6965":{"total":2,"passed":2}}},"by_target":{"cup":{"total":1,"passed":1},"medicinebottle":{"total":1,"passed":1},"medicinebox":{"total":1,"passed":1},"milk":{"total":1,"passed":0}}}}
+{"time":"2026-12-08T06:33:48.952Z","event":"stop_sent","name":"delivery"}
+{"time":"2026-12-08T06:33:56.966Z","event":"stop_sent","name":"player"}
+{"time":"2026-12-08T06:34:01.217Z","event":"stop_sent","name":"services"}
+{"time":"2026-12-08T06:34:09.223Z","event":"stop_sent","name":"detector"}
+{"time":"2026-12-08T06:34:09.224Z","event":"cleanup_complete"}

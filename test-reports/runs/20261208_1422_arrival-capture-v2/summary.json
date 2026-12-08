@@ -1,0 +1,51 @@
+{
+  "batch": "20261208_1422_arrival-capture-v2",
+  "grasp_backend": "openai",
+  "model": "gpt-4o",
+  "total_rounds": 4,
+  "passed_rounds": 3,
+  "pass_rate": 75,
+  "mean_pass_elapsed_sec": 182.94,
+  "no_distractor": {
+    "total": 0,
+    "passed": 0,
+    "pass_rate": 0
+  },
+  "with_distractors": {
+    "total": 4,
+    "passed": 3,
+    "pass_rate": 75,
+    "by_seed": {
+      "87": {
+        "total": 1,
+        "passed": 0
+      },
+      "801": {
+        "total": 1,
+        "passed": 1
+      },
+      "6965": {
+        "total": 2,
+        "passed": 2
+      }
+    }
+  },
+  "by_target": {
+    "cup": {
+      "total": 1,
+      "passed": 1
+    },
+    "medicinebottle": {
+      "total": 1,
+      "passed": 1
+    },
+    "medicinebox": {
+      "total": 1,
+      "passed": 1
+    },
+    "milk": {
+      "total": 1,
+      "passed": 0
+    }
+  }
+}

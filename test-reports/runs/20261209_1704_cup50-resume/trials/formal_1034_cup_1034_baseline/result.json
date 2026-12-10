@@ -1,0 +1,912 @@
+{
+  "trial_id": "formal_1034_cup_1034_baseline",
+  "mode": "formal",
+  "formal": true,
+  "actor_root": "/mnt/e/X02Run/20261209_170425_cup50-resume_4c9e/formal_actors",
+  "target": "cup",
+  "backend": "baseline",
+  "seed": 1034,
+  "pair_id": "1034_cup",
+  "pair_no": 34,
+  "primary_seed": 1034,
+  "seed_role": "primary",
+  "backend_order": [
+    "baseline",
+    "openai"
+  ],
+  "pose": [
+    0.6037108898624112,
+    -1.9223327637340553,
+    -1.5638995004031853
+  ],
+  "position_tolerance_m": 0.012597524256190705,
+  "yaw_tolerance_rad": 0.01,
+  "frozen_manifest_sha256": "f37b053cc6879a6dc3ba3e4263e9ebbe09c861c0c7c4ee960016d8e85641ebff",
+  "expected_scene_hash": "0174ac2add9f94c1bd8023338171d720227fbd17eedf8a0e60d74cc12d546b79",
+  "expected_runner_code_sha256": {
+    "run_trial.py": "d9eef664164ff8988b7ffd6c80a41b1f59d65c4914ebea548a189e50472c685b",
+    "run_once.py": "6877f443c5eb28411ffeed4959a480724ce4dc5dbd48e4120c150d8e97c6a33d",
+    "cancel_evidence.py": "1478430289f3378d9a47bf317b65b89437d88dbcb4c0803ad9c5aaa3b2e79242",
+    "control_runtime.py": "f4a97d009a8674ddfbe5242a12d13e2404092796914d0113b908657d4d754fec",
+    "raw_recorder.py": "0637425edf0e7188968a68d9c922b31e11e40a17348fa319614f5478409b470d",
+    "cdr_stream.py": "418e02decd8e932c0a3d96d2527c773684d67b66ad95e99b5df81e8b6f3cf99c",
+    "evaluate_raw.py": "baba4e92c298ddeb36491f62630dee9c0b63a036585915ea7a30a2f511fc2d44",
+    "owned_actions.py": "1c4d569ada9d847b7efceced0c39766f82200b095af7682c80db9d119c77532d",
+    "recover_trial.py": "890be780d3446d2ad9555a17f3133c50fccd30bb8bb421ad8fed7b093db06f32"
+  },
+  "protocol_revision": "cup50-continuation-01",
+  "grasp_success": false,
+  "strategy_started": true,
+  "evaluation_only": true,
+  "result_status": "failure",
+  "created_unix_s": 1796810139.272568,
+  "runner_callback_drain": {
+    "maximum_callbacks": 2048,
+    "maximum_wall_s": 0.02,
+    "freshness_limits_unchanged": true
+  },
+  "admission_stage": "geometry",
+  "fixture": {
+    "scene_evaluation_only": {
+      "id": "paired-5204-7",
+      "success": true,
+      "message": "",
+      "episode_id": 129,
+      "state": "ready",
+      "target_index": -1,
+      "seed": 1034,
+      "pause_requested": false,
+      "delivery_completed": false,
+      "elapsed_sec": 0.0,
+      "obstacle_layout_valid": true,
+      "obstacle_layout_attempts": 1,
+      "obstacle_positions_unity": {
+        "chair_0": [
+          1.08583844,
+          0.470000267,
+          -0.05640526,
+          291.4081
+        ],
+        "laundry_basket_0": [
+          -1.67270219,
+          0.018,
+          -1.15225,
+          122.488739
+        ],
+        "trashcan_0": [
+          0.03854096,
+          0.006,
+          -1.150823,
+          197.298828
+        ],
+        "trashcan_1": [
+          -1.129578,
+          0.006,
+          -1.22154522,
+          238.966492
+        ]
+      },
+      "tabletop_distractors_enabled": true,
+      "distractor_positions_unity": {
+        "distractor_box_book": [
+          1.59165275,
+          0.7374,
+          -0.409547925,
+          115.72084
+        ],
+        "distractor_box_can": [
+          1.71834755,
+          0.7674,
+          -0.330949783,
+          0.0
+        ],
+        "distractor_milk_mug": [
+          1.57890809,
+          0.765400052,
+          1.34762168,
+          0.0
+        ],
+        "distractor_milk_case": [
+          1.89513862,
+          0.74240005,
+          1.38221073,
+          102.429131
+        ]
+      }
+    },
+    "actual_pose": [
+      0.6036482451866161,
+      -1.9302563668191595,
+      -1.5638903013970253
+    ],
+    "episode_id": 129,
+    "session_id": "f5395dafc6e948b881cb5cb564fea3e3",
+    "localization_generation": [
+      "75e6e6765fc5450d89e95e5184837290",
+      300
+    ],
+    "odom_stamp_ns": 1796810141957320300,
+    "bench": {
+      "schema_version": 1,
+      "mode": "grasp_bench_diagnostic",
+      "episode_id": 129,
+      "state": "ready",
+      "pose_revision": 43,
+      "requested_pose": [
+        0.6037108898624112,
+        -1.9223327637340553,
+        -1.5638995004031853
+      ],
+      "root_immovable": false,
+      "root_torque_assist_enabled": false,
+      "kinematic_base_enabled": false,
+      "center_of_mass_unity": [
+        1.9335671663284302,
+        0.7098467946052551,
+        0.6040260195732117
+      ],
+      "support_center_unity": [
+        1.9401919841766357,
+        -0.004999950528144836,
+        0.6037219762802124
+      ],
+      "ankle_torque_nm": [
+        -4.098231792449951,
+        -0.21679146587848663
+      ],
+      "robot_mass_kg": 44.5810661315918,
+      "legs": [
+        {
+          "name": "right_hip_pitch_link",
+          "drive_type": "Force",
+          "position_rad": -0.001293916953727603,
+          "velocity_radps": 0.00011393027671147138,
+          "target_deg": 0.0,
+          "measured_drive_torque_nm": 1.0253511667251587
+        },
+        {
+          "name": "right_hip_roll_link",
+          "drive_type": "Force",
+          "position_rad": 0.00014594853564631194,
+          "velocity_radps": 2.9520437237806618e-05,
+          "target_deg": 0.0,
+          "measured_drive_torque_nm": -0.1190214455127716
+        },
+        {
+          "name": "right_hip_yaw_link",
+          "drive_type": "Force",
+          "position_rad": 7.324327953028842e-07,
+          "velocity_radps": 1.0481699973752256e-05,
+          "target_deg": 0.0,
+          "measured_drive_torque_nm": 0.0010991364251822233
+        },
+        {
+          "name": "right_knee_link",
+          "drive_type": "Force",
+          "position_rad": -1.8093010112352204e-06,
+          "velocity_radps": -0.0008308161632157862,
+          "target_deg": 0.0,
+          "measured_drive_torque_nm": 0.06194203346967697
+        },
+        {
+          "name": "right_ankle_pitch_link",
+          "drive_type": "Force",
+          "position_rad": -0.012565909884870052,
+          "velocity_radps": 0.0006788878818042576,
+          "target_deg": -0.29351407289505005,
+          "measured_drive_torque_nm": 5.806182861328125
+        },
+        {
+          "name": "right_ankle_roll_link",
+          "drive_type": "Force",
+          "position_rad": -0.00014769588597118855,
+          "velocity_radps": 6.700957601424307e-05,
+          "target_deg": -0.015529414638876915,
+          "measured_drive_torque_nm": -0.012294829823076725
+        },
+        {
+          "name": "left_hip_pitch_link",
+          "drive_type": "Force",
+          "position_rad": -0.001279097399674356,
+          "velocity_radps": 9.101357136387378e-05,
+          "target_deg": 0.0,
+          "measured_drive_torque_nm": 1.015563726425171
+        },
+        {
+          "name": "left_hip_roll_link",
+          "drive_type": "Force",
+          "position_rad": 0.0001448431285098195,
+          "velocity_radps": 4.710654684458859e-05,
+          "target_deg": 0.0,
+          "measured_drive_torque_nm": -0.1197868287563324
+        },
+        {
+          "name": "left_hip_yaw_link",
+          "drive_type": "Force",
+          "position_rad": -8.8440010586055e-06,
+          "velocity_radps": -5.70313204661943e-06,
+          "target_deg": 0.0,
+          "measured_drive_torque_nm": 0.008911637589335442
+        },
+        {
+          "name": "left_knee_link",
+          "drive_type": "Force",
+          "position_rad": -1.6675687675160589e-06,
+          "velocity_radps": -0.0007433624705299735,
+          "target_deg": 0.0,
+          "measured_drive_torque_nm": 0.05485375225543976
+        },
+        {
+          "name": "left_ankle_pitch_link",
+          "drive_type": "Force",
+          "position_rad": -0.012580836191773415,
+          "velocity_radps": 0.00048199418233707547,
+          "target_deg": -0.293514221906662,
+          "measured_drive_torque_nm": 5.837689399719238
+        },
+        {
+          "name": "left_ankle_roll_link",
+          "drive_type": "Force",
+          "position_rad": -0.00014465401181951165,
+          "velocity_radps": -0.00012965459609404206,
+          "target_deg": -0.015526545234024525,
+          "measured_drive_torque_nm": -0.16845044493675232
+        }
+      ],
+      "bootstrap_enabled": false,
+      "apriltag_fixtures": false,
+      "camera_async_readback": true,
+      "camera_capture_main_thread_ms": 1.0129000002052635,
+      "sim_time": 2779.682241931138,
+      "error": ""
+    },
+    "control": {
+      "schema_version": 1,
+      "owner": "",
+      "session_id": "f5395dafc6e948b881cb5cb564fea3e3",
+      "episode_id": 129,
+      "generation": 109,
+      "command_frame": "",
+      "state": "ready",
+      "standing": true,
+      "hardware_ready": true,
+      "can_hold_stopped_posture": false,
+      "upstream_grasp_commit": "3f5a4d25e241663d79b0102e82ff74babd6010d1",
+      "upstream_scene_sha256": "1724eda5c18ad56849ae9f64c4a41a287b70284643bdace8962428ba9799a496",
+      "root_immovable": false,
+      "root_speed_mps": 9.970094833988696e-05,
+      "root_angular_speed_radps": 0.00011311639536870643,
+      "root_tilt_deg": 0.7940154075622559,
+      "gait_phase": 0,
+      "gait_cycle_steps": 100,
+      "gait_amplitude": 0.0,
+      "sim_time": 2779.682241931138,
+      "response_id": "",
+      "error": "motion mode changed",
+      "accepted_arm": 0,
+      "accepted_hand": 0,
+      "rejected_commands": 0
+    }
+  },
+  "prestrategy_actual_pose": [
+    0.6036403178127359,
+    -1.932916641145528,
+    -1.5638825024245833
+  ],
+  "reset_position_error_m": 0.010584112691920847,
+  "reset_yaw_error_rad": 1.699797860199581e-05,
+  "geometric_proof": {
+    "evaluation_only": true,
+    "target_center_base_link_m": [
+      0.4198559596140852,
+      -0.2318660106957261,
+      0.10986630473441894
+    ],
+    "source_stamp_ns": 1796810145703998400,
+    "backends": {
+      "baseline": {
+        "pass": true,
+        "proofs": [
+          {
+            "surface_offset_m": 0.016,
+            "grip_x": 0.29385595961408517
+          },
+          {
+            "surface_offset_m": 0.021,
+            "grip_x": 0.28885595961408517
+          },
+          {
+            "surface_offset_m": 0.026,
+            "grip_x": 0.28385595961408516
+          }
+        ],
+        "margin_m": 0.06385595961408516
+      },
+      "openai": {
+        "pass": true,
+        "grip_xyz_m": [
+          0.3198559596140852,
+          -0.2318660106957261,
+          0.14523001108115546
+        ],
+        "margin_m": 0.04014404038591479,
+        "virtual_base_forward_delta_m": 0.0,
+        "evaluation_only": true,
+        "actual_motion_command_sent": false
+      }
+    },
+    "worst_margin_m": 0.04014404038591479
+  },
+  "strategy_started_unix_s": 1796810146.0349143,
+  "strategy_started_monotonic_s": 161444.437223882,
+  "strategy_started_ros_stamp_ns": 1796810145999061300,
+  "error_type": "RuntimeError",
+  "error": "API画框目标不可达（抓取点=[0.27807045587951973, -0.006858000522716734, 0.14523001108115546]，视觉目标=[0.3880704558795197, -0.006858000522716734, 0.1439422362280497]）：抓取点 Y=-0.007 比右臂可达上限 -0.10 更靠中线",
+  "final_competition_evaluation_only": {
+    "episode_id": 129,
+    "state": "running",
+    "pause_requested": false,
+    "delivery_completed": false,
+    "elapsed_sec": 7.64,
+    "target_index": 0,
+    "seed": 1034,
+    "tabletop_distractors_enabled": true,
+    "tabletop_distractor_count": 4,
+    "detail": "running",
+    "navigation_metrics": {
+      "path_length_m": 0.003,
+      "unsafe_command_sec": 0.0,
+      "limiter_interventions": 0,
+      "collision_count": 0,
+      "collision_blocked_sec": 0.0,
+      "penalty_sec": 0.0,
+      "adjusted_time_sec": 7.64
+    },
+    "judge_metrics": {
+      "target_lifted": false,
+      "target_held": false,
+      "release_commanded": false,
+      "delivery_distance_m": 4.137,
+      "delivery_supported": false,
+      "target_jaw_contact": false,
+      "delivery_actuation_settled": false,
+      "gripper_environment_monitor_ready": true,
+      "gripper_environment_contact_count": 0,
+      "delivery_radius_m": 0.5,
+      "delivery_required_stable_sec": 1.0,
+      "target_displaced_for_delivery": false,
+      "delivery_ready": false,
+      "delivery_stable_sec": 0.0,
+      "target_speed_mps": 0.0,
+      "target_angular_speed_radps": 0.0,
+      "target_displacement_m": 0.0,
+      "target_vertical_displacement_m": 0.0,
+      "target_max_vertical_displacement_m": 0.0,
+      "target_tilt_deg": 0.0,
+      "max_non_target_displacement_m": 0.0,
+      "max_non_target_tilt_deg": 0.0,
+      "narrow_contact_distance_m": 0.166,
+      "wide_contact_distance_m": 0.166,
+      "narrow_contact_offset_unity": [
+        0.166,
+        -0.005,
+        -0.004
+      ],
+      "wide_contact_offset_unity": [
+        0.166,
+        -0.005,
+        -0.004
+      ]
+    }
+  },
+  "stop_requests": [],
+  "physical_attempt_count": 0,
+  "physical_retry_count": 0,
+  "policy_grasp_calls": 0,
+  "policy_retry_count": 0,
+  "perception_calls": 1,
+  "first_physical_success": false,
+  "strict_hold_windows": [],
+  "model_responses": [],
+  "navigation": [],
+  "grasp_result": {
+    "status": 6,
+    "success": false,
+    "error": "API画框目标不可达（抓取点=[0.27807045587951973, -0.006858000522716734, 0.14523001108115546]，视觉目标=[0.3880704558795197, -0.006858000522716734, 0.1439422362280497]）：抓取点 Y=-0.007 比右臂可达上限 -0.10 更靠中线"
+  },
+  "strategy_ended_monotonic_s": 161448.298281545,
+  "strategy_ended_unix_s": 1796810149.8959732,
+  "termination": {
+    "navigation": true,
+    "grasp": true,
+    "commands": true,
+    "reset_ready": true,
+    "new_episode_id": 130,
+    "control": {
+      "schema_version": 1,
+      "owner": "",
+      "session_id": "f5395dafc6e948b881cb5cb564fea3e3",
+      "episode_id": 130,
+      "generation": 111,
+      "command_frame": "",
+      "state": "ready",
+      "standing": true,
+      "hardware_ready": true,
+      "can_hold_stopped_posture": false,
+      "upstream_grasp_commit": "3f5a4d25e241663d79b0102e82ff74babd6010d1",
+      "upstream_scene_sha256": "1724eda5c18ad56849ae9f64c4a41a287b70284643bdace8962428ba9799a496",
+      "root_immovable": false,
+      "root_speed_mps": 0.0005389438010752201,
+      "root_angular_speed_radps": 0.001402112189680338,
+      "root_tilt_deg": 0.8462665677070618,
+      "gait_phase": 0,
+      "gait_cycle_steps": 100,
+      "gait_amplitude": 0.0,
+      "sim_time": 2788.265699241569,
+      "response_id": "",
+      "error": "motion mode changed",
+      "accepted_arm": 0,
+      "accepted_hand": 0,
+      "rejected_commands": 0
+    }
+  },
+  "finished_unix_s": 1796810150.5742738,
+  "recording": {
+    "raw_directory_key": "formal_1034_cup_1034_baseline_recording",
+    "raw_directory_root": "/mnt/e/X02Run/20261209_170425_cup50-resume_4c9e/recordings",
+    "format": "cdr",
+    "readback": {
+      "passed": true,
+      "counts": {
+        "/aima/hal/joint/arm/state": 732,
+        "/aima/hal/joint/hand/state": 3350,
+        "/aima/hal/joint/head/state": 733,
+        "/aima/hal/joint/leg/state": 733,
+        "/aima/hal/joint/waist/state": 728,
+        "/aima/hal/sensor/rgbd_head_front/depth_camera_info": 48,
+        "/aima/hal/sensor/rgbd_head_front/depth_image": 48,
+        "/aima/hal/sensor/rgbd_head_front/rgb_camera_info": 48,
+        "/aima/hal/sensor/rgbd_head_front/rgb_image": 48,
+        "/aima/mc/common/state": 156,
+        "/aima/mc/locomotion/bridge_status": 69,
+        "/aima/mc/locomotion/velocity": 856,
+        "/clock": 2292,
+        "/eldercare/competition/score": 37,
+        "/eldercare/competition/status": 165,
+        "/eldercare/competition/target_metadata": 125,
+        "/eldercare/competition/target_poses": 125,
+        "/odom": 132,
+        "/slam/lidar_odom": 131,
+        "/tf": 664,
+        "/x2_sim/control/state": 264,
+        "/x2_sim/bench/state": 149,
+        "/x2_sim/gripper/servo_state": 1092,
+        "/x2_sim/sensors/gripper_contacts": 451,
+        "/x2_sim/localization/state": 72,
+        "/integrated_command": 3,
+        "/relocalization_pose": 2,
+        "/aima/hal/joint/hand/command": 51,
+        "/x2_grasp/execute_command/_action/feedback": 53,
+        "/x2_grasp/execute_command/_action/status": 6,
+        "/mc/upper_body_command": 202,
+        "/x2_grasp/grasp/_action/status": 3,
+        "/x2_grasp/grasp/_action/feedback": 4,
+        "/x2_grasp/grounding_target": 1,
+        "/x2_grasp/grounding_image_stamp": 1,
+        "/x2_grasp/grounding_result": 1,
+        "/x2_rgbd_localizer/detection_bbox": 1,
+        "/x2_rgbd_localizer/status": 1,
+        "/x2_rgbd_localizer/target_point": 1,
+        "/x2_rgbd_localizer/target_point_camera": 1,
+        "/x2_rgbd_localizer/target_vector": 1,
+        "/x2_rgbd_localizer/target_vector_camera": 1
+      },
+      "all_messages_deserialized": true,
+      "all_payload_crc32_verified": true,
+      "stream_sha256": "9c8d176c2d62faebd4c402bc98dd8cb0c8d77bc60e391eb0865b537af453eea8",
+      "stream_bytes": 69769420
+    },
+    "bag_bytes": 69805513,
+    "quality": {
+      "/aima/hal/sensor/rgbd_head_front/rgb_image": {
+        "messages": 45,
+        "unique_stamps": 45,
+        "duplicate_stamp_messages": 0,
+        "unique_hz": 2.8637308700093134,
+        "maximum_gap_s": 0.871114,
+        "nominal_missing_frame_estimate": 2
+      },
+      "/aima/hal/sensor/rgbd_head_front/depth_image": {
+        "messages": 45,
+        "unique_stamps": 45,
+        "duplicate_stamp_messages": 0,
+        "unique_hz": 2.8637308700093134,
+        "maximum_gap_s": 0.871114,
+        "nominal_missing_frame_estimate": 2
+      },
+      "/aima/hal/sensor/rgbd_head_front/rgb_camera_info": {
+        "messages": 45,
+        "unique_stamps": 45,
+        "duplicate_stamp_messages": 0,
+        "unique_hz": 2.8637308700093134,
+        "maximum_gap_s": 0.871114,
+        "nominal_missing_frame_estimate": 2
+      },
+      "/aima/hal/sensor/rgbd_head_front/depth_camera_info": {
+        "messages": 45,
+        "unique_stamps": 45,
+        "duplicate_stamp_messages": 0,
+        "unique_hz": 2.8637308700093134,
+        "maximum_gap_s": 0.871114,
+        "nominal_missing_frame_estimate": 2
+      }
+    },
+    "same_stamp_pair_rate": 1.0,
+    "image_timestamp_tf_rate": 1.0,
+    "all_rgb_640x360": true,
+    "clock_publisher_count": 1,
+    "source_publisher_counts": {
+      "/aima/hal/sensor/rgbd_head_front/rgb_image": 1,
+      "/aima/hal/sensor/rgbd_head_front/depth_image": 1,
+      "/aima/hal/sensor/rgbd_head_front/rgb_camera_info": 1,
+      "/aima/hal/sensor/rgbd_head_front/depth_camera_info": 1,
+      "/clock": 1,
+      "/tf": 1,
+      "/tf_static": 0,
+      "/aima/hal/joint/arm/state": 1,
+      "/aima/hal/joint/hand/state": 1,
+      "/x2_sim/gripper/servo_state": 1,
+      "/x2_sim/control/state": 1,
+      "/eldercare/competition/status": 1,
+      "/odom": 1,
+      "/eldercare/competition/score": 1
+    },
+    "tf_edges": [
+      [
+        "map",
+        "torso_link"
+      ],
+      [
+        "torso_link",
+        "x2_measured/head_yaw_link"
+      ],
+      [
+        "torso_link",
+        "x2_measured/imu_in_torso_link"
+      ],
+      [
+        "torso_link",
+        "x2_measured/left_shoulder_pitch_link"
+      ],
+      [
+        "torso_link",
+        "x2_measured/right_shoulder_pitch_link"
+      ],
+      [
+        "torso_link",
+        "x2_measured/waist_pitch_link"
+      ],
+      [
+        "x2_measured/L_hand_narrow1_Link",
+        "x2_measured/L_hand_narrow2_Link"
+      ],
+      [
+        "x2_measured/L_hand_narrow2_Link",
+        "x2_measured/L_hand_narrow3_Link"
+      ],
+      [
+        "x2_measured/L_hand_narrow3_Link",
+        "x2_measured/L_hand_narrow4_Link"
+      ],
+      [
+        "x2_measured/L_hand_wide1_Link",
+        "x2_measured/L_hand_wide2_Link"
+      ],
+      [
+        "x2_measured/L_hand_wide2_Link",
+        "x2_measured/L_hand_wide3_Link"
+      ],
+      [
+        "x2_measured/L_hand_wide3_Link",
+        "x2_measured/L_hand_wide4_Link"
+      ],
+      [
+        "x2_measured/L_omnipicker_base_link",
+        "x2_measured/L_hand_narrow1_Link"
+      ],
+      [
+        "x2_measured/L_omnipicker_base_link",
+        "x2_measured/L_hand_narrow_loop_Link"
+      ],
+      [
+        "x2_measured/L_omnipicker_base_link",
+        "x2_measured/L_hand_wide1_Link"
+      ],
+      [
+        "x2_measured/L_omnipicker_base_link",
+        "x2_measured/L_hand_wide_loop_Link"
+      ],
+      [
+        "x2_measured/R_hand_narrow1_Link",
+        "x2_measured/R_hand_narrow2_Link"
+      ],
+      [
+        "x2_measured/R_hand_narrow2_Link",
+        "x2_measured/R_hand_narrow3_Link"
+      ],
+      [
+        "x2_measured/R_hand_narrow3_Link",
+        "x2_measured/R_hand_narrow4_Link"
+      ],
+      [
+        "x2_measured/R_hand_wide1_Link",
+        "x2_measured/R_hand_wide2_Link"
+      ],
+      [
+        "x2_measured/R_hand_wide2_Link",
+        "x2_measured/R_hand_wide3_Link"
+      ],
+      [
+        "x2_measured/R_hand_wide3_Link",
+        "x2_measured/R_hand_wide4_Link"
+      ],
+      [
+        "x2_measured/R_omnipicker_base_link",
+        "x2_measured/R_hand_narrow1_Link"
+      ],
+      [
+        "x2_measured/R_omnipicker_base_link",
+        "x2_measured/R_hand_narrow_loop_Link"
+      ],
+      [
+        "x2_measured/R_omnipicker_base_link",
+        "x2_measured/R_hand_wide1_Link"
+      ],
+      [
+        "x2_measured/R_omnipicker_base_link",
+        "x2_measured/R_hand_wide_loop_Link"
+      ],
+      [
+        "x2_measured/head_pitch_link",
+        "x2_measured/imu_in_head_link"
+      ],
+      [
+        "x2_measured/head_pitch_link",
+        "x2_measured/rgb_head_center"
+      ],
+      [
+        "x2_measured/head_pitch_link",
+        "x2_measured/rgb_head_rear"
+      ],
+      [
+        "x2_measured/head_pitch_link",
+        "x2_measured/rgbd_head_front"
+      ],
+      [
+        "x2_measured/head_pitch_link",
+        "x2_measured/stereo_head_front"
+      ],
+      [
+        "x2_measured/head_yaw_link",
+        "x2_measured/head_pitch_link"
+      ],
+      [
+        "x2_measured/left_ankle_pitch_link",
+        "x2_measured/left_ankle_roll_link"
+      ],
+      [
+        "x2_measured/left_elbow_link",
+        "x2_measured/left_wrist_yaw_link"
+      ],
+      [
+        "x2_measured/left_hip_pitch_link",
+        "x2_measured/left_hip_roll_link"
+      ],
+      [
+        "x2_measured/left_hip_roll_link",
+        "x2_measured/left_hip_yaw_link"
+      ],
+      [
+        "x2_measured/left_hip_yaw_link",
+        "x2_measured/left_knee_link"
+      ],
+      [
+        "x2_measured/left_knee_link",
+        "x2_measured/left_ankle_pitch_link"
+      ],
+      [
+        "x2_measured/left_shoulder_pitch_link",
+        "x2_measured/left_shoulder_roll_link"
+      ],
+      [
+        "x2_measured/left_shoulder_roll_link",
+        "x2_measured/left_shoulder_yaw_link"
+      ],
+      [
+        "x2_measured/left_shoulder_yaw_link",
+        "x2_measured/left_elbow_link"
+      ],
+      [
+        "x2_measured/left_wrist_pitch_link",
+        "x2_measured/left_wrist_roll_link"
+      ],
+      [
+        "x2_measured/left_wrist_roll_link",
+        "x2_measured/L_omnipicker_base_link"
+      ],
+      [
+        "x2_measured/left_wrist_yaw_link",
+        "x2_measured/left_wrist_pitch_link"
+      ],
+      [
+        "x2_measured/pelvis",
+        "base_link"
+      ],
+      [
+        "x2_measured/pelvis",
+        "x2_measured/imu_in_pelvis_link"
+      ],
+      [
+        "x2_measured/pelvis",
+        "x2_measured/left_hip_pitch_link"
+      ],
+      [
+        "x2_measured/pelvis",
+        "x2_measured/right_hip_pitch_link"
+      ],
+      [
+        "x2_measured/rgbd_head_front",
+        "rgbd_head_front"
+      ],
+      [
+        "x2_measured/rgbd_head_front",
+        "rgbd_head_front_depth"
+      ],
+      [
+        "x2_measured/right_ankle_pitch_link",
+        "x2_measured/right_ankle_roll_link"
+      ],
+      [
+        "x2_measured/right_elbow_link",
+        "x2_measured/right_wrist_yaw_link"
+      ],
+      [
+        "x2_measured/right_hip_pitch_link",
+        "x2_measured/right_hip_roll_link"
+      ],
+      [
+        "x2_measured/right_hip_roll_link",
+        "x2_measured/right_hip_yaw_link"
+      ],
+      [
+        "x2_measured/right_hip_yaw_link",
+        "x2_measured/right_knee_link"
+      ],
+      [
+        "x2_measured/right_knee_link",
+        "x2_measured/right_ankle_pitch_link"
+      ],
+      [
+        "x2_measured/right_shoulder_pitch_link",
+        "x2_measured/right_shoulder_roll_link"
+      ],
+      [
+        "x2_measured/right_shoulder_roll_link",
+        "x2_measured/right_shoulder_yaw_link"
+      ],
+      [
+        "x2_measured/right_shoulder_yaw_link",
+        "x2_measured/right_elbow_link"
+      ],
+      [
+        "x2_measured/right_wrist_pitch_link",
+        "x2_measured/right_wrist_roll_link"
+      ],
+      [
+        "x2_measured/right_wrist_roll_link",
+        "x2_measured/R_omnipicker_base_link"
+      ],
+      [
+        "x2_measured/right_wrist_yaw_link",
+        "x2_measured/right_wrist_pitch_link"
+      ],
+      [
+        "x2_measured/waist_pitch_link",
+        "x2_measured/waist_yaw_link"
+      ],
+      [
+        "x2_measured/waist_yaw_link",
+        "x2_measured/pelvis"
+      ]
+    ],
+    "tf_static_note": "No source publisher; zero messages retained. All fixed body and camera transforms are present in raw /tf.",
+    "strategy_window_quality": {
+      "rgb_frames": 10,
+      "unique_frames": 10,
+      "content_unique_hashes": 10,
+      "unique_hz": 2.812171415346188,
+      "maximum_gap_s": 0.4689143,
+      "same_stamp_pair_rate": 1.0,
+      "image_timestamp_tf_rate": 1.0,
+      "nominal_missing_frames_estimate": 0,
+      "nominal_missing_frame_fraction_estimate": 0.0,
+      "four_media_accounting": {
+        "source_stamp_bounds_ns": [
+          1796810146080630900,
+          1796810149281004800
+        ],
+        "common_stamps": 10,
+        "union_stamps": 10,
+        "same_stamp_pair_rate": 1.0,
+        "counts": {
+          "rgb_image": 10,
+          "depth_image": 10,
+          "rgb_camera_info": 10,
+          "depth_camera_info": 10
+        },
+        "missing": [],
+        "boundary_rule": "first through last policy RGB source stamps, with in-flight mates from the entire retained stream"
+      },
+      "rgb_indexed_same_stamp_pair_rate": 1.0
+    },
+    "quality_gate_results": {
+      "has_policy_frames": true,
+      "source_rgb_640x360": true,
+      "rgb_depth_info_pairing": true,
+      "image_time_tf": true,
+      "unique_rgb_rate": true,
+      "maximum_rgb_gap": true,
+      "estimated_missing_fraction": true
+    }
+  },
+  "dataset_valid": true,
+  "raw_physical_evaluation": {
+    "evaluation_only": true,
+    "session_id": "f5395dafc6e948b881cb5cb564fea3e3",
+    "episode_id": 129,
+    "evaluation_time_basis": "portable hardware UTC receipt, v2; source /clock retained and epoch consistency checked",
+    "utc_alignment_interval_ns": [
+      -37496,
+      86213
+    ],
+    "freshness_thresholds_unchanged": true,
+    "hold_duration_basis": "servo physics_time",
+    "strict_physical_success": false,
+    "strict_post_backend_success": false,
+    "strict_post_backend_windows": [],
+    "physical_hold_windows_during_policy": [],
+    "strict_unique_physics_samples": 0,
+    "jaw_contact_messages": 90,
+    "jaw_contact_records": 0,
+    "jaw_contact_data_complete": true,
+    "gripper_environment_contact_count": 0,
+    "distractor_contact": false,
+    "distractor_contact_scope": "published gripper environment contacts; positive contacts have no collider identity; full-body contacts are not claimed",
+    "max_non_target_displacement_m": 0.0,
+    "max_non_target_tilt_deg": 0.0
+  },
+  "perception_retry_count": 0,
+  "runner_code_sha256": {
+    "run_trial.py": "d9eef664164ff8988b7ffd6c80a41b1f59d65c4914ebea548a189e50472c685b",
+    "run_once.py": "6877f443c5eb28411ffeed4959a480724ce4dc5dbd48e4120c150d8e97c6a33d",
+    "cancel_evidence.py": "1478430289f3378d9a47bf317b65b89437d88dbcb4c0803ad9c5aaa3b2e79242",
+    "control_runtime.py": "f4a97d009a8674ddfbe5242a12d13e2404092796914d0113b908657d4d754fec",
+    "raw_recorder.py": "0637425edf0e7188968a68d9c922b31e11e40a17348fa319614f5478409b470d",
+    "cdr_stream.py": "418e02decd8e932c0a3d96d2527c773684d67b66ad95e99b5df81e8b6f3cf99c",
+    "evaluate_raw.py": "baba4e92c298ddeb36491f62630dee9c0b63a036585915ea7a30a2f511fc2d44",
+    "owned_actions.py": "1c4d569ada9d847b7efceced0c39766f82200b095af7682c80db9d119c77532d",
+    "recover_trial.py": "890be780d3446d2ad9555a17f3133c50fccd30bb8bb421ad8fed7b093db06f32"
+  },
+  "additional_wall_span_audit": {
+    "passed": true,
+    "expected_nominal_frames": 11,
+    "observed_unique_frames": 10,
+    "missing_estimate": 1,
+    "fraction": 0.09090909090909091,
+    "threshold": 0.1,
+    "original_gap_estimate_retained": 0.0
+  },
+  "physical_grasp_success_evaluation_only": false,
+  "failure_type": "ik_workspace",
+  "original_runner_result_sha256": "fb233d8bd8dcb4c1cb65fdbf19941b6cd02ed0ee140b6721ee01d6c2b5f99e66"
+}
